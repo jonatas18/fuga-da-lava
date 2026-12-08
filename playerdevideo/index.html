@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net 'sha256-QP2s1C1dNsRxZXBt3p6FKxR5TKVxvNkB10cBJEc6ADg=' 'sha256-LfqTZI3B4Y4vZEcC6P2AyatcTiBeH3APWMUTOLLJrNU=' 'sha256-5OJBwpaisbLsjotm3F/eHnF2Bo//O/T7KvZMiixvLBc=' 'sha256-FLR0X7YvKunjlU93ZJ+dBT9ILolXHXJwvFIXLu6HIkI='; style-src 'sha256-pKR3UmZzt8u0ZndeOWmFFteGfzCPnJT9HyQ+X/4ZDHU=' 'sha256-9CPk04Cll2L0LK6wpVNh94PgUjQHc7gk286k/IfrWZk=' 'sha256-1quFTCH1FgeqZOpe0Tgjrb5S8Is5pYKQpBjesyTJTwk='; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.dailymotion.com; font-src 'self' data:; connect-src 'self' https: wss: https://ipapi.co https://monitor-site-d5110-default-rtdb.firebaseio.com wss://monitor-site-d5110-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net 'sha256-QP2s1C1dNsRxZXBt3p6FKxR5TKVxvNkB10cBJEc6ADg=' 'sha256-i3i6cDIxm3N/5YjbxHcXpoKwXJ2B1ovRhKhrakeJnMQ=' 'sha256-5OJBwpaisbLsjotm3F/eHnF2Bo//O/T7KvZMiixvLBc=' 'sha256-FLR0X7YvKunjlU93ZJ+dBT9ILolXHXJwvFIXLu6HIkI='; style-src 'sha256-pKR3UmZzt8u0ZndeOWmFFteGfzCPnJT9HyQ+X/4ZDHU=' 'sha256-9CPk04Cll2L0LK6wpVNh94PgUjQHc7gk286k/IfrWZk=' 'sha256-1quFTCH1FgeqZOpe0Tgjrb5S8Is5pYKQpBjesyTJTwk='; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.dailymotion.com; font-src 'self' data:; connect-src 'self' https: wss: https://ipapi.co https://monitor-site-d5110-default-rtdb.firebaseio.com wss://monitor-site-d5110-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="color-scheme" content="light dark">
 <title>Player de vídeo</title>
 <style>
@@ -1651,6 +1651,8 @@ video::-webkit-media-controls{display:none!important}
   ic(big,I.play);
   setInterval(savePos,3000); window.addEventListener("pagehide",savePos);
   document.addEventListener("visibilitychange",function(){ if(document.hidden) savePos(); checkSleep(); });
+  var PADRAO="https://videos.pexels.com/video-files/31982773/13628787_640_360_60fps.mp4";
+  if(!input.value.trim()){ input.value=PADRAO; try{ playLink(); }catch(e){} }
   render(); renderHist();
 })();
 </script>
