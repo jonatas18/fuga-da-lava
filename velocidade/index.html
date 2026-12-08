@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-j28M4rRF8PvpqoWHPZ5UMQYVrPR+OprDPbRXrhPg6og=' 'sha256-FLR0X7YvKunjlU93ZJ+dBT9ILolXHXJwvFIXLu6HIkI=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://monitor-site-d5110-default-rtdb.firebaseio.com wss://monitor-site-d5110-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-NfHYHQFFudQwgnKQ1SRxA3O7pSKF/DVuu0N+rmuWY5k=' 'sha256-FLR0X7YvKunjlU93ZJ+dBT9ILolXHXJwvFIXLu6HIkI=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://monitor-site-d5110-default-rtdb.firebaseio.com wss://monitor-site-d5110-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 42 42 26' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='5' fill='%23fff'/%3E%3C/svg%3E">
@@ -225,6 +225,8 @@ button.cancel{border:1px solid #f8717199!important;background:#f8717114!importan
     <button class="seg" role="radio" aria-checked="true" data-p="cf">Cloudflare</button>
     <button class="seg" role="radio" aria-checked="false" data-p="mlab">Measurement Lab</button>
   </div>
+  <p class="note">Os testes usam somente servidores no seu país.</p>
+
   <p class="note" id="provnote" hidden>O Measurement Lab (M-Lab) usa o protocolo NDT7 com um único fluxo, então o download pode ficar abaixo do real em conexões muito rápidas. Atenção: o M-Lab publica de forma aberta os resultados dos testes, incluindo o endereço IP.</p>
 
   <div class="steps" aria-label="Etapas">
@@ -499,9 +501,10 @@ const PROV={
   mlab:{
     id:"mlab",name:"Measurement Lab",targets:[],
     async prepare(signal){
-      this.targets=[];
+      this.targets=[];this.onlyLocal=false;
       const c=new AbortController(), unlink=link(signal,c), to=setTimeout(()=>c.abort(),8000);
       try{
+        const cc=await Promise.race([ccP,sleep(2000).then(()=>"")]);
         const r=await fetch(LOCATE,{cache:"no-store",signal:c.signal});
         if(!r.ok)throw new Error(`HTTP ${r.status}`);
         const j=await r.json();
@@ -512,6 +515,7 @@ const PROV={
           return host?{dl,ul,host,city:x.location&&x.location.city,country:x.location&&x.location.country}:null;
         }).filter(Boolean);
         if(!this.targets.length)throw new Error("nenhum servidor disponível");
+        if(cc){const local=this.targets.filter(t=>t.country&&String(t.country).toUpperCase()===cc);if(local.length){this.targets=local;this.onlyLocal=true}}
       }catch(e){
         if(signal.aborted)throw abortErr();
         throw new TestError(String(e&&e.message||e),"Não foi possível localizar um servidor do Measurement Lab. Verifique sua conexão e tente de novo.");
@@ -564,6 +568,10 @@ const PROV={
 let cur="cf";
 try{const s=localStorage.getItem("velocidade-srv");if(s&&PROV[s])cur=s}catch(_){}
 const P=()=>PROV[cur];
+
+// país do visitante: os testes usam só servidores no próprio país
+let myCC="";
+const ccP=fetch("https://ipapi.co/json/").then(r=>r.json()).then(d=>{myCC=d&&d.country_code?String(d.country_code).toUpperCase():"";return myCC}).catch(()=>{myCC="";return ""});
 
 // ---------- ping ----------
 // usa o Resource Timing (tempo real de resposta, sem abrir conexão) e desconta o tempo de processamento do servidor
@@ -800,7 +808,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 function srvLabel(){
   if(cur==="mlab"){
     const t=PROV.mlab.targets[0];
-    return t?([t.city,t.country].filter(Boolean).join(", ")||t.host):"M-Lab (definido ao iniciar)";
+    if(!t)return "M-Lab (definido ao iniciar)";
+    const base=[t.city,t.country].filter(Boolean).join(", ")||t.host;
+    return PROV.mlab.onlyLocal?base+" (no seu país)":(myCC?base+" (mais próximo)":base);
   }
   return (meta&&meta.colo&&(meta.colo.city||meta.colo.iata))||"–";
 }
