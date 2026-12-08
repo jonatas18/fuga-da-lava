@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-SSyWGneJIHK4Z0SDTmWORCDc24sHfEKeFYYPip+xQfM=' 'sha256-FLR0X7YvKunjlU93ZJ+dBT9ILolXHXJwvFIXLu6HIkI=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://monitor-site-d5110-default-rtdb.firebaseio.com wss://monitor-site-d5110-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-LxmTvEh+h1PYAY2n9iK1wsqOHZXuvu928rRx0ZOZxeo=' 'sha256-FLR0X7YvKunjlU93ZJ+dBT9ILolXHXJwvFIXLu6HIkI=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://monitor-site-d5110-default-rtdb.firebaseio.com wss://monitor-site-d5110-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 42 42 26' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='5' fill='%23fff'/%3E%3C/svg%3E">
@@ -63,7 +63,8 @@ html{-webkit-text-size-adjust:100%;font-size:clamp(14px,.5vw + 12px,17px)}
 body{min-height:100dvh}
 button{min-height:44px}
 @media (max-width:480px){header{flex-wrap:wrap}body .srv{text-align:left;width:100%;order:3}body .fsb{order:2}.brand p{font-size:.72rem}}
-@media (max-width:360px){.num{font-size:2.8rem}.step{font-size:.72rem;padding:7px 2px}.stat{padding:10px}.stat b{font-size:1.3rem}.hist li{font-size:.76rem;gap:4px}.consent .acts{width:100%}.consent .acts button{flex:1}}
+@media (max-width:360px){.num{font-size:2.8rem}.step{font-size:.72rem;padding:7px 2px}.stat{padding:10px}.stat b{font-size:1.3rem}.consent .acts{width:100%}.consent .acts button{flex:1}}
+@media (max-width:599px){.hist li{grid-template-columns:1fr 1fr;row-gap:3px}}
 @media (min-width:600px) and (max-width:759px){main{max-width:640px}.grid{grid-template-columns:repeat(4,1fr)}.stat b{font-size:1.25rem}.gauge svg{max-width:380px}}
 @media (min-width:760px){.left{max-height:calc(100dvh - 40px);overflow:auto}#chart{height:clamp(120px,20vh,200px)!important}}
 @media (min-width:1400px){main{max-width:1320px;grid-template-columns:4fr 7fr;gap:16px 22px}.gauge svg{max-width:460px}.num{font-size:4.6rem}.readout{margin-top:-23px}.phase{margin-top:12px}.stat b{font-size:1.5rem}h1{font-size:1.8rem}}
@@ -106,11 +107,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .bars div{flex:1;background:var(--png);border-radius:3px 3px 0 0;min-height:2px;opacity:.9;transition:height .2s}
 .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;font-size:.78rem;color:var(--muted)}
 .mini b{display:block;color:var(--ink);font-size:1rem;font-variant-numeric:tabular-nums}
-.hist{list-style:none;margin:0;padding:0;font-size:.85rem}
-.hist li{display:grid;grid-template-columns:1.1fr .9fr .9fr .8fr;gap:6px;padding:7px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hist{list-style:none;margin:0;padding:0;font-size:.95rem}
+.hist li{display:grid;grid-template-columns:1.1fr .9fr .9fr .8fr;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
 .hist li:first-child{border-top:0}
-.hist .h{color:var(--muted);font-size:.72rem}
-.empty{color:var(--muted);font-size:.85rem}
+.hist .h{color:var(--muted);font-size:.8rem}
+.empty{color:var(--muted);font-size:.95rem}
 .err{display:none;color:#fca5a5;font-size:.88rem}
 .note{color:var(--muted);font-size:.75rem;line-height:1.4;margin:0}
 .consent{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 28px));background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;box-shadow:0 12px 32px #000a;z-index:10}
@@ -810,7 +811,7 @@ function resetQuality(){
 // histórico (localStorage pode não existir; tudo protegido)
 function loadHist(){try{return JSON.parse(localStorage.getItem("velocidade-hist")||"[]")}catch(e){return[]}}
 let hist=loadHist();
-function saveHist(r){hist.unshift(r);hist=hist.slice(0,8);try{localStorage.setItem("velocidade-hist",JSON.stringify(hist))}catch(e){}renderHist()}
+function saveHist(r){hist.unshift(r);hist=hist.slice(0,30);try{localStorage.setItem("velocidade-hist",JSON.stringify(hist))}catch(e){}renderHist()}
 function renderHist(){
   const el=$("hist");
   $("hclear").hidden=!hist.length;
