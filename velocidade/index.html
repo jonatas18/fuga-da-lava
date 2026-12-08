@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-LxmTvEh+h1PYAY2n9iK1wsqOHZXuvu928rRx0ZOZxeo=' 'sha256-FLR0X7YvKunjlU93ZJ+dBT9ILolXHXJwvFIXLu6HIkI=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://monitor-site-d5110-default-rtdb.firebaseio.com wss://monitor-site-d5110-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-NilOJBpzRjLSE5WQxV0f42Ik5S2sc5xi/JheKV9Nmu4=' 'sha256-FLR0X7YvKunjlU93ZJ+dBT9ILolXHXJwvFIXLu6HIkI=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://monitor-site-d5110-default-rtdb.firebaseio.com wss://monitor-site-d5110-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 42 42 26' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='5' fill='%23fff'/%3E%3C/svg%3E">
@@ -261,6 +261,7 @@ button.cancel{border:1px solid #f8717199!important;background:#f8717114!importan
     </svg>
     <div class="readout"><div class="num" id="num">0</div><div class="unit" id="unit">Mbps</div></div>
     <div class="phase" id="phase">Pronto para começar</div>
+    <div class="note" id="srvuse" hidden></div>
     <div class="prog" id="prog" role="progressbar" aria-label="Progresso do teste" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="pbar"></i></div>
     <div class="pmeta"><span id="pct">0%</span><span id="clock" aria-label="Tempo decorrido">00:00.0</span></div>
   </section>
@@ -837,6 +838,12 @@ function srvLabel(){
 function renderSrv(){
   $("srv").innerHTML=`Servidor: ${esc(srvLabel())}<br>Conexão: ${esc((meta&&meta.asOrganization)||"–")}`;
 }
+function showSrvUse(){
+  const el=$("srvuse");if(!el)return;
+  const lbl=srvLabel();
+  el.textContent="Servidor em uso: "+P().name+(lbl&&lbl!=="–"?" · "+lbl:"");
+  el.hidden=false;
+}
 fetch(`${BASE}/meta`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(m=>{meta=m;if(pos)showLoc(pos);renderSrv()}).catch(()=>{});
 
 // status dos servidores (online, instável ou offline), verificado ao abrir a página
@@ -936,7 +943,7 @@ function setButton(mode){
   b.textContent=mode==="cancel"?"Cancelar teste":mode==="busy"?"Cancelando…":mode==="again"?"Testar novamente":"Iniciar teste";
 }
 function resetUI(){
-  dlPts=[];ulPts=[];usedBytes=0;drawChart();$("bars").innerHTML="";
+  dlPts=[];ulPts=[];usedBytes=0;drawChart();$("bars").innerHTML="";$("srvuse").hidden=true;
   ["ping","lat"].forEach(i=>$(i).innerHTML="–<small> ms</small>");
   ["down","up"].forEach(i=>$(i).innerHTML="–<small> Mbps</small>");
   ["dpk","upk"].forEach(i=>$(i).textContent="pico –");$("jit").textContent="jitter –";
@@ -977,9 +984,9 @@ async function runTest(){
   resetUI();setButton("cancel");startClock();
   let phase="ping";
   try{
-    $("phase").textContent="Escolhendo o melhor servidor…";active=await pickBest(sig);$("provnote").hidden=P().id!=="mlab";renderSrv();
+    $("phase").textContent="Escolhendo o melhor servidor…";active=await pickBest(sig);$("provnote").hidden=P().id!=="mlab";renderSrv();showSrvUse();
     const prov=P();
-    if(prov.id==="mlab"){$("phase").textContent="Localizando servidor…";await prov.prepare(sig);renderSrv()}
+    if(prov.id==="mlab"){$("phase").textContent="Localizando servidor…";await prov.prepare(sig);renderSrv();showSrvUse()}
     step(0);const l=await latency(sig);
     $("ping").innerHTML=`${fmtMs(l.min)}<small> ms</small>`;
     $("lat").innerHTML=`${fmtMs(l.med)}<small> ms</small>`;
