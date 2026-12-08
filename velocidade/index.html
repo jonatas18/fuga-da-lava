@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-YtAGPuYBQTBb4aVdbXa/EFodwhbC89QDscCI565d/Yw=' 'sha256-FLR0X7YvKunjlU93ZJ+dBT9ILolXHXJwvFIXLu6HIkI=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://monitor-site-d5110-default-rtdb.firebaseio.com wss://monitor-site-d5110-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-SSyWGneJIHK4Z0SDTmWORCDc24sHfEKeFYYPip+xQfM=' 'sha256-FLR0X7YvKunjlU93ZJ+dBT9ILolXHXJwvFIXLu6HIkI=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://monitor-site-d5110-default-rtdb.firebaseio.com wss://monitor-site-d5110-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 42 42 26' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='5' fill='%23fff'/%3E%3C/svg%3E">
@@ -344,6 +344,10 @@ button.cancel{border:1px solid #f8717199!important;background:#f8717114!importan
   <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="none" stroke="#38bdf8" stroke-width="1.8"/><circle cx="12" cy="9" r="2.5" fill="#38bdf8"/></svg>
   <div class="txt"><b>Usar sua localização?</b><p>Mostramos a distância até o servidor de teste. É opcional: o teste funciona sem ela.</p></div>
   <div class="acts"><button class="ghost" id="no">Agora não</button><button id="yes">Permitir</button></div>
+</div>
+<div class="consent" id="terms" role="dialog" aria-label="Aceite dos termos de uso" hidden>
+  <div class="txt"><b>Antes de começar</b><p>Para usar o teste de velocidade, você precisa aceitar os <a href="/velocidade/termos-de-uso/" style="color:#93c5fd">Termos de Uso</a> e a <a href="/velocidade/politica-de-privacidade/" style="color:#93c5fd">Política de Privacidade</a>.</p></div>
+  <div class="acts"><button class="ghost" id="tno">Não aceito</button><button id="tyes">Aceitar e continuar</button></div>
 </div>
 <script>
 const BASE="https://speed.cloudflare.com", DUR=8000, $=id=>document.getElementById(id);
@@ -1020,7 +1024,7 @@ async function runTest(){
       $("phase").textContent=netDrop?"Conexão perdida":"Teste cancelado";
     }else{
       $("phase").textContent="Falha no teste";
-      err.textContent=((e instanceof TestError&&e.user)||`Não foi possível medir o ${phase}. Verifique sua conexão e tente de novo.`)+" Se o problema continuar, experimente trocar o servidor de teste.";
+      err.textContent=((e instanceof TestError&&e.user)||`Não foi possível medir o ${phase}. Verifique sua conexão e tente de novo.`)+" Se o problema continuar, tente de novo mais tarde.";
       err.style.display="block";
       console.warn("[teste de velocidade]",phase,e);
     }
@@ -1035,7 +1039,14 @@ function cancelTest(){
   if(!running||!current)return;
   userCancel=true;setButton("busy");current.abort();
 }
-$("go").onclick=()=>running?cancelTest():runTest();
+// aceite dos termos: salvo no navegador; na próxima visita não pede de novo
+const TERMS_KEY="velocidade-termos";
+const termsOK=()=>{try{return localStorage.getItem(TERMS_KEY)==="1"}catch(e){return false}};
+const showTerms=()=>{$("terms").hidden=false};
+$("tyes").onclick=()=>{try{localStorage.setItem(TERMS_KEY,"1")}catch(e){}$("terms").hidden=true};
+$("tno").onclick=()=>{$("terms").hidden=true};
+if(!termsOK())showTerms();
+$("go").onclick=()=>{if(running){cancelTest();return}if(!termsOK()){showTerms();return}runTest()};
 addEventListener("pagehide",()=>{if(current)current.abort()});
 addEventListener("offline",()=>{if(running&&current){netDrop=true;const e=$("err");e.textContent="A conexão com a internet caiu durante o teste. Conecte-se e tente de novo.";e.style.display="block";current.abort()}});
 </script>
