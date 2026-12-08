@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-72nvXStpi9LQIld4z32ZyQ7ETciuXZkDxfPCD5FXhLk='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://monitor-site-d5110-default-rtdb.firebaseio.com https://securetoken.googleapis.com https://identitytoolkit.googleapis.com; frame-src https://monitor-site-d5110.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-iAU+vLSDdCdEq48/0JaCahavmpHWzh4hDAq/vgbaUYM='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://monitor-site-d5110-default-rtdb.firebaseio.com https://securetoken.googleapis.com https://identitytoolkit.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0e0e12">
 <title>Monitor de visitas</title>
@@ -120,19 +120,22 @@
   .caixa h1 { font-size: 22px; margin-bottom: 8px; }
   .caixa p { color: var(--cinza); line-height: 1.6; font-size: 15px; }
   .caixa p.nota { font-size: 13px; color: var(--cinza-2); margin-top: 18px; }
-  .btn-google {
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-    width: 100%; background: #fff; color: #222; border-radius: 999px;
-    padding: 13px 20px; font-size: 15px; font-weight: 600; margin-top: 22px;
-    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.35);
+  .caixa input {
+    width: 100%; background: var(--cartao-2); border: 1px solid var(--borda); color: var(--texto);
+    border-radius: 12px; padding: 13px 16px; font-size: 15px; margin-top: 10px; outline: none; font-family: inherit;
   }
-  .btn-google:active { transform: scale(0.98); }
-  .btn-google .g {
-    width: 20px; height: 20px; border-radius: 50%; flex: none;
-    background: conic-gradient(#ea4335 0 25%, #fbbc05 25% 50%, #34a853 50% 75%, #4285f4 75% 100%);
-    color: #fff; font-size: 12px; font-weight: 800;
-    display: flex; align-items: center; justify-content: center;
+  .caixa input:focus { border-color: var(--azul); box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.25); }
+  .btn-entrar {
+    width: 100%; background: var(--gradiente); color: #fff; border-radius: 999px;
+    padding: 13px 20px; font-size: 15px; font-weight: 600; margin-top: 14px;
+    box-shadow: 0 3px 14px rgba(47, 111, 237, 0.3);
   }
+  .btn-entrar:active { transform: scale(0.98); }
+  .link-senha {
+    display: inline-block; margin-top: 14px; color: var(--azul-claro); font-size: 14px;
+    background: none; padding: 0;
+  }
+  .msg-ok { color: var(--azul-claro); min-height: 20px; font-size: 14px; margin-top: 10px; }
   .erro { color: #ff9a9a; min-height: 20px; font-size: 14px; margin-top: 10px; }
 
   /* ---------- Celular em pé ---------- */
@@ -188,8 +191,12 @@
       </div>
       <h1>Monitor de visitas</h1>
       <p>Veja quem está acessando o seu site, com IP, país e hora de cada visita.</p>
-      <button id="btn-entrar" class="btn-google"><span class="g">G</span> Entrar com Google</button>
+      <input type="email" id="email" placeholder="E-mail" value="jonatasnapivoski17@gmail.com" autocomplete="username">
+      <input type="password" id="senha" placeholder="Senha" autocomplete="current-password">
+      <button id="btn-entrar" class="btn-entrar">Entrar</button>
       <p id="erro-login" class="erro"></p>
+      <p id="msg-senha" class="msg-ok"></p>
+      <button id="link-senha" class="link-senha">Esqueci a senha</button>
       <p class="nota">Somente a conta do dono do site tem acesso.</p>
     </div>
   </div>
@@ -253,9 +260,9 @@
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       </div>
       <h1>Sem acesso</h1>
-      <p>Esta conta Google não tem acesso ao painel de visitas.</p>
+      <p>Esta conta não tem acesso ao painel de visitas.</p>
       <p id="email-negado"></p>
-      <button id="btn-sair-2" class="btn-sair" style="margin-top:22px">Sair e trocar de conta</button>
+      <button id="btn-sair-2" class="btn-sair" style="margin-top:22px">Voltar para o login</button>
     </div>
   </div>
 
@@ -392,14 +399,35 @@ document.querySelectorAll(".periodo button").forEach(function (btn) {
 });
 document.getElementById("btn-atualizar").addEventListener("click", carregar);
 
+function mensagemErro(codigo) {
+  if (codigo === "auth/wrong-password" || codigo === "auth/invalid-credential" || codigo === "auth/user-not-found") return "E-mail ou senha incorretos.";
+  if (codigo === "auth/too-many-requests") return "Muitas tentativas. Aguarde um pouco e tente de novo.";
+  if (codigo === "auth/invalid-email") return "E-mail inválido.";
+  if (codigo === "auth/network-request-failed") return "Sem conexão. Verifique a internet e tente de novo.";
+  return "Não consegui entrar. Tente de novo.";
+}
+
 document.getElementById("btn-entrar").onclick = function () {
-  document.getElementById("erro-login").textContent = "";
-  var provedor = new firebase.auth.GoogleAuthProvider();
-  provedor.setCustomParameters({ prompt: "select_account" });
-  auth.signInWithPopup(provedor).catch(function () {
-    auth.signInWithRedirect(provedor);
-  }).catch(function () {
-    document.getElementById("erro-login").textContent = "Não consegui abrir o login. Tente de novo.";
+  var email = document.getElementById("email").value.trim();
+  var senha = document.getElementById("senha").value;
+  var erro = document.getElementById("erro-login");
+  erro.textContent = "";
+  document.getElementById("msg-senha").textContent = "";
+  if (!email || !senha) { erro.textContent = "Digite o e-mail e a senha."; return; }
+  auth.signInWithEmailAndPassword(email, senha).catch(function (e) {
+    erro.textContent = mensagemErro(e.code);
+  });
+};
+
+document.getElementById("link-senha").onclick = function () {
+  var email = document.getElementById("email").value.trim();
+  var erro = document.getElementById("erro-login");
+  if (!email) { erro.textContent = "Digite o e-mail para receber o link de redefinição."; return; }
+  auth.sendPasswordResetEmail(email).then(function () {
+    erro.textContent = "";
+    document.getElementById("msg-senha").textContent = "E-mail de redefinição enviado para " + email + ".";
+  }).catch(function (e) {
+    erro.textContent = mensagemErro(e.code);
   });
 };
 
