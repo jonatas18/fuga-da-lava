@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-iAU+vLSDdCdEq48/0JaCahavmpHWzh4hDAq/vgbaUYM='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://monitor-site-d5110-default-rtdb.firebaseio.com https://securetoken.googleapis.com https://identitytoolkit.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-0YvH8UBaTQVF1rScZ/N4VFMSD421k8lZGGPMIfStBTE='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://monitor-site-d5110-default-rtdb.firebaseio.com https://securetoken.googleapis.com https://identitytoolkit.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0e0e12">
 <title>Monitor de visitas</title>
@@ -120,10 +120,22 @@
   .caixa h1 { font-size: 22px; margin-bottom: 8px; }
   .caixa p { color: var(--cinza); line-height: 1.6; font-size: 15px; }
   .caixa p.nota { font-size: 13px; color: var(--cinza-2); margin-top: 18px; }
+  .caixa label {
+    display: block; text-align: left; font-size: 13px; font-weight: 600;
+    color: var(--cinza); margin: 16px 0 0;
+  }
   .caixa input {
     width: 100%; background: var(--cartao-2); border: 1px solid var(--borda); color: var(--texto);
-    border-radius: 12px; padding: 13px 16px; font-size: 15px; margin-top: 10px; outline: none; font-family: inherit;
+    border-radius: 12px; padding: 14px 16px; font-size: 16px; margin-top: 6px; outline: none; font-family: inherit;
   }
+  .campo-senha { position: relative; }
+  .campo-senha input { padding-right: 76px; }
+  .campo-senha button {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    background: none; color: var(--azul-claro); font-size: 13px; font-weight: 600; padding: 8px;
+  }
+  .explica { color: var(--cinza); font-size: 14px; line-height: 1.5; margin: -6px 0 18px; }
+  .btn-entrar:disabled { opacity: 0.6; }
   .caixa input:focus { border-color: var(--azul); box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.25); }
   .btn-entrar {
     width: 100%; background: var(--gradiente); color: #fff; border-radius: 999px;
@@ -149,7 +161,10 @@
     .visita { grid-template-columns: 1fr; gap: 2px; padding: 14px 16px; }
     .visita .hora { text-align: left; }
     .visita .hora b { display: inline; margin-right: 8px; }
-    .usuario .email { max-width: 130px; }
+    header { flex-direction: column; align-items: flex-start; }
+    .usuario { width: 100%; justify-content: space-between; }
+    .usuario .email { max-width: none; flex: 1; min-width: 0; }
+    .explica { margin-bottom: 14px; }
     .busca-wrap { flex-basis: 100%; }
     .periodo { flex: 1; }
     .periodo button { flex: 1; padding: 8px 6px; }
@@ -168,6 +183,17 @@
     .cartao .icone { display: none; }
     .cartao .valor { font-size: 20px; }
     header { margin-bottom: 14px; }
+  }
+
+  /* ---------- Telas bem pequenas ---------- */
+  @media (max-width: 380px) {
+    .wrap { padding: 14px 10px 28px; }
+    .caixa { padding: 24px 16px; }
+    .resumo { gap: 8px; }
+    .cartao { padding: 11px; }
+    .cartao .valor { font-size: 20px; }
+    .visita { padding: 12px 14px; }
+    .marca h1 { font-size: 19px; }
   }
 
   /* ---------- PC / telas grandes ---------- */
@@ -191,13 +217,20 @@
       </div>
       <h1>Monitor de visitas</h1>
       <p>Veja quem está acessando o seu site, com IP, país e hora de cada visita.</p>
-      <input type="email" id="email" placeholder="E-mail" value="jonatasnapivoski17@gmail.com" autocomplete="username">
-      <input type="password" id="senha" placeholder="Senha" autocomplete="current-password">
-      <button id="btn-entrar" class="btn-entrar">Entrar</button>
+      <form id="form-login">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" placeholder="Seu e-mail" value="jonatasnapivoski17@gmail.com" autocomplete="username" inputmode="email">
+        <label for="senha">Senha</label>
+        <div class="campo-senha">
+          <input type="password" id="senha" placeholder="Sua senha" autocomplete="current-password">
+          <button type="button" id="btn-ver-senha">Mostrar</button>
+        </div>
+        <button id="btn-entrar" type="submit" class="btn-entrar">Entrar</button>
+      </form>
       <p id="erro-login" class="erro"></p>
       <p id="msg-senha" class="msg-ok"></p>
       <button id="link-senha" class="link-senha">Esqueci a senha</button>
-      <p class="nota">Somente a conta do dono do site tem acesso.</p>
+      <p class="nota">Entre com o e-mail e a senha que você criou para o painel. Somente a conta do dono do site tem acesso.</p>
     </div>
   </div>
 
@@ -214,6 +247,8 @@
       </div>
       <div class="usuario"><span class="email" id="email-usuario"></span><button id="btn-sair" class="btn-sair">Sair</button></div>
     </header>
+
+    <p class="explica">Cada linha abaixo é uma visita ao seu site: o endereço (IP) de quem acessou, o país e a hora.</p>
 
     <div class="resumo">
       <div class="cartao">
@@ -407,16 +442,29 @@ function mensagemErro(codigo) {
   return "Não consegui entrar. Tente de novo.";
 }
 
-document.getElementById("btn-entrar").onclick = function () {
+document.getElementById("form-login").addEventListener("submit", function (ev) {
+  ev.preventDefault();
   var email = document.getElementById("email").value.trim();
   var senha = document.getElementById("senha").value;
   var erro = document.getElementById("erro-login");
+  var botao = document.getElementById("btn-entrar");
   erro.textContent = "";
   document.getElementById("msg-senha").textContent = "";
   if (!email || !senha) { erro.textContent = "Digite o e-mail e a senha."; return; }
+  botao.disabled = true;
+  botao.textContent = "Entrando...";
   auth.signInWithEmailAndPassword(email, senha).catch(function (e) {
     erro.textContent = mensagemErro(e.code);
+    botao.disabled = false;
+    botao.textContent = "Entrar";
   });
+});
+
+document.getElementById("btn-ver-senha").onclick = function () {
+  var campo = document.getElementById("senha");
+  var mostrar = campo.type === "password";
+  campo.type = mostrar ? "text" : "password";
+  this.textContent = mostrar ? "Ocultar" : "Mostrar";
 };
 
 document.getElementById("link-senha").onclick = function () {
