@@ -14,24 +14,71 @@
   th { color: #aaa; }
   .vazio { color: #aaa; padding: 16px; }
   a { color: #7ab8ff; }
+  button { background: #fff; color: #111; border: none; border-radius: 6px; padding: 12px 20px; font-size: 15px; cursor: pointer; }
+  button.sair { background: #333; color: #eee; padding: 6px 12px; font-size: 13px; margin-left: 8px; }
+  .topo { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .topo span { color: #aaa; font-size: 14px; }
+  .caixa { max-width: 420px; margin: 60px auto; text-align: center; background: #1c1c1c; padding: 32px 24px; border-radius: 10px; }
+  .caixa p { color: #aaa; }
+  .erro { color: #ff9a9a; }
 </style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 </head>
 <body>
-<h1>Monitor de visitas</h1>
-<p class="sub">Quem está acessando jonatasnapivosk.com.br — atualiza sozinho a cada 30 segundos.</p>
-<div class="total">Total de visitas registradas: <b id="total">...</b></div>
-<table>
-  <thead>
-    <tr><th>IP</th><th>País</th><th>Hora</th></tr>
-  </thead>
-  <tbody id="linhas">
-    <tr><td colspan="3" class="vazio">Carregando...</td></tr>
-  </tbody>
-</table>
-<p class="sub"><a href="/">Voltar para a Sala de Jogos</a></p>
+<div id="tela-login" class="caixa" style="display:none">
+  <h1>Monitor de visitas</h1>
+  <p>Entre com a sua conta Google para ver quem está acessando jonatasnapivosk.com.br.</p>
+  <button id="btn-entrar">Entrar com Google</button>
+  <p id="erro-login" class="erro"></p>
+</div>
+
+<div id="tela-painel" style="display:none">
+  <div class="topo">
+    <h1>Monitor de visitas</h1>
+    <span><span id="email-usuario"></span><button id="btn-sair" class="sair">Sair</button></span>
+  </div>
+  <p class="sub">Quem está acessando jonatasnapivosk.com.br — atualiza sozinho a cada 30 segundos.</p>
+  <div class="total">Total de visitas registradas: <b id="total">...</b></div>
+  <table>
+    <thead>
+      <tr><th>IP</th><th>País</th><th>Hora</th></tr>
+    </thead>
+    <tbody id="linhas">
+      <tr><td colspan="3" class="vazio">Carregando...</td></tr>
+    </tbody>
+  </table>
+  <p class="sub"><a href="/">Voltar para a Sala de Jogos</a></p>
+</div>
+
+<div id="tela-sem-acesso" class="caixa" style="display:none">
+  <h1>Sem acesso</h1>
+  <p>Esta conta Google não tem acesso ao painel de visitas.</p>
+  <button id="btn-sair-2" class="sair">Sair e trocar de conta</button>
+</div>
+
 <script>
-var DB = "https://monitor-site-d5110-default-rtdb.firebaseio.com";
+var firebaseConfig = {
+  apiKey: "AIzaSyBf4xTjuJfo4kbbiScZoWvfaPEn54I0yoU",
+  authDomain: "monitor-site-d5110.firebaseapp.com",
+  databaseURL: "https://monitor-site-d5110-default-rtdb.firebaseio.com",
+  projectId: "monitor-site-d5110",
+  storageBucket: "monitor-site-d5110.firebasestorage.app",
+  messagingSenderId: "376957048502",
+  appId: "1:376957048502:web:35b17dcb576faa4e6a7817"
+};
+firebase.initializeApp(firebaseConfig);
+var auth = firebase.auth();
+var DONO = "jonatasnapivoski17@gmail.com";
+var DB = firebaseConfig.databaseURL;
 var nomes = new Intl.DisplayNames(["pt-BR"], { type: "region" });
+var intervalo = null;
+
+function mostrar(id) {
+  ["tela-login", "tela-painel", "tela-sem-acesso"].forEach(function (t) {
+    document.getElementById(t).style.display = t === id ? "" : "none";
+  });
+}
 
 function pais(codigo) {
   if (!codigo || codigo === "?") return "-";
@@ -43,28 +90,50 @@ function hora(iso) {
 }
 
 function carregar() {
-  fetch(DB + "/visits.json")
-    .then(function (r) { return r.json(); })
-    .then(function (dados) {
-      var visitas = dados ? Object.keys(dados).map(function (k) { return dados[k]; }) : [];
-      visitas.sort(function (a, b) { return new Date(b.time) - new Date(a.time); });
-      document.getElementById("total").textContent = visitas.length;
-      var corpo = document.getElementById("linhas");
-      if (!visitas.length) {
-        corpo.innerHTML = '<tr><td colspan="3" class="vazio">Nenhuma visita registrada ainda.</td></tr>';
-        return;
-      }
-      corpo.innerHTML = visitas.map(function (v) {
-        return "<tr><td>" + v.ip + "</td><td>" + pais(v.country) + "</td><td>" + hora(v.time) + "</td></tr>";
-      }).join("");
-    })
-    .catch(function () {
-      document.getElementById("linhas").innerHTML = '<tr><td colspan="3" class="vazio">Não consegui carregar as visitas. Tente recarregar a página.</td></tr>';
-    });
+  auth.currentUser.getIdToken().then(function (token) {
+    return fetch(DB + "/visits.json?auth=" + token);
+  }).then(function (r) { return r.json(); })
+  .then(function (dados) {
+    var visitas = dados && !dados.error ? Object.keys(dados).map(function (k) { return dados[k]; }) : [];
+    visitas.sort(function (a, b) { return new Date(b.time) - new Date(a.time); });
+    document.getElementById("total").textContent = visitas.length;
+    var corpo = document.getElementById("linhas");
+    if (!visitas.length) {
+      corpo.innerHTML = '<tr><td colspan="3" class="vazio">Nenhuma visita registrada ainda.</td></tr>';
+      return;
+    }
+    corpo.innerHTML = visitas.map(function (v) {
+      return "<tr><td>" + v.ip + "</td><td>" + pais(v.country) + "</td><td>" + hora(v.time) + "</td></tr>";
+    }).join("");
+  })
+  .catch(function () {
+    document.getElementById("linhas").innerHTML = '<tr><td colspan="3" class="vazio">Não consegui carregar as visitas. Tente recarregar a página.</td></tr>';
+  });
 }
 
-carregar();
-setInterval(carregar, 30000);
+document.getElementById("btn-entrar").onclick = function () {
+  document.getElementById("erro-login").textContent = "";
+  var provedor = new firebase.auth.GoogleAuthProvider();
+  auth.signInWithPopup(provedor).catch(function () {
+    auth.signInWithRedirect(provedor);
+  }).catch(function (e) {
+    document.getElementById("erro-login").textContent = "Não consegui abrir o login. Tente de novo.";
+  });
+};
+
+function sair() { auth.signOut(); }
+document.getElementById("btn-sair").onclick = sair;
+document.getElementById("btn-sair-2").onclick = sair;
+
+auth.onAuthStateChanged(function (usuario) {
+  if (intervalo) { clearInterval(intervalo); intervalo = null; }
+  if (!usuario) { mostrar("tela-login"); return; }
+  if (usuario.email !== DONO) { mostrar("tela-sem-acesso"); return; }
+  document.getElementById("email-usuario").textContent = usuario.email;
+  mostrar("tela-painel");
+  carregar();
+  intervalo = setInterval(carregar, 30000);
+});
 </script>
 </body>
 </html>
