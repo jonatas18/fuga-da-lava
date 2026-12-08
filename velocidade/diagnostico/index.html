@@ -41,7 +41,19 @@
       upd["history/"+key]={at:Date.now(),d:0,u:0,p:0,srv:"Diagnostico",cls:"Teste",cc:"BR"};
       upd["hwriters/"+u.uid+"/last"]=firebase.database.ServerValue.TIMESTAMP;
       log("gravando teste em history/"+key+" ...");
-      return firebase.database().ref().update(upd).then(function(){log("GRAVACAO OK chave="+key);}).catch(function(e){log("gravacao falhou: "+(e&&e.code?e.code+" ":"")+(e&&e.message?e.message:e));});
+      return firebase.database().ref().update(upd).then(function(){
+        log("GRAVACAO OK chave="+key);
+        log("LEITURA: pedindo /history...");
+        var leu=false;
+        setTimeout(function(){if(!leu)log("LEITURA: sem resposta em 10s");},10000);
+        return firebase.database().ref("history").orderByChild("at").limitToLast(30).once("value").then(function(s){
+          leu=true;
+          var v=s.val();
+          if(!v){log("LEITURA: snapshot vazio");return;}
+          var ks=Object.keys(v);
+          log("LEITURA OK: "+ks.length+" entradas; primeira at="+v[ks[0]].at+" d="+v[ks[0]].d);
+        }).catch(function(e){leu=true;log("LEITURA ERRO: "+(e&&e.code?e.code+" ":"")+(e&&e.message?e.message:e));});
+      }).catch(function(e){log("gravacao falhou: "+(e&&e.code?e.code+" ":"")+(e&&e.message?e.message:e));});
     }).catch(function(e){
       log("tentativa "+n+" falhou: "+(e&&e.code?e.code+" ":"")+(e&&e.message?e.message:e));
       if(n<3)setTimeout(function(){tentar(n+1);},5000*n);
