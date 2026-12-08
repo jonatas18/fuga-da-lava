@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Diagnostico temporario</title>
+</head>
+<body>
+<h1>Diagnostico temporario</h1>
+<pre id="r">aguardando...</pre>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+(function(){
+  var out=[];
+  function log(s){out.push(new Date().toLocaleTimeString("pt-BR")+" "+s);document.getElementById("r").textContent=out.join("\n");}
+  try{if(!firebase.apps.length)firebase.initializeApp({apiKey:"AIzaSyBf4xTjuJfo4kbbiScZoWvfaPEn54I0yoU",authDomain:"monitor-site-d5110.firebaseapp.com",databaseURL:"https://monitor-site-d5110-default-rtdb.firebaseio.com",projectId:"monitor-site-d5110",storageBucket:"monitor-site-d5110.firebasestorage.app",messagingSenderId:"376957048502",appId:"1:376957048502:web:35b17dcb576faa4e6a7817"});}catch(e){log("init erro: "+e.message);return;}
+  function entrar(){
+    return firebase.auth().signInAnonymously().then(function(c){
+      var u=(c&&c.user)||firebase.auth().currentUser;
+      if(!u)throw new Error("sem usuario");
+      log("login ok uid="+u.uid.slice(0,8));
+      return u.getIdToken(true).then(function(){log("token ok");return u;});
+    }).catch(function(e){
+      log("login/token falhou: "+(e&&e.code?e.code+" ":"")+(e&&e.message?e.message:e));
+      return firebase.auth().signOut().then(function(){
+        log("saiu, tentando login novo...");
+        return firebase.auth().signInAnonymously();
+      }).then(function(c){
+        var u=(c&&c.user)||firebase.auth().currentUser;
+        log("login novo ok uid="+(u?u.uid.slice(0,8):"?"));
+        return u;
+      });
+    });
+  }
+  function tentar(n){
+    entrar().then(function(u){
+      log("usuario atual: "+(firebase.auth().currentUser?firebase.auth().currentUser.uid.slice(0,8):"nulo"));
+      var key=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+      var upd={};
+      upd["history/"+key]={at:Date.now(),d:0,u:0,p:0,srv:"Diagnostico",cls:"Teste",cc:"BR"};
+      upd["hwriters/"+u.uid+"/last"]=firebase.database.ServerValue.TIMESTAMP;
+      log("gravando teste em history/"+key+" ...");
+      return firebase.database().ref().update(upd).then(function(){log("GRAVACAO OK chave="+key);}).catch(function(e){log("gravacao falhou: "+(e&&e.code?e.code+" ":"")+(e&&e.message?e.message:e));});
+    }).catch(function(e){
+      log("tentativa "+n+" falhou: "+(e&&e.code?e.code+" ":"")+(e&&e.message?e.message:e));
+      if(n<3)setTimeout(function(){tentar(n+1);},5000*n);
+      else log("FIM: 3 tentativas sem sucesso");
+    });
+  }
+  log("inicio");
+  tentar(1);
+})();
+</script>
+</body>
+</html>

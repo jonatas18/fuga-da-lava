@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-B9UT/L7WDZyYK/rw06fvWcUfkHo/RRX130Hz/u99ouk=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://monitor-site-d5110-default-rtdb.firebaseio.com wss://monitor-site-d5110-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-EVCDzvGszrLwk3/4kwzvvGUKuc/AumkSGRg/N7i+g3E=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://monitor-site-d5110-default-rtdb.firebaseio.com wss://monitor-site-d5110-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 42 42 26' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='5' fill='%23fff'/%3E%3C/svg%3E">
@@ -891,6 +891,7 @@ function renderStatus(){
   };
   el.innerHTML=part("Cloudflare",STATUS.cf)+" · "+part("Measurement Lab",STATUS.mlab);
 }
+let statusRetry=0;
 async function probeStatus(){
   const t0=performance.now();
   try{const r=await fetch(BASE+"/__down?bytes=0",{cache:"no-store"});const ms=Math.round(performance.now()-t0);
@@ -900,8 +901,10 @@ async function probeStatus(){
   try{const r=await fetch(LOCATE,{cache:"no-store"});const j=await r.json();const ms=Math.round(performance.now()-t1);
     STATUS.mlab=(r.ok&&j.results&&j.results.length)?{state:ms<400?"online":"instável",ms}:{state:"offline",ms:null}}catch(e){STATUS.mlab={state:"offline",ms:null}}
   renderStatus();
+  if((STATUS.cf&&STATUS.cf.state==="offline")||(STATUS.mlab&&STATUS.mlab.state==="offline")){if(statusRetry<3){statusRetry++;setTimeout(probeStatus,10000)}}else statusRetry=0;
 }
 probeStatus();
+setInterval(probeStatus,60000);
 
 let locErr=0;
 function getLocation(){locErr=0;return new Promise(r=>{if(!navigator.geolocation){locErr=-1;return r(null)}navigator.geolocation.getCurrentPosition(p=>r(p),e=>{locErr=e&&e.code||0;r(null)},{enableHighAccuracy:false,timeout:10000,maximumAge:60000})})}
