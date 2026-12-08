@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-uyiIyasP+/oMkalZYgyJR3mv1uYY+7w+N5ppryyfOK0=' 'sha256-FLR0X7YvKunjlU93ZJ+dBT9ILolXHXJwvFIXLu6HIkI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://ipapi.co https://monitor-site-d5110-default-rtdb.firebaseio.com wss://monitor-site-d5110-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-VFFxrc5y8l5lBbI9mi1f0oJGskG5BtgLqgrajOnz98Y=' 'sha256-FLR0X7YvKunjlU93ZJ+dBT9ILolXHXJwvFIXLu6HIkI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://ipapi.co https://monitor-site-d5110-default-rtdb.firebaseio.com wss://monitor-site-d5110-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 42 42 26' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='5' fill='%23fff'/%3E%3C/svg%3E">
@@ -124,6 +124,26 @@ button.cancel{background:transparent;border:1px solid #f87171;color:#fca5a5}
 .chip.t2{color:var(--ink);border-color:var(--ok)}
 .chip.t1{color:var(--ink);border-color:#fbbf24}
 .chip.t0{color:#fca5a5;border-color:#f87171}
+.sumwrap{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px));z-index:20}
+.sumwrap[hidden]{display:none}
+.sum{width:min(480px,100%);max-height:100%;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 16px 40px #000c}
+.sum h2{margin:0 0 10px;font-size:1.05rem}
+.sumclass{display:flex;align-items:baseline;gap:10px}
+.sumclass b{font-size:1.8rem;line-height:1.1}
+.sumclass span{color:var(--muted);font-size:.9rem}
+.sum .qdesc{margin:4px 0 12px}
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sumgrid div{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:10px;padding:8px 10px;min-width:0}
+.sumgrid span{display:block;color:var(--muted);font-size:.74rem}
+.sumgrid b{display:block;font-size:1.1rem;margin-top:2px;font-variant-numeric:tabular-nums}
+.sumacts{display:flex;gap:8px;margin-top:14px}
+.sumacts button{width:auto;flex:1;padding:11px}
+.sumacts .ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+button.lnk{width:auto;min-height:0;padding:0;background:none;border:0;color:var(--dl);font-size:.85rem;font-weight:500;text-decoration:underline}
+button.lnk[hidden]{display:none}
+.locrow{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:-4px 0 0}
+.locrow .note{margin:0}
+.locrow .lnk{min-height:32px}
 </style>
 </head>
 <body>
@@ -136,7 +156,7 @@ button.cancel{background:transparent;border:1px solid #f87171;color:#fca5a5}
     <div class="srv" id="srv">Servidor: –<br>Conexão: –</div>
     <button class="fsb" id="fs" aria-label="Tela cheia" hidden>⛶</button>
   </header>
-  <p class="note" id="loc" style="margin:-4px 0 0">Localização opcional: mostra a distância até o servidor de teste.</p>
+  <div class="locrow"><p class="note" id="loc">Localização opcional: mostra a distância até o servidor de teste.</p><button class="lnk" id="locbtn" hidden>Usar localização</button></div>
 
   <div class="steps" aria-label="Etapas">
     <div class="step" id="s0" style="--c:var(--png)">Ping</div>
@@ -174,7 +194,7 @@ button.cancel{background:transparent;border:1px solid #f87171;color:#fca5a5}
   </div>
 
   <section class="panel" id="quality">
-    <p class="title"><span>Qualidade da conexão</span><span id="qscore"></span></p>
+    <p class="title"><span>Qualidade da conexão</span><span><span id="qscore"></span> <button class="lnk" id="sopen" hidden>Ver resumo</button></span></p>
     <div class="qhead"><div class="badge" id="qclass">–</div><div class="qdesc" id="qdesc">Faça um teste para classificar sua conexão.</div></div>
     <div class="qgrid">
       <div class="stat" style="--c:var(--line)"><span>Perda de pacotes</span><b id="loss">–</b><i id="losst">estimada</i></div>
@@ -210,6 +230,26 @@ button.cancel{background:transparent;border:1px solid #f87171;color:#fca5a5}
   <p class="note">Usa os servidores da Cloudflare e consome cerca de 100 MB por teste. Abra este arquivo no navegador para medir. A perda de pacotes é estimada pelas requisições que ficam sem resposta, e o bufferbloat compara a latência parada com a latência durante download e upload. Os resultados variam com Wi-Fi, horário e uso da rede.</p>
 </main>
 
+<div class="sumwrap" id="sumwrap" hidden>
+  <div class="sum" role="dialog" aria-modal="true" aria-labelledby="sumtitle">
+    <h2 id="sumtitle">Resumo do teste</h2>
+    <div class="sumclass"><b id="sclass">–</b><span id="sscore"></span></div>
+    <p class="qdesc" id="sdesc"></p>
+    <div class="sumgrid">
+      <div style="--c:var(--dl)"><span>Download</span><b id="sdl">–</b></div>
+      <div style="--c:var(--ul)"><span>Upload</span><b id="sul">–</b></div>
+      <div style="--c:var(--png)"><span>Ping</span><b id="sping">–</b></div>
+      <div style="--c:var(--png)"><span>Jitter</span><b id="sjit">–</b></div>
+      <div style="--c:var(--line)"><span>Perda de pacotes</span><b id="sloss">–</b></div>
+      <div style="--c:var(--line)"><span>Bufferbloat</span><b id="sbloat">–</b></div>
+      <div style="--c:var(--line)"><span>Estabilidade</span><b id="sstab">–</b></div>
+      <div style="--c:var(--line)"><span>Duração</span><b id="sdur">–</b></div>
+    </div>
+    <div class="uses" id="suses"></div>
+    <p class="note" id="smeta"></p>
+    <div class="sumacts"><button class="ghost" id="scopy">Copiar resumo</button><button id="sclose">Fechar</button></div>
+  </div>
+</div>
 <div class="consent" id="consent" role="dialog" aria-label="Permissão de localização" hidden>
   <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="none" stroke="#38bdf8" stroke-width="1.8"/><circle cx="12" cy="9" r="2.5" fill="#38bdf8"/></svg>
   <div class="txt"><b>Usar sua localização?</b><p>Mostramos a distância até o servidor de teste. É opcional: o teste funciona sem ela.</p></div>
@@ -538,17 +578,72 @@ fetch(`${BASE}/meta`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json(
   $("srv").innerHTML=`Servidor: ${m.colo?.city||m.colo?.iata||"–"}<br>Conexão: ${m.asOrganization||"–"}`;
 }).catch(()=>{});
 
-function getLocation(){return new Promise(r=>{if(!navigator.geolocation)return r(null);navigator.geolocation.getCurrentPosition(p=>r(p),()=>r(null),{enableHighAccuracy:false,timeout:10000,maximumAge:60000})})}
+let locErr=0;
+function getLocation(){locErr=0;return new Promise(r=>{if(!navigator.geolocation){locErr=-1;return r(null)}navigator.geolocation.getCurrentPosition(p=>r(p),e=>{locErr=e&&e.code||0;r(null)},{enableHighAccuracy:false,timeout:10000,maximumAge:60000})})}
 function km(a,b,c,d){const t=x=>x*Math.PI/180,dl=t(c-a),dn=t(d-b),h=Math.sin(dl/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(h))}
 function showLoc(p){const {latitude:la,longitude:lo,accuracy:ac}=p.coords;let t=`Local: ${la.toFixed(2)}, ${lo.toFixed(2)} (±${Math.round(ac)} m)`;const c=meta&&meta.colo;if(c&&typeof c.lat==="number"&&typeof c.lon==="number")t+=` · distância até o servidor: ${Math.round(km(la,lo,c.lat,c.lon))} km`;$("loc").textContent=t}
 {const f=document.documentElement;if(f.requestFullscreen){$("fs").hidden=false;$("fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():f.requestFullscreen()}catch(e){}}}}
 let pos=null;
-function consentGet(){try{return localStorage.getItem("velocidade-loc")}catch(e){return null}}
-function consentSet(v){try{localStorage.setItem("velocidade-loc",v)}catch(e){}}
-async function askLoc(){const p=await getLocation();$("consent").hidden=true;if(p){pos=p;showLoc(p);consentSet("sim")}else{$("loc").textContent="Localização não permitida. O teste funciona normalmente sem ela.";consentSet("nao")}}
+const locBtn=$("locbtn");
+async function askLoc(){
+  locBtn.hidden=true;$("consent").hidden=true;$("loc").textContent="Obtendo localização…";
+  const p=await getLocation();
+  if(p){pos=p;showLoc(p);locBtn.hidden=true}
+  else{
+    $("loc").textContent=locErr===1?"Localização bloqueada. Libere nas configurações do navegador para este site e toque em “Usar localização”. O teste funciona normalmente sem ela.":
+      locErr===-1?"Este navegador não oferece localização. O teste funciona normalmente sem ela.":
+      "Não foi possível obter a localização. Você pode tentar de novo. O teste funciona normalmente sem ela.";
+    locBtn.hidden=locErr===-1;
+  }
+}
 $("yes").onclick=askLoc;
-$("no").onclick=()=>{consentSet("nao");$("consent").hidden=true;$("loc").textContent="Localização desativada. O teste funciona normalmente."};
-{const s=consentGet();if(s==="sim")askLoc();else if(s!=="nao")setTimeout(()=>{$("consent").hidden=false},600)}
+locBtn.onclick=askLoc;
+$("no").onclick=()=>{$("consent").hidden=true;$("loc").textContent="Localização desativada. O teste funciona normalmente.";locBtn.hidden=false};
+// a cada carregamento da página, pergunta de novo (sem lembrar a escolha anterior)
+setTimeout(()=>{$("consent").hidden=false},600);
+// ---------- resumo ao concluir ----------
+let lastSummary=null, sumOpener=null;
+function summaryText(r){
+  return ["Resumo do teste de velocidade ("+r.when+")",
+    `Classificação: ${r.cls.name} (${r.cls.score}/100)`,
+    `Download: ${r.dl} · Upload: ${r.ul}`,
+    `Ping: ${r.ping} · Jitter: ${r.jit}`,
+    `Perda de pacotes: ${r.loss} · Bufferbloat: ${r.bloat} · Estabilidade: ${r.stab}`,
+    `Duração: ${r.dur} · ${r.data}`].join("\n");
+}
+function openSummary(r){
+  if(r)lastSummary=r;else r=lastSummary;
+  if(!r)return;
+  $("sclass").textContent=r.cls.name;$("sclass").style.color=TONE[r.cls.tone];
+  $("sscore").textContent=`${r.cls.score}/100`;
+  $("sdesc").textContent=r.desc;
+  [["sdl",r.dl],["sul",r.ul],["sping",r.ping],["sjit",r.jit],["sloss",r.loss],["sbloat",r.bloat],["sstab",r.stab],["sdur",r.dur]].forEach(([id,v])=>$(id).textContent=v);
+  $("suses").innerHTML=$("uses").innerHTML;
+  $("smeta").textContent=`${r.data} · ${r.when}`;
+  $("scopy").textContent="Copiar resumo";
+  sumOpener=document.activeElement;
+  $("sumwrap").hidden=false;$("sopen").hidden=false;$("sclose").focus();
+}
+function closeSummary(){
+  if($("sumwrap").hidden)return;
+  $("sumwrap").hidden=true;
+  if(sumOpener&&sumOpener.focus&&sumOpener!==document.body)try{sumOpener.focus()}catch(_){}
+}
+function hideSummary(){$("sumwrap").hidden=true;$("sopen").hidden=true;lastSummary=null}
+$("sclose").onclick=closeSummary;
+$("sopen").onclick=()=>openSummary();
+$("sumwrap").addEventListener("click",e=>{if(e.target===$("sumwrap"))closeSummary()});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeSummary()});
+$("scopy").onclick=async()=>{
+  if(!lastSummary)return;
+  const t=summaryText(lastSummary);let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(_){
+    try{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();ok=document.execCommand("copy");a.remove()}catch(__){}
+  }
+  $("scopy").textContent=ok?"Copiado ✓":"Não foi possível copiar";
+  setTimeout(()=>{$("scopy").textContent="Copiar resumo"},2000);
+};
+
 // ---------- controle do teste: um por vez, com cancelar e reinício limpo ----------
 let running=false, current=null, userCancel=false;
 function setButton(mode){
@@ -565,7 +660,7 @@ function resetUI(){
   $("err").style.display="none";$("err").textContent="";
   step(-1);gauge(0,"var(--png)");$("phase").textContent="Iniciando…";
   setProg(0);$("pbar").style.background="var(--png)";$("clock").textContent="00:00.0";
-  resetQuality();
+  resetQuality();hideSummary();
 }
 async function runTest(){
   if(running)return;                       // bloqueia testes simultâneos
@@ -605,6 +700,16 @@ async function runTest(){
 
     step(3);setProg(1);$("phase").textContent="Teste concluído";
     saveHist({at:Date.now(),d:d.avg,u:u.avg,p:l.min});
+    const cls=classify(m), lossTxt=$("loss").textContent;
+    openSummary({
+      cls,desc:$("qdesc").textContent,
+      dl:`${fmt(d.avg)} Mbps`,ul:`${fmt(u.avg)} Mbps`,
+      ping:`${fmtMs(l.min)} ms`,jit:`${fmtMs(l.jit)} ms`,
+      loss:lossTxt,bloat:bl?`${bl.grade} (+${fmtMs(bl.worst)} ms)`:"–",stab:`${stab}%`,
+      dur:fmtClock(performance.now()-clockStart).replace(/^00:/,"")+" s",
+      data:`${(usedBytes/1e6).toFixed(0)} MB usados`,
+      when:new Date().toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})
+    });
   }catch(e){
     const aborted=sig.aborted||(e&&e.name==="AbortError");
     document.querySelectorAll(".step.on").forEach(s=>s.classList.remove("on"));
