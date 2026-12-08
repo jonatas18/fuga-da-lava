@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-6xPjIab6dOjQL6ST8DX1lClYX8YCoiSjwrXpl+NQ920='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://monitor-site-d5110-default-rtdb.firebaseio.com https://securetoken.googleapis.com https://identitytoolkit.googleapis.com; frame-src https://monitor-site-d5110.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-uWgqv0FKtlTansdxjZ6ayPfsCS+n1C6K6h+hG2qr1zY='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://monitor-site-d5110-default-rtdb.firebaseio.com https://securetoken.googleapis.com https://identitytoolkit.googleapis.com; frame-src https://monitor-site-d5110.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0e0e12">
 <title>Monitor de visitas</title>
@@ -254,6 +254,7 @@
       </div>
       <h1>Sem acesso</h1>
       <p>Esta conta Google não tem acesso ao painel de visitas.</p>
+      <p id="email-negado"></p>
       <button id="btn-sair-2" class="btn-sair" style="margin-top:22px">Sair e trocar de conta</button>
     </div>
   </div>
@@ -408,7 +409,7 @@ document.getElementById("btn-sair-2").onclick = sair;
 auth.onAuthStateChanged(function (usuario) {
   if (intervalo) { clearInterval(intervalo); intervalo = null; }
   if (!usuario) { mostrar("tela-login"); return; }
-  if (usuario.email !== DONO) { mostrar("tela-sem-acesso"); return; }
+  if (usuario.email !== DONO) { document.getElementById("email-negado").textContent = "Você entrou como " + usuario.email; mostrar("tela-sem-acesso"); return; }
   document.getElementById("email-usuario").textContent = usuario.email;
   mostrar("tela-painel");
   carregar();
