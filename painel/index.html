@@ -5,56 +5,115 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monitor de visitas</title>
 <style>
-  body { font-family: Arial, sans-serif; background: #111; color: #eee; margin: 0; padding: 20px; }
-  h1 { font-size: 22px; margin: 0 0 4px; }
-  p.sub { color: #aaa; margin: 0 0 16px; }
-  .total { font-size: 15px; margin-bottom: 12px; }
-  table { width: 100%; border-collapse: collapse; background: #1c1c1c; }
-  th, td { padding: 10px; border-bottom: 1px solid #333; text-align: left; font-size: 14px; }
-  th { color: #aaa; }
-  .vazio { color: #aaa; padding: 16px; }
-  a { color: #7ab8ff; }
-  button { background: #fff; color: #111; border: none; border-radius: 6px; padding: 12px 20px; font-size: 15px; cursor: pointer; }
-  button.sair { background: #333; color: #eee; padding: 6px 12px; font-size: 13px; margin-left: 8px; }
-  .topo { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-  .topo span { color: #aaa; font-size: 14px; }
-  .caixa { max-width: 420px; margin: 60px auto; text-align: center; background: #1c1c1c; padding: 32px 24px; border-radius: 10px; }
-  .caixa p { color: #aaa; }
-  .erro { color: #ff9a9a; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; background: #0f0f12; color: #eee; margin: 0; padding: 0; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 20px 16px 40px; }
+
+  /* Cabeçalho */
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  h1 { font-size: 24px; margin: 0; }
+  .usuario { display: flex; align-items: center; gap: 8px; color: #aaa; font-size: 14px; }
+  .usuario .email { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  button { cursor: pointer; border: none; border-radius: 8px; font-size: 15px; }
+  .btn-sair { background: #26262c; color: #eee; padding: 8px 14px; }
+  .btn-google { display: flex; align-items: center; gap: 10px; background: #fff; color: #222; padding: 12px 20px; font-weight: 600; margin: 8px auto 0; }
+  .btn-google span.g { font-size: 18px; font-weight: 800; color: #4285f4; }
+  .btn-atualizar { background: #2f6fed; color: #fff; padding: 10px 16px; }
+
+  /* Cartões de resumo */
+  .resumo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .cartao { background: #1b1b20; border: 1px solid #2a2a31; border-radius: 12px; padding: 14px 16px; }
+  .cartao .rotulo { color: #9a9aa5; font-size: 13px; margin-bottom: 4px; }
+  .cartao .valor { font-size: 24px; font-weight: 700; }
+  .cartao .detalhe { color: #9a9aa5; font-size: 13px; margin-top: 2px; }
+
+  /* Filtros */
+  .filtros { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .filtros input[type="search"] { flex: 1; min-width: 180px; background: #1b1b20; border: 1px solid #2a2a31; color: #eee; border-radius: 8px; padding: 10px 14px; font-size: 15px; }
+  .filtros input[type="search"]::placeholder { color: #777; }
+  .periodo { display: flex; gap: 6px; }
+  .periodo button { background: #1b1b20; color: #ccc; border: 1px solid #2a2a31; padding: 10px 14px; }
+  .periodo button.ativo { background: #2f6fed; border-color: #2f6fed; color: #fff; }
+
+  /* Lista de visitas */
+  .lista { display: flex; flex-direction: column; gap: 8px; }
+  .visita { background: #1b1b20; border: 1px solid #2a2a31; border-radius: 12px; padding: 14px 16px; display: grid; grid-template-columns: 1fr auto auto; gap: 6px 16px; align-items: center; }
+  .visita .ip { font-weight: 700; font-size: 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+  .visita .pais { font-size: 15px; }
+  .visita .hora { color: #9a9aa5; font-size: 14px; text-align: right; }
+  .visita .hora b { display: block; color: #ddd; font-weight: 600; }
+  .vazio, .carregando { text-align: center; color: #9a9aa5; padding: 32px 16px; background: #1b1b20; border: 1px solid #2a2a31; border-radius: 12px; }
+  .rodape { color: #777; font-size: 13px; text-align: center; margin-top: 20px; }
+  .rodape a { color: #7ab8ff; }
+
+  /* Telas de login / sem acesso */
+  .caixa { max-width: 420px; margin: 60px auto; text-align: center; background: #1b1b20; border: 1px solid #2a2a31; padding: 32px 24px; border-radius: 16px; }
+  .caixa h1 { margin-bottom: 8px; }
+  .caixa p { color: #aaa; line-height: 1.5; }
+  .erro { color: #ff9a9a; min-height: 20px; }
+
+  @media (max-width: 640px) {
+    h1 { font-size: 20px; }
+    .resumo { grid-template-columns: repeat(2, 1fr); }
+    .cartao .valor { font-size: 20px; }
+    .visita { grid-template-columns: 1fr; }
+    .visita .hora { text-align: left; }
+    .visita .hora b { display: inline; margin-right: 6px; }
+    .usuario .email { max-width: 130px; }
+    .filtros input[type="search"] { flex-basis: 100%; }
+    .periodo { flex: 1; }
+    .periodo button { flex: 1; }
+  }
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 </head>
 <body>
-<div id="tela-login" class="caixa" style="display:none">
-  <h1>Monitor de visitas</h1>
-  <p>Entre com a sua conta Google para ver quem está acessando jonatasnapivosk.com.br.</p>
-  <button id="btn-entrar">Entrar com Google</button>
-  <p id="erro-login" class="erro"></p>
-</div>
+<div class="wrap">
 
-<div id="tela-painel" style="display:none">
-  <div class="topo">
+  <div id="tela-login" class="caixa" style="display:none">
     <h1>Monitor de visitas</h1>
-    <span><span id="email-usuario"></span><button id="btn-sair" class="sair">Sair</button></span>
+    <p>Veja quem está acessando o seu site. Entre com a sua conta Google para continuar.</p>
+    <button id="btn-entrar" class="btn-google"><span class="g">G</span> Entrar com Google</button>
+    <p id="erro-login" class="erro"></p>
   </div>
-  <p class="sub">Quem está acessando jonatasnapivosk.com.br — atualiza sozinho a cada 30 segundos.</p>
-  <div class="total">Total de visitas registradas: <b id="total">...</b></div>
-  <table>
-    <thead>
-      <tr><th>IP</th><th>País</th><th>Hora</th></tr>
-    </thead>
-    <tbody id="linhas">
-      <tr><td colspan="3" class="vazio">Carregando...</td></tr>
-    </tbody>
-  </table>
-  <p class="sub"><a href="/">Voltar para a Sala de Jogos</a></p>
-</div>
 
-<div id="tela-sem-acesso" class="caixa" style="display:none">
-  <h1>Sem acesso</h1>
-  <p>Esta conta Google não tem acesso ao painel de visitas.</p>
-  <button id="btn-sair-2" class="sair">Sair e trocar de conta</button>
+  <div id="tela-painel" style="display:none">
+    <header>
+      <h1>Monitor de visitas</h1>
+      <div class="usuario"><span class="email" id="email-usuario"></span><button id="btn-sair" class="btn-sair">Sair</button></div>
+    </header>
+
+    <div class="resumo">
+      <div class="cartao"><div class="rotulo">Total de visitas</div><div class="valor" id="stat-total">—</div></div>
+      <div class="cartao"><div class="rotulo">Visitas hoje</div><div class="valor" id="stat-hoje">—</div></div>
+      <div class="cartao"><div class="rotulo">Visitantes únicos</div><div class="valor" id="stat-unicos">—</div></div>
+      <div class="cartao"><div class="rotulo">Última visita</div><div class="valor" id="stat-ultima" style="font-size:18px">—</div><div class="detalhe" id="stat-ultima-data"></div></div>
+    </div>
+
+    <div class="filtros">
+      <input type="search" id="busca" placeholder="Buscar por IP ou país...">
+      <div class="periodo">
+        <button data-periodo="hoje">Hoje</button>
+        <button data-periodo="7dias">7 dias</button>
+        <button data-periodo="todas" class="ativo">Todas</button>
+      </div>
+      <button id="btn-atualizar" class="btn-atualizar">Atualizar</button>
+    </div>
+
+    <div class="lista" id="lista">
+      <div class="carregando">Carregando visitas...</div>
+    </div>
+
+    <p class="rodape">Atualiza sozinho a cada 30 segundos &middot; <a href="/">Voltar para a Sala de Jogos</a></p>
+  </div>
+
+  <div id="tela-sem-acesso" class="caixa" style="display:none">
+    <h1>Sem acesso</h1>
+    <p>Esta conta Google não tem acesso ao painel de visitas.</p>
+    <button id="btn-sair-2" class="btn-sair">Sair e trocar de conta</button>
+  </div>
+
 </div>
 
 <script>
@@ -72,6 +131,8 @@ var auth = firebase.auth();
 var DONO = "jonatasnapivoski17@gmail.com";
 var DB = firebaseConfig.databaseURL;
 var nomes = new Intl.DisplayNames(["pt-BR"], { type: "region" });
+var todasVisitas = [];
+var periodo = "todas";
 var intervalo = null;
 
 function mostrar(id) {
@@ -80,13 +141,85 @@ function mostrar(id) {
   });
 }
 
-function pais(codigo) {
-  if (!codigo || codigo === "?") return "-";
-  try { return nomes.of(codigo); } catch (e) { return codigo; }
+function bandeira(codigo) {
+  if (!codigo || codigo === "?") return "";
+  try {
+    return String.fromCodePoint.apply(null, codigo.split("").map(function (c) { return 127397 + c.charCodeAt(0); })) + " ";
+  } catch (e) { return ""; }
 }
 
-function hora(iso) {
+function pais(codigo) {
+  if (!codigo || codigo === "?") return "País desconhecido";
+  try { return bandeira(codigo) + nomes.of(codigo); } catch (e) { return codigo; }
+}
+
+function tempoRelativo(iso) {
+  var diff = Date.now() - new Date(iso).getTime();
+  var min = Math.floor(diff / 60000);
+  if (min < 1) return "agora mesmo";
+  if (min < 60) return "há " + min + " min";
+  var h = Math.floor(min / 60);
+  if (h < 24) return "há " + h + " h";
+  var d = Math.floor(h / 24);
+  if (d === 1) return "ontem";
+  return "há " + d + " dias";
+}
+
+function dataCompleta(iso) {
   return new Date(iso).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
+}
+
+function hojeEmSaoPaulo() {
+  return new Date().toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" });
+}
+
+function atualizarResumo() {
+  var hoje = hojeEmSaoPaulo();
+  var deHoje = todasVisitas.filter(function (v) {
+    return new Date(v.time).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }) === hoje;
+  }).length;
+  var unicos = new Set(todasVisitas.map(function (v) { return v.ip; })).size;
+  document.getElementById("stat-total").textContent = todasVisitas.length;
+  document.getElementById("stat-hoje").textContent = deHoje;
+  document.getElementById("stat-unicos").textContent = unicos;
+  if (todasVisitas.length) {
+    var ultima = todasVisitas[0];
+    document.getElementById("stat-ultima").textContent = tempoRelativo(ultima.time);
+    document.getElementById("stat-ultima-data").textContent = dataCompleta(ultima.time);
+  } else {
+    document.getElementById("stat-ultima").textContent = "—";
+    document.getElementById("stat-ultima-data").textContent = "";
+  }
+}
+
+function visitasFiltradas() {
+  var busca = document.getElementById("busca").value.trim().toLowerCase();
+  var agora = Date.now();
+  return todasVisitas.filter(function (v) {
+    if (periodo === "hoje") {
+      if (new Date(v.time).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }) !== hojeEmSaoPaulo()) return false;
+    } else if (periodo === "7dias") {
+      if (agora - new Date(v.time).getTime() > 7 * 24 * 60 * 60 * 1000) return false;
+    }
+    if (busca) {
+      var texto = (v.ip + " " + pais(v.country)).toLowerCase();
+      if (texto.indexOf(busca) === -1) return false;
+    }
+    return true;
+  });
+}
+
+function renderizar() {
+  atualizarResumo();
+  var lista = document.getElementById("lista");
+  var visitas = visitasFiltradas();
+  if (!visitas.length) {
+    lista.innerHTML = '<div class="vazio">' + (todasVisitas.length ? "Nenhuma visita encontrada para esse filtro." : "Nenhuma visita registrada ainda. Assim que alguém abrir o site, aparece aqui.") + "</div>";
+    return;
+  }
+  lista.innerHTML = visitas.map(function (v) {
+    return '<div class="visita"><div class="ip">' + v.ip + '</div><div class="pais">' + pais(v.country) + '</div><div class="hora"><b>' + tempoRelativo(v.time) + '</b>' + dataCompleta(v.time) + "</div></div>";
+  }).join("");
 }
 
 function carregar() {
@@ -94,29 +227,32 @@ function carregar() {
     return fetch(DB + "/visits.json?auth=" + token);
   }).then(function (r) { return r.json(); })
   .then(function (dados) {
-    var visitas = dados && !dados.error ? Object.keys(dados).map(function (k) { return dados[k]; }) : [];
-    visitas.sort(function (a, b) { return new Date(b.time) - new Date(a.time); });
-    document.getElementById("total").textContent = visitas.length;
-    var corpo = document.getElementById("linhas");
-    if (!visitas.length) {
-      corpo.innerHTML = '<tr><td colspan="3" class="vazio">Nenhuma visita registrada ainda.</td></tr>';
-      return;
-    }
-    corpo.innerHTML = visitas.map(function (v) {
-      return "<tr><td>" + v.ip + "</td><td>" + pais(v.country) + "</td><td>" + hora(v.time) + "</td></tr>";
-    }).join("");
+    todasVisitas = dados && !dados.error ? Object.keys(dados).map(function (k) { return dados[k]; }) : [];
+    todasVisitas.sort(function (a, b) { return new Date(b.time) - new Date(a.time); });
+    renderizar();
   })
   .catch(function () {
-    document.getElementById("linhas").innerHTML = '<tr><td colspan="3" class="vazio">Não consegui carregar as visitas. Tente recarregar a página.</td></tr>';
+    document.getElementById("lista").innerHTML = '<div class="vazio">Não consegui carregar as visitas. Toque em Atualizar para tentar de novo.</div>';
   });
 }
+
+document.getElementById("busca").addEventListener("input", renderizar);
+document.querySelectorAll(".periodo button").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    document.querySelectorAll(".periodo button").forEach(function (b) { b.classList.remove("ativo"); });
+    btn.classList.add("ativo");
+    periodo = btn.getAttribute("data-periodo");
+    renderizar();
+  });
+});
+document.getElementById("btn-atualizar").addEventListener("click", carregar);
 
 document.getElementById("btn-entrar").onclick = function () {
   document.getElementById("erro-login").textContent = "";
   var provedor = new firebase.auth.GoogleAuthProvider();
   auth.signInWithPopup(provedor).catch(function () {
     auth.signInWithRedirect(provedor);
-  }).catch(function (e) {
+  }).catch(function () {
     document.getElementById("erro-login").textContent = "Não consegui abrir o login. Tente de novo.";
   });
 };
