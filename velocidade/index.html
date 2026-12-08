@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-TgRv9SxLlQqg0izc7WtvIvQ880joAoMntebBki40Z/M=' 'sha256-FLR0X7YvKunjlU93ZJ+dBT9ILolXHXJwvFIXLu6HIkI=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://monitor-site-d5110-default-rtdb.firebaseio.com wss://monitor-site-d5110-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-YtAGPuYBQTBb4aVdbXa/EFodwhbC89QDscCI565d/Yw=' 'sha256-FLR0X7YvKunjlU93ZJ+dBT9ILolXHXJwvFIXLu6HIkI=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://monitor-site-d5110-default-rtdb.firebaseio.com wss://monitor-site-d5110-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 42 42 26' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='5' fill='%23fff'/%3E%3C/svg%3E">
@@ -220,12 +220,6 @@ button.cancel{border:1px solid #f8717199!important;background:#f8717114!importan
   </header>
   <div class="locrow"><p class="note" id="loc">Localização opcional: mostra a distância até o servidor de teste.</p><button class="lnk" id="locbtn" hidden>Usar localização</button></div>
 
-  <div class="srvsel" role="radiogroup" aria-label="Servidor de teste">
-    <span>Servidor de teste</span>
-    <button class="seg" role="radio" aria-checked="true" data-p="auto">Automático</button>
-    <button class="seg" role="radio" aria-checked="false" data-p="cf">Cloudflare</button>
-    <button class="seg" role="radio" aria-checked="false" data-p="mlab">Measurement Lab</button>
-  </div>
   <p class="note">Os testes usam somente servidores no seu país.</p>
   <p class="note" id="srvstatus">Verificando status dos servidores…</p>
 
@@ -574,10 +568,8 @@ const PROV={
     }
   }
 };
-let cur="auto";
-try{const s=localStorage.getItem("velocidade-srv");if(s&&(s==="auto"||PROV[s]))cur=s}catch(_){}
-let active=null;   // provedor escolhido no modo automático para o teste atual
-const P=()=>cur==="auto"?(active||PROV.cf):PROV[cur];
+let active=null;   // provedor escolhido automaticamente para o teste atual
+const P=()=>active||PROV.cf;
 
 // país do visitante: os testes usam só servidores no próprio país
 let myCC="";
@@ -933,20 +925,9 @@ $("scopy").onclick=async()=>{
 
 // ---------- controle do teste: um por vez, com cancelar e reinício limpo ----------
 let running=false, current=null, userCancel=false, netDrop=false;
-function setProv(id,save){
-  if(id!=="auto"&&!PROV[id])return;
-  cur=id;active=null;
-  if(save)try{localStorage.setItem("velocidade-srv",id)}catch(_){}
-  document.querySelectorAll(".seg").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.p===id)));
-  $("provnote").hidden=P().id!=="mlab";
-  renderSrv();if(pos)showLoc(pos);
-}
-document.querySelectorAll(".seg").forEach(b=>b.onclick=()=>{if(!running)setProv(b.dataset.p,true)});
-setProv(cur,false);
 function setButton(mode){
   const b=$("go");b.classList.toggle("cancel",mode==="cancel");
   b.disabled=mode==="busy";
-  document.querySelectorAll(".seg").forEach(s=>s.disabled=mode==="cancel"||mode==="busy");
   b.textContent=mode==="cancel"?"Cancelar teste":mode==="busy"?"Cancelando…":mode==="again"?"Testar novamente":"Iniciar teste";
 }
 function resetUI(){
@@ -978,7 +959,7 @@ async function runTest(){
   }
   try{
     const c=new AbortController(), to=setTimeout(()=>c.abort(),4000);
-    const urls=cur==="cf"?[BASE+"/meta"]:cur==="mlab"?[LOCATE]:[BASE+"/meta",LOCATE];
+    const urls=[BASE+"/meta",LOCATE];
     await Promise.any(urls.map(u=>fetch(u,{cache:"no-store",signal:c.signal}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status)})));
     clearTimeout(to);
   }catch(e){
@@ -991,7 +972,7 @@ async function runTest(){
   resetUI();setButton("cancel");startClock();
   let phase="ping";
   try{
-    if(cur==="auto"){$("phase").textContent="Escolhendo o melhor servidor…";active=await pickBest(sig);$("provnote").hidden=P().id!=="mlab";renderSrv()}
+    $("phase").textContent="Escolhendo o melhor servidor…";active=await pickBest(sig);$("provnote").hidden=P().id!=="mlab";renderSrv();
     const prov=P();
     if(prov.id==="mlab"){$("phase").textContent="Localizando servidor…";await prov.prepare(sig);renderSrv()}
     step(0);const l=await latency(sig);
