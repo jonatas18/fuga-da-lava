@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-VaFPZ5uFZGiGqxML4O5MYFndnzvexvJ0iyPGB70GmbI=' 'sha256-GGUrfVN1iAglPJXiqcFAU3faWiJKTHx09yeVr0ayKoM=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://monitor-site-d5110-default-rtdb.firebaseio.com wss://monitor-site-d5110-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-gcZgmhqiPgDqMjCPu+cjGwvsCYl10NNixZmTvCx2IVI=' 'sha256-GGUrfVN1iAglPJXiqcFAU3faWiJKTHx09yeVr0ayKoM=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://monitor-site-d5110-default-rtdb.firebaseio.com wss://monitor-site-d5110-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 42 42 26' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='5' fill='%23fff'/%3E%3C/svg%3E">
@@ -894,7 +894,7 @@ function renderStatus(){
 }
 async function probeStatus(){
   const t0=performance.now();
-  try{const r=await fetch(BASE+"/meta",{cache:"no-store"});const ms=Math.round(performance.now()-t0);
+  try{const r=await fetch(BASE+"/__down?bytes=0",{cache:"no-store"});const ms=Math.round(performance.now()-t0);
     STATUS.cf=r.ok?{state:ms<250?"online":"instável",ms}:{state:"offline",ms:null}}catch(e){STATUS.cf={state:"offline",ms:null}}
   renderStatus();
   const t1=performance.now();
