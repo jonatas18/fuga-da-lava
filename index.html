@@ -492,7 +492,9 @@ const tickEls=[];
   });
 })();
 
+let gaugeVal=0,gaugeAnim=null;
 function gauge(v,color){
+  gaugeVal=v;
   const f=frac(v);
   $("arc").style.strokeDashoffset=100-f*100;
   $("arc").setAttribute("stroke",color);
@@ -500,6 +502,24 @@ function gauge(v,color){
   $("needle").style.transform=`rotate(${-90+f*180}deg)`;
   tickEls.forEach(t=>{t.el.style.stroke=(t.f<=f+1e-6&&f>0)?color:(t.major?"#5d7189":"#2f3f53")});
   $("num").textContent=fmt(v);
+}
+// volta o medidor a zero aos poucos (usado ao fechar o resumo do teste)
+function gaugeToZero(){
+  if(gaugeAnim)cancelAnimationFrame(gaugeAnim);
+  const start=gaugeVal;
+  if(start<=0)return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){gauge(0,"var(--png)");return;}
+  const needle=$("needle"),prevTrans=needle.style.transition;
+  needle.style.transition="none";
+  const t0=performance.now(),DUR=1000;
+  const stepFn=(t)=>{
+    const k=Math.min(1,(t-t0)/DUR);
+    const e=1-Math.pow(1-k,3);
+    gauge(start*(1-e),"var(--png)");
+    if(k<1){gaugeAnim=requestAnimationFrame(stepFn);}
+    else{needle.style.transition=prevTrans;gaugeAnim=null;gauge(0,"var(--png)");}
+  };
+  gaugeAnim=requestAnimationFrame(stepFn);
 }
 function step(i){
   for(let k=0;k<3;k++){const s=$("s"+k);s.classList.toggle("on",k===i);s.classList.toggle("done",k<i)}
@@ -1236,6 +1256,7 @@ function openSummary(r){
 function closeSummary(){
   if($("sumwrap").hidden)return;
   $("sumwrap").hidden=true;
+  gaugeToZero();
   if(sumOpener&&sumOpener.focus&&sumOpener!==document.body)try{sumOpener.focus()}catch(_){}
 }
 function hideSummary(){$("sumwrap").hidden=true;$("sopen").hidden=true;lastSummary=null}
@@ -1261,6 +1282,8 @@ function setButton(mode){
   b.textContent=mode==="cancel"?"Cancelar teste":mode==="busy"?"Cancelando…":mode==="again"?"Testar novamente":"Iniciar teste";
 }
 function resetUI(){
+  if(gaugeAnim)cancelAnimationFrame(gaugeAnim);
+  gaugeAnim=null;
   dlPts=[];ulPts=[];usedBytes=0;drawChart();$("bars").innerHTML="";$("srvuse").hidden=true;
   ["ping","lat"].forEach(i=>$(i).innerHTML="–<small> ms</small>");
   ["down","up"].forEach(i=>$(i).innerHTML="–<small> Mbps</small>");
