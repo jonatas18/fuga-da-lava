@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-lc1cJL1heUvA1EXQklx5T6mZhIJBa3bg+vGLMVSjYgg=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-L0GOQ88fp+6uo/Kz9aHfBgsyMcZkiVRo5cIRDqo6A+c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-Y2h+L+yrexTeKpPEJ2uUOjRsDdsLPZNsBbfd5/EQKW8=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-L0GOQ88fp+6uo/Kz9aHfBgsyMcZkiVRo5cIRDqo6A+c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 42 42 26' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='5' fill='%23fff'/%3E%3C/svg%3E">
 <title>Teste de velocidade da internet</title>
 <meta name="description" content="Teste de velocidade da internet grátis: meça ping, download e upload, veja a qualidade da conexão e o resumo do teste.">
@@ -937,9 +937,20 @@ function pushGlobal(r){
     firebase.database().ref().update(upd).catch(function(){});
     // registro privado de pesquisa (só o dono lê): IP, localização e os dados do teste.
     // chamada separada para não afetar o histórico público se a regra ainda não permitir.
+    // localização: prefere o GPS do aparelho (quando permitido), que é o lugar real do teste;
+    // sem GPS, usa a localização aproximada do ipapi (pelo IP, que pode ser outra cidade).
     try{
       var g=(typeof myGeo==="object"&&myGeo)||{};
-      var rec={at:r.at,d:r.d,u:r.u,p:r.p,jit:(typeof r.jit==="number"&&isFinite(r.jit)?r.jit:0),srv:r.srv||"",cls:r.cls||"",cc:r.cc||"",brw:r.brw||"",isp:r.isp||"",dev:r.dev||"",ip:String(g.ip||""),country:String(g.country||""),city:String(g.city||""),region:String(g.region||""),lat:isFinite(+g.lat)?+g.lat:0,lon:isFinite(+g.lon)?+g.lon:0};
+      var gg=(typeof gpsGeo==="object"&&gpsGeo)||null;
+      var hasGPS=false;
+      try{hasGPS=(typeof pos==="object"&&pos&&pos.coords&&isFinite(+pos.coords.latitude)&&isFinite(+pos.coords.longitude));}catch(e3){hasGPS=false;}
+      var rlat=hasGPS?+pos.coords.latitude:(gg&&isFinite(+gg.lat)?+gg.lat:(isFinite(+g.lat)?+g.lat:0));
+      var rlon=hasGPS?+pos.coords.longitude:(gg&&isFinite(+gg.lon)?+gg.lon:(isFinite(+g.lon)?+g.lon:0));
+      var rcity=gg&&gg.city?gg.city:String(g.city||"");
+      var rregion=gg&&gg.region?gg.region:String(g.region||"");
+      var rcountry=gg&&gg.country?gg.country:String(g.country||"");
+      var rcc=gg&&gg.cc?gg.cc:String(r.cc||"");
+      var rec={at:r.at,d:r.d,u:r.u,p:r.p,jit:(typeof r.jit==="number"&&isFinite(r.jit)?r.jit:0),srv:r.srv||"",cls:r.cls||"",cc:rcc,brw:r.brw||"",isp:r.isp||"",dev:r.dev||"",ip:String(g.ip||""),country:rcountry,city:rcity,region:rregion,lat:rlat,lon:rlon};
       var upd2={};
       upd2["research/"+key]=rec;
       upd2["rwriters/"+u.uid+"/last"]=firebase.database.ServerValue.TIMESTAMP;
@@ -1132,11 +1143,21 @@ function getLocation(){locErr=0;return new Promise(r=>{if(!navigator.geolocation
 function km(a,b,c,d){const t=x=>x*Math.PI/180,dl=t(c-a),dn=t(d-b),h=Math.sin(dl/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(h))}
 function showLoc(p){const {latitude:la,longitude:lo,accuracy:ac}=p.coords;let t=`Local: ${la.toFixed(2)}, ${lo.toFixed(2)} (±${Math.round(ac)} m)`;const c=P().id==="cf"&&meta&&meta.colo;if(c&&typeof c.lat==="number"&&typeof c.lon==="number")t+=` · distância até o servidor: ${Math.round(km(la,lo,c.lat,c.lon))} km`;$("loc").textContent=t}
 let pos=null;
+let gpsGeo=null;
+async function revGeo(lat,lon){
+  try{
+    var r=await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+encodeURIComponent(lat)+"&lon="+encodeURIComponent(lon)+"&zoom=10&addressdetails=1",{headers:{"Accept":"application/json"}});
+    if(!r.ok)return null;
+    var j=await r.json();var a=j&&j.address||{};
+    var city=a.city||a.town||a.village||a.municipality||a.county||"";
+    return {lat:lat,lon:lon,city:String(city||""),region:String(a.state||""),country:String(a.country||""),cc:String((a.country_code||"").toUpperCase())};
+  }catch(e){return null;}
+}
 const locBtn=$("locbtn");
 async function askLoc(){
   locBtn.hidden=true;$("consent").hidden=true;$("loc").textContent="Obtendo localização…";
   const p=await getLocation();
-  if(p){pos=p;showLoc(p);locBtn.hidden=true}
+  if(p){pos=p;showLoc(p);locBtn.hidden=true;revGeo(p.coords.latitude,p.coords.longitude).then(function(g){if(g)gpsGeo=g;});}
   else{
     $("loc").textContent=locErr===1?"Localização bloqueada. Libere nas configurações do navegador para este site e toque em “Usar localização”. O teste funciona normalmente sem ela.":
       locErr===-1?"Este navegador não oferece localização. O teste funciona normalmente sem ela.":
