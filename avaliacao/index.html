@@ -6,7 +6,7 @@
 <title>Avalie o site — Teste de velocidade</title>
 <meta name="description" content="Avalie o teste de velocidade de 1 a 5 estrelas e veja a soma total das avaliações.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/avaliacao/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-S9adl5HOGXmJsMiT3l0V/nSdwc8JSnzEJm+tbMzdjTk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-7z+M3+uWHqMmiE4/1S4Kte2NPoVPEXd7S43kz6DTCo0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--edge:#1c2a3a;--edge2:#142030}
 *{box-sizing:border-box}
@@ -60,8 +60,8 @@ a:hover{text-decoration:underline}
     <h2>Sua avaliação</h2>
     <p>Toque nas estrelas de 1 a 5 e envie. Você pode mudar sua avaliação depois.</p>
     <div class="stars" id="stars" role="radiogroup" aria-label="Avaliação de 1 a 5 estrelas"></div>
-    <p class="amsg" id="amsg"></p>
-    <button class="btn" id="abtn" type="button">Enviar avaliação</button>
+    <p class="amsg" id="amsg">Conectando…</p>
+    <button class="btn" id="abtn" type="button" disabled>Enviar avaliação</button>
   </section>
 
   <section class="panel">
@@ -170,7 +170,13 @@ a:hover{text-decoration:underline}
   });
   firebase.auth().onAuthStateChanged(function(u){
     myUid=u?u.uid:null;
-    if(myUid)loadMine();
+    if(myUid){
+      btnEl.disabled=false;
+      if(msgEl.textContent==="Conectando…"){msgEl.textContent="";}
+      loadMine();
+    }else{
+      btnEl.disabled=true;
+    }
   });
   function entrar(){
     return firebase.auth().signInAnonymously().then(function(c){
