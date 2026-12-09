@@ -14,7 +14,7 @@
 <title>Testes por operadora — jonatasnapivosk.com.br</title>
 <meta name="description" content="Todos os testes de velocidade já feitos no site, agrupados por operadora de internet.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/operadoras/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-6qNCPzLTrb5/8bfwSjZsQDDal1bssn/3yVrlO9MA4IM=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-MlDR7DZqdqxqN61Iqhl/e6W+if+KYaf6JIY5Kz4VsRY=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--c:var(--dl);box-sizing:border-box}
 *{box-sizing:border-box}
@@ -82,6 +82,19 @@ th{color:var(--muted);font-size:.72rem;font-weight:400;border-top:0}
 .hist li:first-child{border-top:0}
 .hist .h{color:var(--muted);font-size:.78rem}
 @media (min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}h1{font-size:1.5rem}}
+@media (max-width:599px){
+  .row{grid-template-columns:minmax(70px,.8fr) 3fr;gap:8px}
+  .row .nm{font-size:.8rem}
+  .tw{overflow-x:visible}
+  table{min-width:0}
+  table thead{display:none}
+  table,table tbody,table tr,table td{display:block;width:100%}
+  table tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 10px}
+  table td{display:flex;justify-content:space-between;align-items:center;text-align:right;border-top:0;padding:4px 0}
+  table td::before{content:attr(data-label);color:var(--muted);font-size:.75rem;text-align:left}
+  table td:first-child{font-weight:600;text-align:left}
+  table td:first-child::before{display:none}
+}
 @media (max-width:599px){.hist .h{display:none}.hist li{grid-template-columns:1fr 1fr;gap:6px 14px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}.hist li span{display:block}.hist li span::before{content:attr(data-label);display:block;color:var(--muted);font-size:.72rem}}
 @media (pointer:coarse){body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}}
 @media (prefers-reduced-motion:reduce){.fill,.step{transition:none}}
@@ -244,7 +257,7 @@ function renderAll(){
     stat("Maior download",f(bd.avgD,"d"),"Mbps",bd.name,"var(--dl)")+
     stat("Maior upload",f(bu.avgU,"u"),"Mbps",bu.name,"var(--ul)")+
     stat("Menor ping",f(bp.avgP,"p"),"ms",bp.name,"var(--png)");
-  $("tb").innerHTML=DATA.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.n.toLocaleString("pt-BR")}</td><td style="color:var(--dl)">${f(r.avgD,"d")}</td><td style="color:var(--ul)">${f(r.avgU,"u")}</td><td style="color:var(--png)">${f(r.avgP,"p")}</td><td>${r.avgJ?f(r.avgJ,"p")+" ms":"–"}</td><td style="color:${cls(r.q)[1]}">${r.q}</td></tr>`).join("");
+  $("tb").innerHTML=DATA.map(r=>`<tr><td>${esc(r.name)}</td><td data-label="Testes">${r.n.toLocaleString("pt-BR")}</td><td data-label="Download" style="color:var(--dl)">${f(r.avgD,"d")}</td><td data-label="Upload" style="color:var(--ul)">${f(r.avgU,"u")}</td><td data-label="Ping" style="color:var(--png)">${f(r.avgP,"p")}</td><td data-label="Jitter">${r.avgJ?f(r.avgJ,"p")+" ms":"–"}</td><td data-label="Nota" style="color:${cls(r.q)[1]}">${r.q}</td></tr>`).join("");
   if(!sel||!DATA.some(function(r){return r.name===sel}))sel=DATA[0].name;
   draw();
   detail(false);
