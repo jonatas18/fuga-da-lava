@@ -14,7 +14,7 @@
 <title>Testes por operadora — jonatasnapivosk.com.br</title>
 <meta name="description" content="Todos os testes de velocidade já feitos no site, agrupados por operadora de internet.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/operadoras/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-TGTpAIJDBjqxH/gdiFb/L9D3B3DAZx5Ze7I40U/R0mc=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-ubDjUqgYZEFPLi+sf4WkFINwfjz35yNqPujDhSWtSQ0=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--edge:#1c2a3a;--edge2:#142030}
 *{box-sizing:border-box}
@@ -46,6 +46,16 @@ a:hover{text-decoration:underline}
 .op details summary::before{content:"▸ ";color:var(--muted)}
 .op details[open ] summary::before{content:"▾ "}
 .op details summary:hover{text-decoration:underline}
+.cmp{margin-bottom:14px}
+.cmp h3{margin:0 0 4px;font-size:.95rem}
+.cmp .sub{color:var(--muted);font-size:.75rem;margin:0 0 10px}
+.bar-row{display:grid;grid-template-columns:110px 1fr auto;gap:8px;align-items:center;padding:4px 0;font-size:.85rem}
+.bar-row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-row .vl{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:10px;background:#0b121b;border:1px solid var(--edge2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.best{color:var(--ok);font-size:.72rem;font-weight:700;white-space:nowrap}
+@media (max-width:599px){.bar-row{grid-template-columns:84px 1fr auto}}
 .hist{list-style:none;margin:8px 0 0;padding:0;font-size:.9rem}
 .hist li{display:grid;grid-template-columns:1.1fr .8fr .8fr .7fr .5fr .7fr .8fr;gap:8px;padding:8px 0;border-top:1px solid var(--edge2);font-variant-numeric:tabular-nums}
 .hist li:first-child{border-top:0}
@@ -72,6 +82,7 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
   </div>
   <section class="panel">
     <p class="title"><span>Operadoras</span><span id="count"></span></p>
+    <div class="cmp" id="compare"></div>
     <div class="ops" id="ops"></div>
     <p class="note">Testes antigos, feitos antes de o site passar a registrar a operadora, aparecem em “Não identificado”.</p>
     <p class="note"><a href="/historico/">Ver o histórico completo →</a></p>
@@ -169,6 +180,26 @@ function groupByISP(){
     return {name:g.name,tests:g.tests,avgD:avg("d"),avgU:avg("u"),avgP:avg("p")};
   }).sort(function(a,b){return b.tests.length-a.tests.length});
 }
+function renderCompare(groups){
+  const el=$("compare");if(!el)return;
+  if(!groups.length){el.innerHTML="";return;}
+  function chart(title,sub,get,unit,lowerBetter,color){
+    var sorted=groups.slice().sort(function(a,b){return lowerBetter?get(a)-get(b):get(b)-get(a)});
+    var max=Math.max.apply(null,sorted.map(get))||1;
+    var best=sorted[0];
+    var rows=sorted.map(function(g){
+      var v=get(g);
+      var w=Math.max(4,Math.round(v/max*100));
+      var isBest=g===best;
+      return `<div class="bar-row"><span class="nm">${esc(g.name)}</span><span class="bar"><i style="width:${w}%;background:${color}"></i></span><span class="vl">${unit==="ms"?fmtMs(v)+" ms":fmt(v)+" Mbps"}${isBest?' <span class="best">★ Melhor</span>':""}</span></div>`;
+    }).join("");
+    return `<h3>${title}</h3><p class="sub">${sub}</p>${rows}`;
+  }
+  el.innerHTML=
+    chart("Download médio","Quanto maior, melhor — velocidade para baixar.",function(g){return g.avgD},"Mbps",false,"var(--dl)")+
+    chart("Upload médio","Quanto maior, melhor — velocidade para enviar.",function(g){return g.avgU},"Mbps",false,"var(--ul)")+
+    chart("Ping médio","Quanto menor, melhor — tempo de resposta.",function(g){return g.avgP},"ms",true,"var(--png)");
+}
 function renderOps(){
   const el=$("ops");
   const ct=$("count");if(ct)ct.textContent=hist.length?hist.length+" testes":"";
@@ -176,9 +207,11 @@ function renderOps(){
     if(histState==="loading"){el.innerHTML='<p class="note">Carregando testes…</p>';}
     else if(histState==="erro"){el.innerHTML='<p class="note">Não consegui carregar os testes. <button id="opretry" type="button">Tentar novamente</button></p>';const b=$("opretry");if(b)b.onclick=function(){histState="loading";renderOps();loadHistRest();};}
     else{el.innerHTML='<p class="note">Nenhum teste ainda.</p>';}
+    $("compare").innerHTML="";
     return;
   }
   var groups=groupByISP();
+  renderCompare(groups);
   el.innerHTML=groups.map(function(g,i){
     var rows=g.tests.map(function(r){
       return `<li><span data-label="Quando">${new Date(r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</span><span data-label="Download" style="color:var(--dl)">${fmt(r.d)} Mbps</span><span data-label="Upload" style="color:var(--ul)">${fmt(r.u)} Mbps</span><span data-label="Ping">${fmtMs(r.p)} ms</span><span data-label="País">${r.cc||"–"}</span><span data-label="Navegador">${r.brw||"–"}</span><span data-label="Dispositivo">${r.dev||"–"}</span></li>`;
