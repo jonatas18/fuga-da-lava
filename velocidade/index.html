@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-Tlm12ppobaZGjaGI+aBrgmGaf5vJEwGOFAshdKYwZEA=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-sBxZ5zcbhsWTSOFJnKYou2m63RORKN8G3jeW9x35bSI=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 42 42 26' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='5' fill='%23fff'/%3E%3C/svg%3E">
 <title>Teste de velocidade da internet</title>
 <meta name="description" content="Teste de velocidade da internet grátis: meça ping, download e upload, veja a qualidade da conexão e o resumo do teste.">
@@ -207,6 +207,24 @@ button.cancel{border:1px solid #f8717199!important;background:#f8717114!importan
 .foot a:focus-visible{outline:2px solid var(--dl);outline-offset:3px;border-radius:4px}
 
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+.help{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;min-height:0;padding:0;margin-left:2px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--muted);font-size:.72rem;font-weight:600;line-height:1;cursor:pointer;vertical-align:1px;text-transform:none;letter-spacing:0}
+.help:hover,.help:focus-visible{color:var(--ink);border-color:var(--dl)}
+.help[aria-expanded="true"]{color:var(--ink);border-color:var(--dl);background:#38bdf81a}
+.tip{margin-top:8px;padding:9px 11px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:.8rem;font-weight:400;line-height:1.5;text-transform:none;letter-spacing:0;white-space:normal}
+.srvinfo{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:0}
+.srvinfo div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.srvinfo dt{color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.05em}
+.srvinfo dd{margin:0;color:var(--ink);font-size:.9rem;overflow-wrap:break-word}
+.how summary{cursor:pointer;font-size:.9rem;font-weight:600;color:var(--ink);padding:2px 0;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:" +";color:var(--dl)}
+.how[open ] summary::after{content:" −"}
+.how summary:focus-visible{outline:2px solid var(--dl);outline-offset:3px;border-radius:6px}
+.howbody h3{margin:16px 0 4px;font-size:.88rem;color:var(--ink)}
+.howbody p{margin:0 0 8px;color:var(--muted);font-size:.86rem;line-height:1.55}
+.hist li[data-i]{cursor:pointer}
+.hist li[data-i]:hover{background:#ffffff06}
+.hist li[data-i]:focus-visible{outline:2px solid var(--dl);outline-offset:-2px}
 </style>
 </head>
 <body>
@@ -216,7 +234,7 @@ button.cancel{border:1px solid #f8717199!important;background:#f8717114!importan
       <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f1722" stroke="#1f2d3d"/><path d="M12 42a20 20 0 0 1 40 0" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/><path d="M32 42 42 26" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="42" r="5" fill="#fff"/></svg>
       <div><h1>Teste de velocidade</h1><p>Ping, latência, download e upload</p></div>
     </div>
-    <div class="srv" id="srv">Servidor: –<br>Conexão: –</div>
+    <div class="srv" id="srv">Servidor: –<br>Provedor: –</div>
   </header>
   <div class="locrow"><p class="note" id="loc">Localização opcional: mostra a distância até o servidor de teste.</p><button class="lnk" id="locbtn" hidden>Usar localização</button></div>
 
@@ -270,21 +288,34 @@ button.cancel{border:1px solid #f8717199!important;background:#f8717114!importan
 
   <div class="col right">
   <div class="grid">
-    <div class="stat" style="--c:var(--png)"><span>Ping</span><b id="ping">–<small> ms</small></b><i>menor tempo</i></div>
-    <div class="stat" style="--c:var(--png)"><span>Latência</span><b id="lat">–<small> ms</small></b><i id="jit">jitter –</i></div>
-    <div class="stat" style="--c:var(--dl)"><span>Download</span><b id="down">–<small> Mbps</small></b><i id="dpk">pico –</i></div>
-    <div class="stat" style="--c:var(--ul)"><span>Upload</span><b id="up">–<small> Mbps</small></b><i id="upk">pico –</i></div>
+    <div class="stat" style="--c:var(--png)"><span>Ping <button class="help" type="button" data-target="tip-ping" aria-label="O que é ping?">?</button></span><b id="ping">–<small> ms</small></b><i>menor tempo</i><div class="tip" id="tip-ping" hidden>Tempo de ida e volta de um sinal até o servidor, em milissegundos (ms). Quanto menor, mais rápida a resposta. Abaixo de 50 ms é bom para jogos e chamadas de vídeo.</div></div>
+    <div class="stat" style="--c:var(--png)"><span>Latência <button class="help" type="button" data-target="tip-lat" aria-label="O que é latência?">?</button></span><b id="lat">–<small> ms</small></b><i><span id="jit">jitter –</span> <button class="help" type="button" data-target="tip-jit" aria-label="O que é jitter?">?</button></i><div class="tip" id="tip-lat" hidden>Tempo de resposta da conexão. Aqui mostramos a mediana, o valor do meio entre todas as medições. Quanto menor, melhor.</div><div class="tip" id="tip-jit" hidden>Variação da latência entre as medições. Quanto menor, mais estável a conexão. Acima de 30 ms pode atrapalhar chamadas e jogos.</div></div>
+    <div class="stat" style="--c:var(--dl)"><span>Download <button class="help" type="button" data-target="tip-dl" aria-label="O que é download?">?</button></span><b id="down">–<small> Mbps</small></b><i id="dpk">pico –</i><div class="tip" id="tip-dl" hidden>Velocidade para baixar dados, ou seja, receber informações. Quanto maior, mais rápido abrem vídeos, páginas e arquivos. Medida em Mbps (megabits por segundo).</div></div>
+    <div class="stat" style="--c:var(--ul)"><span>Upload <button class="help" type="button" data-target="tip-ul" aria-label="O que é upload?">?</button></span><b id="up">–<small> Mbps</small></b><i id="upk">pico –</i><div class="tip" id="tip-ul" hidden>Velocidade para enviar dados. Importante para videochamadas, transmissões ao vivo e enviar arquivos. Medida em Mbps.</div></div>
   </div>
 
   <section class="panel" id="quality">
     <p class="title"><span>Qualidade da conexão</span><span><span id="qscore"></span> <button class="lnk" id="sopen" hidden>Ver resumo</button></span></p>
     <div class="qhead"><div class="badge" id="qclass">–</div><div class="qdesc" id="qdesc">Faça um teste para classificar sua conexão.</div></div>
     <div class="qgrid">
-      <div class="stat" style="--c:var(--line)"><span>Perda de pacotes</span><b id="loss">–</b><i id="losst">estimada</i></div>
-      <div class="stat" style="--c:var(--line)"><span>Bufferbloat</span><b id="bloat">–</b><i id="bloatt">latência sob carga</i></div>
-      <div class="stat" style="--c:var(--line)"><span>Estabilidade</span><b id="stab">–</b><i id="stabt">variação da conexão</i></div>
+      <div class="stat" style="--c:var(--line)"><span>Perda de pacotes <button class="help" type="button" data-target="tip-loss" aria-label="O que é perda de pacotes?">?</button></span><b id="loss">–</b><i id="losst">estimada</i><div class="tip" id="tip-loss" hidden>Porcentagem de dados que não chegam ao destino. No Cloudflare é uma estimativa; no Measurement Lab é medida de verdade, pelas retransmissões. Acima de 2% já prejudica chamadas e jogos.</div></div>
+      <div class="stat" style="--c:var(--line)"><span>Bufferbloat <button class="help" type="button" data-target="tip-bloat" aria-label="O que é bufferbloat?">?</button></span><b id="bloat">–</b><i id="bloatt">latência sob carga</i><div class="tip" id="tip-bloat" hidden>Aumento da latência quando a conexão está carregada, baixando ou enviando muito ao mesmo tempo. A nota vai de A+ (ótimo) a F (ruim). Afeta chamadas e jogos durante downloads.</div></div>
+      <div class="stat" style="--c:var(--line)"><span>Estabilidade <button class="help" type="button" data-target="tip-stab" aria-label="O que é estabilidade?">?</button></span><b id="stab">–</b><i id="stabt">variação da conexão</i><div class="tip" id="tip-stab" hidden>Nota de 0 a 100% que resume a variação da velocidade, do jitter e da perda de pacotes durante o teste. Quanto maior, mais estável a conexão.</div></div>
     </div>
     <div class="uses" id="uses"></div>
+  </section>
+
+  <section class="panel" id="srvinfo">
+    <p class="title"><span>Servidor do teste</span></p>
+    <dl class="srvinfo">
+      <div><dt>Servidor</dt><dd id="si-name">–</dd></div>
+      <div><dt>Empresa</dt><dd id="si-company">–</dd></div>
+      <div><dt>Localização</dt><dd id="si-loc">–</dd></div>
+      <div><dt>Tecnologia</dt><dd id="si-tech">–</dd></div>
+      <div><dt>Provedor</dt><dd id="si-isp">–</dd></div>
+      <div><dt>Distância</dt><dd id="si-dist">–</dd></div>
+    </dl>
+    <p class="note">O servidor é escolhido automaticamente pelo melhor desempenho. A distância só aparece quando você permite a localização e o servidor informa sua posição.</p>
   </section>
 
   <section class="panel">
@@ -307,7 +338,26 @@ button.cancel{border:1px solid #f8717199!important;background:#f8717114!importan
   <section class="panel">
     <p class="title"><span>Testes em tempo real</span><span id="data"></span></p>
     <ul class="hist" id="hist"></ul>
+    <p class="note">Toque em um teste para ver os detalhes. Os resultados são de todos os visitantes, sem nome nem endereço IP.</p>
   </section>
+
+  <details class="panel how">
+    <summary>Como funciona o teste</summary>
+    <div class="howbody">
+      <h3>Etapas do teste</h3>
+      <p>O teste dura cerca de 20 segundos e tem três etapas: primeiro mede o ping, depois o download e por último o upload. Antes de começar, ele escolhe automaticamente o servidor com a menor latência.</p>
+      <h3>Como a velocidade é calculada</h3>
+      <p>Download e upload são a média das medições feitas em janelas de meio segundo, depois da aceleração inicial. O pico é a maior velocidade atingida em uma janela. Por isso o valor médio pode ser menor que o pico.</p>
+      <h3>Como a latência é medida</h3>
+      <p>São feitas 20 medições de ping. As duas primeiras são descartadas, porque incluem o tempo de abrir a conexão. O ping mostrado é o menor tempo; a latência é a mediana, o valor do meio. O jitter é a variação média entre as medições.</p>
+      <h3>Diferença entre os servidores</h3>
+      <p>O Cloudflare usa vários fluxos em paralelo por HTTPS. O Measurement Lab usa um único fluxo pelo protocolo NDT7 (WebSocket), então o download pode ficar abaixo do real em conexões muito rápidas. O Measurement Lab publica os resultados dos testes de forma aberta, incluindo o endereço IP.</p>
+      <h3>Por que os resultados variam</h3>
+      <p>A velocidade muda com o Wi-Fi ou cabo, outros aparelhos usando a rede, o horário, a carga do servidor e o aparelho usado. Cada teste é uma foto do momento, por isso vale repetir em horários diferentes.</p>
+      <h3>Limitações</h3>
+      <p>O teste mede a velocidade até o seu aparelho, não só a internet contratada. O Wi-Fi pode limitar o resultado, principalmente em conexões rápidas. Os valores são uma estimativa e podem variar a cada teste.</p>
+    </div>
+  </details>
   </div>
 
   <footer class="foot">
@@ -338,6 +388,13 @@ button.cancel{border:1px solid #f8717199!important;background:#f8717114!importan
     <div class="uses" id="suses"></div>
     <p class="note" id="smeta"></p>
     <div class="sumacts"><button class="ghost" id="scopy">Copiar resumo</button><button id="sclose">Fechar</button></div>
+  </div>
+</div>
+<div class="sumwrap" id="hwrap" hidden>
+  <div class="sum" role="dialog" aria-modal="true" aria-labelledby="htitle">
+    <h2 id="htitle">Detalhes do teste</h2>
+    <div class="sumgrid" id="hgrid"></div>
+    <div class="sumacts"><button class="ghost" id="hclose">Fechar</button></div>
   </div>
 </div>
 <div class="consent" id="consent" role="dialog" aria-label="Permissão de localização" hidden>
@@ -812,7 +869,7 @@ const safeTxt=s=>String(s||"").replace(/[^A-Za-z0-9 .\-à-úÀ-Ú]/g,"").slice(0
 const safeCC=s=>String(s||"").replace(/[^A-Z]/g,"").slice(0,2);
 function normHist(list){
   if(!Array.isArray(list))return[];
-  return list.filter(r=>r&&isFinite(+r.d)&&isFinite(+r.u)&&isFinite(+r.p)).map(r=>({at:+r.at||0,d:+r.d,u:+r.u,p:+r.p,srv:safeTxt(r.srv),cls:safeTxt(r.cls),cc:safeCC(r.cc)})).filter(r=>r.at>0).slice(0,30);
+  return list.filter(r=>r&&isFinite(+r.d)&&isFinite(+r.u)&&isFinite(+r.p)).map(r=>({at:+r.at||0,d:+r.d,u:+r.u,p:+r.p,jit:isFinite(+r.jit)?+r.jit:0,srv:safeTxt(r.srv),cls:safeTxt(r.cls),cc:safeCC(r.cc)})).filter(r=>r.at>0).slice(0,30);
 }
 function loadHist(){try{return normHist(JSON.parse(localStorage.getItem("velocidade-hist")||"[]"))}catch(e){return[]}}
 let hist=loadHist(), fbReady=false;
@@ -822,7 +879,7 @@ function pushGlobal(r){
     var u=firebase.auth().currentUser;if(!u)return;
     var key=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
     var upd={};
-    upd["history/"+key]={at:r.at,d:r.d,u:r.u,p:r.p,srv:r.srv||"",cls:r.cls||"",cc:r.cc||""};
+    upd["history/"+key]={at:r.at,d:r.d,u:r.u,p:r.p,jit:(typeof r.jit==="number"&&isFinite(r.jit)?r.jit:0),srv:r.srv||"",cls:r.cls||"",cc:r.cc||""};
     upd["hwriters/"+u.uid+"/last"]=firebase.database.ServerValue.TIMESTAMP;
     firebase.database().ref().update(upd).catch(function(){});
   }catch(e){}
@@ -847,7 +904,7 @@ function loadGlobal(){
 }
 function saveHist(r){
   r.cc=myCC||"";
-  hist.unshift({at:r.at,d:r.d,u:r.u,p:r.p,srv:safeTxt(r.srv),cls:safeTxt(r.cls),cc:safeCC(r.cc)});
+  hist.unshift({at:r.at,d:r.d,u:r.u,p:r.p,jit:(typeof r.jit==="number"&&isFinite(r.jit)?r.jit:0),srv:safeTxt(r.srv),cls:safeTxt(r.cls),cc:safeCC(r.cc)});
   hist=hist.slice(0,30);
   try{localStorage.setItem("velocidade-hist",JSON.stringify(hist))}catch(e){}
   pushGlobal(r);
@@ -857,9 +914,30 @@ function renderHist(){
   const el=$("hist");
   if(!hist.length){el.innerHTML='<li class="empty" style="display:block">Nenhum teste ainda.</li>';return}
   el.innerHTML='<li class="h"><span>Quando</span><span>Download</span><span>Upload</span><span>Ping</span><span>País</span></li>'+
-    hist.map(r=>`<li title="${r.srv+(r.cls?" · "+r.cls:"")}"><span>${new Date(r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</span><span style="color:var(--dl)">${fmt(r.d)} Mbps</span><span style="color:var(--ul)">${fmt(r.u)} Mbps</span><span>${fmtMs(r.p)} ms</span><span>${r.cc||"–"}</span></li>`).join("");
+    hist.map((r,i)=>`<li data-i="${i}" tabindex="0" role="button" aria-label="Ver detalhes do teste de ${new Date(r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}" title="${r.srv+(r.cls?" · "+r.cls:"")}"><span>${new Date(r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</span><span style="color:var(--dl)">${fmt(r.d)} Mbps</span><span style="color:var(--ul)">${fmt(r.u)} Mbps</span><span>${fmtMs(r.p)} ms</span><span>${r.cc||"–"}</span></li>`).join("");
 }
 renderHist();
+// detalhes de um teste do historico (data, download, upload, ping, jitter, servidor, classificacao, pais)
+function openHistDetails(i){
+  const r=hist[i];if(!r)return;
+  const when=new Date(r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  const cell=(c,l,v)=>`<div style="--c:${c}"><span>${l}</span><b>${v}</b></div>`;
+  $("hgrid").innerHTML=
+    cell("var(--line)","Data e hora",when)+
+    cell("var(--dl)","Download",fmt(r.d)+" Mbps")+
+    cell("var(--ul)","Upload",fmt(r.u)+" Mbps")+
+    cell("var(--png)","Ping",fmtMs(r.p)+" ms")+
+    cell("var(--png)","Jitter",r.jit?fmtMs(r.jit)+" ms":"–")+
+    cell("var(--line)","Servidor",esc(r.srv)||"–")+
+    cell("var(--line)","Classificação",esc(r.cls)||"–")+
+    cell("var(--line)","País",r.cc||"–");
+  $("hwrap").hidden=false;$("hclose").focus();
+}
+function closeHistDetails(){$("hwrap").hidden=true}
+$("hclose").onclick=closeHistDetails;
+$("hwrap").addEventListener("click",e=>{if(e.target===$("hwrap"))closeHistDetails()});
+$("hist").addEventListener("click",e=>{const li=e.target.closest("li[data-i]");if(li)openHistDetails(+li.dataset.i)});
+$("hist").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const li=e.target.closest("li[data-i]");if(li){e.preventDefault();openHistDetails(+li.dataset.i)}}});
 window.addEventListener("fb-ready",function(){fbReady=true;loadGlobal()});
 
 // informações do servidor (opcional)
@@ -875,13 +953,38 @@ function srvLabel(){
   return (meta&&meta.colo&&(meta.colo.city||meta.colo.iata))||"–";
 }
 function renderSrv(){
-  $("srv").innerHTML=`Servidor: ${esc(srvLabel())}<br>Conexão: ${esc((meta&&meta.asOrganization)||"–")}`;
+  $("srv").innerHTML=`Servidor: ${esc(srvLabel())}<br>Provedor: ${esc((meta&&meta.asOrganization)||"–")}`;
+  renderServerInfo();
 }
 function showSrvUse(){
   const el=$("srvuse");if(!el)return;
   const lbl=srvLabel();
   el.textContent="Servidor em uso: "+P().name+(lbl&&lbl!=="–"?" · "+lbl:"");
   el.hidden=false;
+  renderServerInfo();
+}
+// painel "Servidor do teste": nome, empresa, localizacao, tecnologia, provedor e distancia (quando disponivel)
+function renderServerInfo(){
+  const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
+  const isp=(meta&&meta.asOrganization)||"–";
+  set("si-isp",isp);
+  if(!active){set("si-name","–");set("si-company","–");set("si-loc","–");set("si-tech","–");set("si-dist","–");return}
+  if(P().id==="mlab"){
+    const t=PROV.mlab.targets[0]||{};
+    set("si-name","Measurement Lab");
+    set("si-company","Measurement Lab (M-Lab)");
+    set("si-loc",[t.city,t.country].filter(Boolean).join(", ")||"–");
+    set("si-tech","NDT7 (WebSocket)");
+    set("si-dist","não disponível");
+  }else{
+    const colo=meta&&meta.colo;
+    set("si-name","Cloudflare");
+    set("si-company","Cloudflare, Inc.");
+    set("si-loc",(colo&&(colo.city||colo.iata))||"–");
+    set("si-tech","HTTPS");
+    if(pos&&colo&&typeof colo.lat==="number"&&typeof colo.lon==="number")set("si-dist",Math.round(km(pos.coords.latitude,pos.coords.longitude,colo.lat,colo.lon))+" km");
+    else set("si-dist","não disponível");
+  }
 }
 fetch(`${BASE}/meta`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(m=>{meta=m;if(pos)showLoc(pos);renderSrv()}).catch(()=>{});
 
@@ -933,6 +1036,31 @@ locBtn.onclick=askLoc;
 $("no").onclick=()=>{$("consent").hidden=true;$("loc").textContent="Localização desativada. O teste funciona normalmente.";locBtn.hidden=false};
 // a cada carregamento da página, pergunta de novo (sem lembrar a escolha anterior)
 setTimeout(()=>{$("consent").hidden=false},600);
+// ---------- explicacoes dos indicadores (?) ----------
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".help");
+  if(b){
+    const tip=document.getElementById(b.dataset.target);
+    if(!tip)return;
+    const open=tip.hidden;
+    document.querySelectorAll(".tip").forEach(t=>t.hidden=true);
+    document.querySelectorAll(".help").forEach(h=>h.setAttribute("aria-expanded","false"));
+    tip.hidden=!open;
+    b.setAttribute("aria-expanded",String(open));
+    return;
+  }
+  if(!e.target.closest(".tip")){
+    document.querySelectorAll(".tip").forEach(t=>t.hidden=true);
+    document.querySelectorAll(".help").forEach(h=>h.setAttribute("aria-expanded","false"));
+  }
+});
+addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    document.querySelectorAll(".tip").forEach(t=>t.hidden=true);
+    document.querySelectorAll(".help").forEach(h=>h.setAttribute("aria-expanded","false"));
+  }
+});
+
 // ---------- resumo ao concluir ----------
 let lastSummary=null, sumOpener=null;
 function summaryText(r){
@@ -965,7 +1093,7 @@ function hideSummary(){$("sumwrap").hidden=true;$("sopen").hidden=true;lastSumma
 $("sclose").onclick=closeSummary;
 $("sopen").onclick=()=>openSummary();
 $("sumwrap").addEventListener("click",e=>{if(e.target===$("sumwrap"))closeSummary()});
-addEventListener("keydown",e=>{if(e.key==="Escape")closeSummary()});
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeSummary();closeHistDetails()}});
 $("scopy").onclick=async()=>{
   if(!lastSummary)return;
   const t=summaryText(lastSummary);let ok=false;
@@ -1055,7 +1183,7 @@ async function runTest(){
 
     step(3);setProg(1);$("phase").textContent="Teste concluído";
     const cls=classify(m), lossTxt=$("loss").textContent;
-    saveHist({at:Date.now(),d:d.avg,u:u.avg,p:l.min,srv:prov.name,cls:cls.name});
+    saveHist({at:Date.now(),d:d.avg,u:u.avg,p:l.min,jit:l.jit,srv:prov.name,cls:cls.name});
     openSummary({
       cls,desc:$("qdesc").textContent,
       dl:`${fmt(d.avg)} Mbps`,ul:`${fmt(u.avg)} Mbps`,
