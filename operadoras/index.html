@@ -14,7 +14,7 @@
 <title>Testes por operadora — jonatasnapivosk.com.br</title>
 <meta name="description" content="Todos os testes de velocidade já feitos no site, agrupados por operadora de internet.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/operadoras/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-uVqmlvMOB2Vr5xUdVPbXWYwHh6K+SY5Z34nHnta3/0A=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-enSxhuofdvnsutTT8yeEhUL2yd5PNLDVA5c4RL1pWxo=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--c:var(--dl);box-sizing:border-box}
 *{box-sizing:border-box}
@@ -205,7 +205,7 @@ function groupByISP(hist){
     var jits=g.tests.filter(function(r){return r.jit>0});
     var avgJ=jits.length?jits.reduce(function(s,r){return s+r.jit},0)/jits.length:0;
     var pct=function(p){return ds[Math.min(ds.length-1,Math.floor(p*ds.length))]||0};
-    var score=Math.round(Math.min(avg("d")/500,1)*50+Math.min(avg("u")/250,1)*25+Math.max(0,(100-avg("p"))/100)*25);
+    var score=Math.round(Math.min(Math.sqrt(avg("d")/300),1)*50+Math.min(Math.sqrt(avg("u")/150),1)*25+Math.max(0,(100-avg("p"))/100)*25);
     return {name:g.name,tests:g.tests,n:g.tests.length,avgD:avg("d"),avgU:avg("u"),avgP:avg("p"),avgJ:avgJ,dmin:ds[0]||0,dmax:ds[ds.length-1]||0,d1:pct(0.25),d3:pct(0.75),q:score};
   }).sort(function(a,b){return b.n-a.n});
 }
