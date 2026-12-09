@@ -14,7 +14,7 @@
 <title>Estatísticas — jonatasnapivosk.com.br</title>
 <meta name="description" content="Estatísticas gerais da plataforma: total de medições, médias de download, upload e ping, operadoras, países e evolução diária, tudo com dados reais.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/estatisticas/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-LYss7fll/9nYebqcIRo4NJXw10j7b0tYVbuKwaBA2tg=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-dI7zfbcU7Yap8COkuViEW+oNIOrKweSZooXY0Vi/yK4=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--c:var(--dl);box-sizing:border-box}
 *{box-sizing:border-box}
@@ -111,8 +111,14 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
   </section>
 
   <section class="panel" aria-live="polite">
-    <h2>Dispositivos e navegadores</h2>
-    <p class="sub">Com o que os testes foram feitos</p>
+    <h2>Navegadores</h2>
+    <p class="sub">Com qual navegador os testes foram feitos</p>
+    <div id="byBrowser"></div>
+  </section>
+
+  <section class="panel" aria-live="polite">
+    <h2>Dispositivos</h2>
+    <p class="sub">Com qual dispositivo os testes foram feitos</p>
     <div id="byDevice"></div>
   </section>
 
@@ -235,11 +241,14 @@ function render(){
   $("byIsp").innerHTML=barRows(ispList.map(function(x){return {name:x.name,n:x.n,c:"var(--dl)"};}),maxIsp);
   var maxCc=Math.max.apply(null,ccList.map(function(x){return x.n}))||1;
   $("byCountry").innerHTML=barRows(ccList.map(function(x){return {name:x.name,n:x.n,c:"var(--png)"};}),maxCc);
-  var devs={};
+  var brws={},devs={};
   hist.forEach(function(r){
+    var b=r.brw||"–";brws[b]=(brws[b]||0)+1;
     var d=r.dev||"–";devs[d]=(devs[d]||0)+1;
-    var b=r.brw||"–";devs["Navegador: "+b]=(devs["Navegador: "+b]||0)+1;
   });
+  var brwList=Object.keys(brws).map(function(k){return {name:k,n:brws[k]};}).sort(function(a,b){return b.n-a.n;}).slice(0,8);
+  var maxBrw=Math.max.apply(null,brwList.map(function(x){return x.n}))||1;
+  $("byBrowser").innerHTML=barRows(brwList.map(function(x){return {name:x.name,n:x.n,c:"var(--dl)"};}),maxBrw);
   var devList=Object.keys(devs).map(function(k){return {name:k,n:devs[k]};}).sort(function(a,b){return b.n-a.n;}).slice(0,8);
   var maxDev=Math.max.apply(null,devList.map(function(x){return x.n}))||1;
   $("byDevice").innerHTML=barRows(devList.map(function(x){return {name:x.name,n:x.n,c:"var(--ul)"};}),maxDev);
