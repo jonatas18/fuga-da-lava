@@ -66,7 +66,7 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
 .foot nav{align-items:flex-start}
 .fgroup{display:flex;flex-direction:column;gap:2px;min-width:150px;text-align:left}
 .fgroup span{color:var(--ink);font-size:.75rem;font-weight:600;margin-bottom:2px}
-@media (max-width:599px){.foot{padding-top:10px}.foot nav{gap:4px 14px}.fgroup{display:block;min-width:0;text-align:center}.fgroup span{display:inline;margin-right:4px}.fgroup span::after{content:":"}.fgroup a{display:inline;padding:3px 2px}.foot .copy{margin:6px 0 0}}
+@media (max-width:599px){.foot{padding-top:12px}.foot nav{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;text-align:left}.fgroup{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}.fgroup span{display:block;margin-bottom:2px}.fgroup span::after{content:""}.fgroup a{display:block;padding:3px 0;white-space:nowrap}.fgroup:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}.fgroup:last-child span{grid-column:1/-1}.foot .copy{margin:10px 0 0}}
 </style>
 </head>
 <body>
@@ -84,7 +84,7 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
   </section>
   <footer class="foot">
     <nav aria-label="Navegação do site">
-      <div class="fgroup"><span>Principal</span><a href="/">Teste de velocidade</a><a href="/provedores/">Provedores</a><a href="/medicoes/">Medições</a><a href="/librespeed/">LibreSpeed</a><a href="/openspeedtest/">OpenSpeedTest</a></div>
+      <div class="fgroup"><span>Principal</span><a href="/">Teste de velocidade</a><a href="/provedores/">Provedores</a><a href="/medicoes/">Medições</a></div>
       <div class="fgroup"><span>Pesquisa</span><a href="/estatisticas/">Estatísticas</a><a href="/metodologia/">Metodologia</a><a href="/servidores/">Servidores</a></div>
       <div class="fgroup"><span>Institucional</span><a href="/sobre/">Sobre</a><a href="/suporte/">Suporte</a><a href="/avaliacao/">Avalie o site</a><a href="/termos-de-uso/">Termos de Uso</a><a href="/politica-de-privacidade/">Política de Privacidade</a><a href="/politica-de-cookies/">Política de Cookies</a></div>
     </nav>
