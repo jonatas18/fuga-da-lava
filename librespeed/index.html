@@ -14,7 +14,7 @@
 <title>LibreSpeed — jonatasnapivosk.com.br</title>
 <meta name="description" content="Teste de velocidade com o LibreSpeed, software livre e de código aberto, usando servidores públicos. Mede download, upload, ping e jitter.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/librespeed/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-46bb+2wcUEfRGn+lUISr0UNkfH19s5EhfMXHQtPttL8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co https://*.speedtest.clouvider.net https://*.sharktech.net; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-2xCTBAk1cl3Wv3CIeJ+GjPEvhhyffD43luidlYtuJs0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co https://*.speedtest.clouvider.net https://*.sharktech.net; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--c:var(--dl);box-sizing:border-box}
 *{box-sizing:border-box}
@@ -147,7 +147,8 @@ s.onend=function(aborted){
   running=false;
   $("btnStart").disabled=false;
   $("btnStop").disabled=true;
-  $("status").textContent=aborted?"Teste interrompido.":"Teste concluído.";
+  var srv=s.getSelectedServer()?s.getSelectedServer().name:"–";
+  $("status").innerHTML=aborted?"Teste interrompido. Servidor: <b>"+srv+"</b>.":"Teste concluído. Servidor: <b>"+srv+"</b>.";
 };
 $("btnStart").addEventListener("click",function(){
   if(running)return;
