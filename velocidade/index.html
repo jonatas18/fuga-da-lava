@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-Tlm12ppobaZGjaGI+aBrgmGaf5vJEwGOFAshdKYwZEA=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-tUslYvNDmwxw4MmI2jyNxl0H5n25Ai++ZRzn6WnLpwk=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 42 42 26' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='5' fill='%23fff'/%3E%3C/svg%3E">
 <title>Teste de velocidade da internet</title>
 <meta name="description" content="Teste de velocidade da internet grátis: meça ping, download e upload, veja a qualidade da conexão e o resumo do teste.">
@@ -221,6 +221,7 @@ button.cancel{border:1px solid #f8717199!important;background:#f8717114!importan
   <div class="locrow"><p class="note" id="loc">Localização opcional: mostra a distância até o servidor de teste.</p><button class="lnk" id="locbtn" hidden>Usar localização</button></div>
 
   <p class="note" id="srvstatus">Verificando status dos servidores…</p>
+  <p class="note" id="cspviol" style="color:#f59e0b"></p>
 
   <p class="note" id="provnote" hidden>O Measurement Lab (M-Lab) usa o protocolo NDT7 com um único fluxo, então o download pode ficar abaixo do real em conexões muito rápidas. Atenção: o M-Lab publica de forma aberta os resultados dos testes, incluindo o endereço IP.</p>
 
@@ -349,7 +350,8 @@ button.cancel{border:1px solid #f8717199!important;background:#f8717114!importan
   <div class="txt"><b>Antes de começar</b><p>Para usar o teste de velocidade, você precisa aceitar os <a href="/velocidade/termos-de-uso/" style="color:#93c5fd">Termos de Uso</a> e a <a href="/velocidade/politica-de-privacidade/" style="color:#93c5fd">Política de Privacidade</a>.</p></div>
   <div class="acts"><button class="ghost" id="tno">Não aceito</button><button id="tyes">Aceitar e continuar</button></div>
 </div>
-<script>
+<script>addEventListener("securitypolicyviolation",function(e){try{var d=document.getElementById("cspviol");if(d)d.textContent=(d.textContent?d.textContent+" | ":"")+e.violatedDirective+" -> "+e.blockedURI;}catch(_){}});
+
 const BASE="https://speed.cloudflare.com", DUR=8000, $=id=>document.getElementById(id);
 const fmt=v=>v<10?v.toFixed(1):String(Math.round(v));
 const fmtMs=v=>v<100?v.toFixed(1):String(Math.round(v));
