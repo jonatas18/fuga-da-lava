@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#080d14">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-vnXe+dyFUfvR6bYIUhk9W3Eg7wmTlr92qhLaURRN9vQ='; style-src 'self' 'sha256-eZJwpJlASfDt5nqyKLHNKnoNoTsjTTe+46Zc3cpJDDs='; img-src 'self' data:; connect-src 'self' https://ipapi.co https://monitor-site-d5110-default-rtdb.firebaseio.com wss://monitor-site-d5110-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-vnXe+dyFUfvR6bYIUhk9W3Eg7wmTlr92qhLaURRN9vQ='; style-src 'self' 'sha256-sj679x2TMmQjGqL0q4pUTmd9IEnMtSkJtSe7/SQ4ctI='; img-src 'self' data:; connect-src 'self' https://ipapi.co https://monitor-site-d5110-default-rtdb.firebaseio.com wss://monitor-site-d5110-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Regras para utilizar o teste de velocidade da internet.">
@@ -53,6 +53,12 @@ th{color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.0
 
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
 @media (pointer:coarse){body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0f1722}
+::-webkit-scrollbar-thumb{background:#1f2d3d;border-radius:8px;border:2px solid #0f1722}
+::-webkit-scrollbar-thumb:hover{background:#38bdf8}
+html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
+@media (pointer:coarse){::-webkit-scrollbar{width:0;height:0;display:none}html{scrollbar-width:none}}
 </style>
 </head>
 <body>

@@ -239,6 +239,12 @@ button.cancel{border:1px solid #f8717199!important;background:#f8717114!importan
 .hist li[data-i]:hover{background:#ffffff06}
 .hist li[data-i]:focus-visible{outline:2px solid var(--dl);outline-offset:-2px}
 @media (pointer:coarse){body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0f1722}
+::-webkit-scrollbar-thumb{background:#1f2d3d;border-radius:8px;border:2px solid #0f1722}
+::-webkit-scrollbar-thumb:hover{background:#38bdf8}
+html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
+@media (pointer:coarse){::-webkit-scrollbar{width:0;height:0;display:none}html{scrollbar-width:none}}
 </style>
 </head>
 <body>
