@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Avalie o site — Teste de velocidade</title>
+<meta name="claude:search" content="Página de avaliação com estrelas de 1 a 5 para quatro itens (velocidade, design, facilidade de uso e conteúdo), nota geral, média e distribuição das avaliações de todos os visitantes. Visual escuro, otimizado para celular na vertical.">
 <meta name="description" content="Avalie o teste de velocidade em 4 itens (Velocidade, Design, Facilidade de uso e Conteúdo) e veja a soma total das avaliações.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/avaliacao/">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-zCqCebHyDTcXUfL8P1fFB/le3TzBx2pQ3e7/YPJtF7g='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
@@ -61,26 +62,42 @@ a:hover{text-decoration:underline}
 .foot a{color:var(--muted);font-size:.78rem;text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
 .foot a:hover{color:var(--ink);border-bottom-color:#38bdf866}
 .foot .copy{margin:10px 0 0;text-align:center;color:var(--muted);font-size:.72rem;opacity:.8}
+.star{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.foot a{padding:10px 4px}
+body{min-height:100vh;min-height:100dvh;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
 @media (max-width:600px){
-  body{padding-left:10px;padding-right:10px}
-  .panel{padding:14px}
-  .aspect{flex-direction:column;align-items:flex-start;gap:4px;padding:12px 0}
+  body{padding-top:calc(12px + env(safe-area-inset-top,0px));padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+  main{gap:10px}
+  .top h1{font-size:clamp(1.15rem,5.6vw,1.4rem);margin:4px 0}
+  .top .back{display:inline-flex;align-items:center;min-height:44px}
+  .panel{padding:14px;border-radius:16px}
+  .panel p{font-size:.9rem}
+  .aspect{flex-direction:column;align-items:stretch;gap:2px;padding:12px 0}
   .alabel{width:auto;font-size:1rem}
-  .stars{gap:2px}
-  .star{font-size:2.5rem;padding:8px 6px}
-  .overall{flex-direction:column;align-items:flex-start;gap:4px}
+  .stars{width:100%;gap:4px;justify-content:space-between}
+  .star{flex:1 1 0;min-width:0;min-height:48px;padding:4px 0;font-size:clamp(2rem,10.5vw,2.7rem)}
+  .overall{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 10px}
   .overall .oval{font-size:1.5rem}
-  .btn{width:100%;text-align:center;padding:14px 20px}
-  .big{flex-direction:column;align-items:flex-start;gap:2px}
+  .btn{display:block;width:100%;text-align:center;padding:15px 20px;min-height:50px}
+  .vid{font-size:.78rem}
+  .big{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 12px}
   .big .avg{font-size:2.4rem}
-  .aspavg .arow{flex-direction:column;align-items:flex-start;gap:2px;margin:10px 0}
-  .aspavg .al{width:auto}
-  .dist .dl{width:30px}
+  .big .avgstars{font-size:1.35rem}
+  .big .count{grid-column:1/-1}
+  .sum{margin:8px 0 10px}
+  .dist{gap:8px}
+  .dist .dl{width:32px}
+  .dist .bar{height:12px}
+  .aspavg .arow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;margin:10px 0}
+  .aspavg .al{width:auto;font-size:.92rem}
+  .aspavg .av{text-align:right}
+  .aspavg .astars{grid-column:1/-1;font-size:1.05rem}
+  .foot nav{gap:2px 16px}
 }
-@media (max-width:600px) and (orientation:portrait){
-  .top h1{font-size:1.3rem}
-  .aspect{padding:14px 0}
-  .star{font-size:2.6rem;padding:8px}
+@media (max-width:360px){
+  .panel{padding:12px}
+  .big .avg{font-size:2.1rem}
+  .star{font-size:clamp(1.8rem,10vw,2.2rem)}
 }
 </style>
 </head>
