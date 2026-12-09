@@ -7,8 +7,8 @@
 <meta name="description" content="Área privada de pesquisa: mapa e detalhes dos testes de velocidade.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/velocidade/pesquisa/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com https://unpkg.com 'sha256-boZ7LUPYbDtAPvrLgcplxQhg9e0jPJwB/CtGVVV+54k='; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: https://unpkg.com https://tile.openstreetmap.org; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com https://unpkg.com 'sha256-RMZXFDtDj4uEwnEisVyCEFLDjNM0IPpSE4UxtQnYdnA='; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: https://basemaps.cartocdn.com; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://basemaps.cartocdn.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--edge:#1c2a3a;--edge2:#142030}
 *{box-sizing:border-box}
@@ -123,7 +123,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const fmt=v=>v<10?v.toFixed(1):String(Math.round(v));
@@ -135,7 +135,7 @@ const safeIP=s=>String(s||"").replace(/[^0-9.]/g,"").slice(0,45);
 const CFG={apiKey:"AIzaSyBf4xTjuJfo4kbbiScZoWvfaPEn54I0yoU",authDomain:"monitor-site-d5110.firebaseapp.com",databaseURL:"https://monitor-site-d5110-default-rtdb.firebaseio.com",projectId:"monitor-site-d5110",storageBucket:"monitor-site-d5110.firebasestorage.app",messagingSenderId:"376957048502",appId:"1:376957048502:web:35b17dcb576faa4e6a7817"};
 try{if(!firebase.apps.length)firebase.initializeApp(CFG);}catch(e){}
 const OWNER="jonatasnapivoski17@gmail.com";
-let tests=[], map=null, markers=[], mapReady=false;
+let tests=[], map=null, mapReady=false;
 function showLogin(msg){
   $("login").hidden=false;$("dash").hidden=true;
   $("loginerr").textContent=msg||"";
@@ -188,25 +188,39 @@ function loadResearch(){
 function initMap(){
   if(mapReady)return;
   try{
-    map=L.map("map").setView([20,0],2);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(map);
-    mapReady=true;
+    map=new maplibregl.Map({container:"map",style:"https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",center:[0,20],zoom:2});
+    map.addControl(new maplibregl.NavigationControl(),"top-right");
+    map.on("load",function(){
+      map.addSource("tests",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
+      map.addLayer({id:"tests-circles",type:"circle",source:"tests",paint:{"circle-radius":6,"circle-color":"#38bdf8","circle-stroke-color":"#ffffff","circle-stroke-width":1,"circle-opacity":0.85}});
+      mapReady=true;renderMap();
+    });
+    map.on("click","tests-circles",function(e){
+      var f=e.features&&e.features[0];if(!f)return;
+      var r=f.properties;
+      var when=new Date(+r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+      new maplibregl.Popup().setLngLat(e.lngLat).setHTML("<b>"+esc(when)+"</b><br>"+esc(r.city||"")+(r.city&&r.country?", ":"")+esc(r.country||"")+(r.cc?" ("+esc(r.cc)+")":"")+"<br>IP: "+esc(r.ip||"–")+"<br>Download: "+fmt(+r.d)+" Mbps · Upload: "+fmt(+r.u)+" Mbps · Ping: "+fmtMs(+r.p)+" ms<br>"+esc(r.dev||"–")+" · "+esc(r.brw||"–")+" · "+esc(r.isp||"–")).addTo(map);
+    });
+    map.on("mouseenter","tests-circles",function(){map.getCanvas().style.cursor="pointer";});
+    map.on("mouseleave","tests-circles",function(){map.getCanvas().style.cursor="";});
   }catch(e){}
 }
 function renderMap(){
-  if(!mapReady)return;
-  markers.forEach(function(m){try{map.removeLayer(m);}catch(e){}});
-  markers=[];
-  var bounds=[];
+  if(!mapReady||!map)return;
+  var feats=[];
+  var bounds=null;
   tests.forEach(function(r){
     if(!r.lat||!r.lon)return;
-    var mk=L.circleMarker([r.lat,r.lon],{radius:6,color:"#38bdf8",fillColor:"#38bdf8",fillOpacity:.75,weight:1}).addTo(map);
-    var when=new Date(r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
-    mk.bindPopup("<b>"+esc(when)+"</b><br>"+esc(r.city||"")+(r.city&&r.country?", ":"")+esc(r.country||"")+(r.cc?" ("+esc(r.cc)+")":"")+"<br>IP: "+esc(r.ip||"–")+"<br>Download: "+fmt(r.d)+" Mbps · Upload: "+fmt(r.u)+" Mbps · Ping: "+fmtMs(r.p)+" ms<br>"+esc(r.dev||"–")+" · "+esc(r.brw||"–")+" · "+esc(r.isp||"–"));
-    markers.push(mk);bounds.push([r.lat,r.lon]);
+    feats.push({type:"Feature",geometry:{type:"Point",coordinates:[r.lon,r.lat]},properties:{at:r.at,d:r.d,u:r.u,p:r.p,cc:r.cc,city:r.city,country:r.country,ip:r.ip,dev:r.dev,brw:r.brw,isp:r.isp}});
+    if(!bounds)bounds=new maplibregl.LngLatBounds([r.lon,r.lat],[r.lon,r.lat]);
+    else bounds.extend([r.lon,r.lat]);
   });
-  if(bounds.length===1){map.setView(bounds[0],6);}
-  else if(bounds.length>1){try{map.fitBounds(bounds,{padding:[20,20]});}catch(e){}}
+  try{
+    var src=map.getSource("tests");
+    if(src)src.setData({type:"FeatureCollection",features:feats});
+    if(feats.length===1){map.setCenter([feats[0].geometry.coordinates[0],feats[0].geometry.coordinates[1]]);map.setZoom(6);}
+    else if(feats.length>1){map.fitBounds(bounds,{padding:20});}
+  }catch(e){}
 }
 function renderResearch(){
   var el=$("hist");
