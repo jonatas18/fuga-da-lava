@@ -15,7 +15,7 @@
 <meta name="claude:search" content="Página de avaliação com estrelas de 1 a 5 para quatro itens (velocidade, design, facilidade de uso e conteúdo), nota geral, média e distribuição das avaliações de todos os visitantes. Visual escuro, otimizado para celular na vertical.">
 <meta name="description" content="Avalie o teste de velocidade em 4 itens (Velocidade, Design, Facilidade de uso e Conteúdo) e veja a soma total das avaliações.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/avaliacao/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-HYZ7oCye47eUAMJNdpiLfwsfWxJF4mDIh7FHVLgjDl8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-GletJHEUR/ym9Nb3UVuPQhsvINGbnLDjmPiEKJhOp9I='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--edge:#1c2a3a;--edge2:#142030}
 *{box-sizing:border-box}
@@ -47,6 +47,10 @@ a:hover{text-decoration:underline}
 .overall .ostars{color:#f59e0b;font-size:1.2rem;letter-spacing:2px}
 .amsg{color:#86efac;font-size:.9rem;min-height:1.3em;margin:10px 0 0}
 .amsg.err{color:#fca5a5}
+.captcha{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.captcha label{font-weight:600}
+.captcha input{width:96px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-size:1rem;text-align:center}
+.captcha .capok{color:#86efac;font-weight:600}
 .vid{color:var(--muted);font-size:.8rem;margin:8px 0 0;word-break:break-all}
 .vid b{color:var(--ink);font-weight:600}
 .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -126,6 +130,11 @@ body{min-height:100vh;min-height:100dvh;padding-left:max(14px,env(safe-area-inse
       <span class="oval" id="oval">–</span>
       <span class="ostars" id="ostars"></span>
     </div>
+    <div class="captcha" id="captcha">
+      <label for="capin" id="capq">Quanto é 3 + 4?</label>
+      <input id="capin" type="number" inputmode="numeric" autocomplete="off" placeholder="Resposta">
+      <span class="capok" id="capok" hidden>✓</span>
+    </div>
     <p class="amsg" id="amsg">Conectando…</p>
     <button class="btn" id="abtn" type="button" disabled>Enviar avaliação</button>
     <p class="vid" id="vid"></p>
@@ -176,6 +185,23 @@ body{min-height:100vh;min-height:100dvh;padding-left:max(14px,env(safe-area-inse
   var msgEl=document.getElementById("amsg");
   var btnEl=document.getElementById("abtn");
   var vidEl=document.getElementById("vid");
+  // captcha simples (conta de matematica) para evitar votos de robos
+  var capQ=document.getElementById("capq"),capIn=document.getElementById("capin"),capOkEl=document.getElementById("capok");
+  var capAns=0,capOk=false;
+  function newCaptcha(){
+    var a=1+Math.floor(Math.random()*9),b=1+Math.floor(Math.random()*9),op=Math.random()<0.5?"+":"-";
+    if(op==="-"&&b>a){var t=a;a=b;b=t;}
+    capAns=op==="+"?a+b:a-b;
+    capQ.textContent="Quanto é "+a+" "+op+" "+b+"?";
+    capIn.value="";capOk=false;capOkEl.hidden=true;
+  }
+  capIn.addEventListener("input",function(){
+    var v=capIn.value.trim();
+    capOk=(v!==""&&+v===capAns);
+    capOkEl.hidden=!capOk;
+    if(capOk){msgEl.textContent="";msgEl.classList.remove("err");}
+  });
+  newCaptcha();
   var starBtns={};
   function starStr(avg){
     var full=Math.round(avg),s="";
@@ -291,6 +317,7 @@ body{min-height:100vh;min-height:100dvh;padding-left:max(14px,env(safe-area-inse
     });
     if(missing.length){msgEl.textContent="Avalie todos os itens: "+missing.join(", ")+".";msgEl.classList.add("err");return;}
     if(!myUid){msgEl.textContent="Aguarde um instante e tente de novo.";msgEl.classList.add("err");return;}
+    if(!capOk){msgEl.textContent="Responda a conta acima para confirmar que você não é um robô.";msgEl.classList.add("err");capIn.focus();return;}
     var ov=(vals.vel+vals.des+vals.fac+vals.con)/4;
     if(!myVoteId)myVoteId=genVoteId();
     if(!myCreated)myCreated=Date.now();
@@ -303,6 +330,7 @@ body{min-height:100vh;min-height:100dvh;padding-left:max(14px,env(safe-area-inse
       msgEl.textContent="Obrigado! Sua avaliação foi registrada.";
       msgEl.classList.remove("err");
       vidEl.innerHTML='ID da sua avaliação: <b>'+myVoteId+'</b>';
+      newCaptcha();
     }).catch(function(){
       btnEl.disabled=false;btnEl.textContent=myRating?"Atualizar avaliação":"Enviar avaliação";
       msgEl.textContent="Não foi possível enviar. Tente de novo.";
