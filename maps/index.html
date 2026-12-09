@@ -663,5 +663,6 @@ $("hwrap").addEventListener("click",function(e){if(e.target===$("hwrap"))closeDe
 $("hist").addEventListener("click",function(e){var li=e.target.closest("li[data-i]");if(li)openDetails(+li.dataset.i);});
 $("hist").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var li=e.target.closest("li[data-i]");if(li){e.preventDefault();openDetails(+li.dataset.i);}}});
 </script>
+<script src="/footer.js"></script>
 </body>
 </html>
