@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-SEzkK1YqT8j4jGQD2BUdW9Jg51FgoKBk4rPy+Ud6FOY=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-JxYAPhh7YLO4q6tkNOPkIyJt8rnAQTnOP1ru2LgkfkE=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 42 42 26' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='5' fill='%23fff'/%3E%3C/svg%3E">
 <title>Teste de velocidade da internet</title>
 <meta name="description" content="Teste de velocidade da internet grátis: meça ping, download e upload, veja a qualidade da conexão e o resumo do teste.">
@@ -106,7 +106,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;font-size:.78rem;color:var(--muted)}
 .mini b{display:block;color:var(--ink);font-size:1rem;font-variant-numeric:tabular-nums}
 .hist{list-style:none;margin:0;padding:0;font-size:.95rem}
-.hist li{display:grid;grid-template-columns:1.1fr .8fr .8fr .7fr .5fr .7fr;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hist li{display:grid;grid-template-columns:1.1fr .8fr .8fr .7fr .5fr .9fr .7fr;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
 .hist li:first-child{border-top:0}
 .hist .h{color:var(--muted);font-size:.8rem}
 .empty{color:var(--muted);font-size:.95rem}
@@ -913,7 +913,7 @@ const safeTxt=s=>String(s||"").replace(/[^A-Za-z0-9 .\-à-úÀ-Ú]/g,"").slice(0
 const safeCC=s=>String(s||"").replace(/[^A-Z]/g,"").slice(0,2);
 function normHist(list){
   if(!Array.isArray(list))return[];
-  return list.filter(r=>r&&isFinite(+r.d)&&isFinite(+r.u)&&isFinite(+r.p)).map(r=>({at:+r.at||0,d:+r.d,u:+r.u,p:+r.p,jit:isFinite(+r.jit)?+r.jit:0,srv:safeTxt(r.srv),cls:safeTxt(r.cls),cc:safeCC(r.cc),brw:safeTxt(r.brw)})).filter(r=>r.at>0).slice(0,30);
+  return list.filter(r=>r&&isFinite(+r.d)&&isFinite(+r.u)&&isFinite(+r.p)).map(r=>({at:+r.at||0,d:+r.d,u:+r.u,p:+r.p,jit:isFinite(+r.jit)?+r.jit:0,srv:safeTxt(r.srv),cls:safeTxt(r.cls),cc:safeCC(r.cc),brw:safeTxt(r.brw),isp:safeTxt(r.isp)})).filter(r=>r.at>0).slice(0,30);
 }
 // os testes ficam so no banco de dados (Firebase); nada e guardado no navegador
 try{localStorage.removeItem("velocidade-hist")}catch(e){}
@@ -924,7 +924,7 @@ function pushGlobal(r){
     var u=firebase.auth().currentUser;if(!u)return;
     var key=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
     var upd={};
-    upd["history/"+key]={at:r.at,d:r.d,u:r.u,p:r.p,jit:(typeof r.jit==="number"&&isFinite(r.jit)?r.jit:0),srv:r.srv||"",cls:r.cls||"",cc:r.cc||"",brw:r.brw||""};
+    upd["history/"+key]={at:r.at,d:r.d,u:r.u,p:r.p,jit:(typeof r.jit==="number"&&isFinite(r.jit)?r.jit:0),srv:r.srv||"",cls:r.cls||"",cc:r.cc||"",brw:r.brw||"",isp:r.isp||""};
     upd["hwriters/"+u.uid+"/last"]=firebase.database.ServerValue.TIMESTAMP;
     firebase.database().ref().update(upd).catch(function(){});
   }catch(e){}
@@ -976,7 +976,8 @@ function detectBrowser(){
 function saveHist(r){
   r.cc=myCC||"";
   r.brw=detectBrowser();
-  hist.unshift({at:r.at,d:r.d,u:r.u,p:r.p,jit:(typeof r.jit==="number"&&isFinite(r.jit)?r.jit:0),srv:safeTxt(r.srv),cls:safeTxt(r.cls),cc:safeCC(r.cc),brw:safeTxt(r.brw)});
+  r.isp=(meta&&meta.asOrganization)||"";
+  hist.unshift({at:r.at,d:r.d,u:r.u,p:r.p,jit:(typeof r.jit==="number"&&isFinite(r.jit)?r.jit:0),srv:safeTxt(r.srv),cls:safeTxt(r.cls),cc:safeCC(r.cc),brw:safeTxt(r.brw),isp:safeTxt(r.isp)});
   hist=hist.slice(0,30);
   pushGlobal(r);
   renderHist();
@@ -991,8 +992,8 @@ function renderHist(){
     else{el.innerHTML='<li class="empty" style="display:block">Nenhum teste ainda.</li>';}
     return;
   }
-  el.innerHTML='<li class="h"><span>Quando</span><span>Download</span><span>Upload</span><span>Ping</span><span>País</span><span>Navegador</span></li>'+
-    hist.map((r,i)=>`<li data-i="${i}" tabindex="0" role="button" aria-label="Ver detalhes do teste de ${new Date(r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}" title="${r.srv+(r.cls?" · "+r.cls:"")}"><span>${new Date(r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</span><span style="color:var(--dl)">${fmt(r.d)} Mbps</span><span style="color:var(--ul)">${fmt(r.u)} Mbps</span><span>${fmtMs(r.p)} ms</span><span>${r.cc||"–"}</span><span>${r.brw||"–"}</span></li>`).join("");
+  el.innerHTML='<li class="h"><span>Quando</span><span>Download</span><span>Upload</span><span>Ping</span><span>País</span><span>Provedor</span><span>Navegador</span></li>'+
+    hist.map((r,i)=>`<li data-i="${i}" tabindex="0" role="button" aria-label="Ver detalhes do teste de ${new Date(r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}" title="${r.srv+(r.cls?" · "+r.cls:"")}"><span>${new Date(r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</span><span style="color:var(--dl)">${fmt(r.d)} Mbps</span><span style="color:var(--ul)">${fmt(r.u)} Mbps</span><span>${fmtMs(r.p)} ms</span><span>${r.cc||"–"}</span><span>${r.isp||"–"}</span><span>${r.brw||"–"}</span></li>`).join("");
 }
 renderHist();
 // detalhes de um teste do historico (data, download, upload, ping, jitter, servidor, classificacao, pais)
@@ -1009,6 +1010,7 @@ function openHistDetails(i){
     cell("var(--line)","Servidor",esc(r.srv)||"–")+
     cell("var(--line)","Classificação",esc(r.cls)||"–")+
     cell("var(--line)","País",r.cc||"–")+
+    cell("var(--line)","Provedor",esc(r.isp)||"–")+
     cell("var(--line)","Navegador",esc(r.brw)||"–");
   $("hwrap").hidden=false;$("hclose").focus();
 }
