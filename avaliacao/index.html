@@ -15,7 +15,7 @@
 <meta name="claude:search" content="Página de avaliação com estrelas de 1 a 5 para quatro itens (velocidade, design, facilidade de uso e conteúdo), nota geral, média e distribuição das avaliações de todos os visitantes. Visual escuro, otimizado para celular na vertical.">
 <meta name="description" content="Avalie o teste de velocidade em 4 itens (Velocidade, Design, Facilidade de uso e Conteúdo) e veja a soma total das avaliações.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/avaliacao/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-mbmHiP6oWGzUihqT2m8P+UTM7qNa7xHgFPwImeqd+Y4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-BZDzUZcT/8t202uApH59zbjbj+UbDZpCwM+xXJgsEwY=m8P+UTM7qNa7xHgFPwImeqd+Y4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--edge:#1c2a3a;--edge2:#142030}
 *{box-sizing:border-box}
@@ -47,9 +47,11 @@ a:hover{text-decoration:underline}
 .overall .ostars{color:#f59e0b;font-size:1.05rem;letter-spacing:2px}
 .amsg{color:#86efac;font-size:.9rem;min-height:1.3em;margin:10px 0 0}
 .amsg.err{color:#fca5a5}
-.captcha{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.captcha{border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:12px;margin:14px 0 8px}
+.captcha .captitle{display:block;font-size:.78rem;font-weight:600;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.captcha .caprow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .captcha label{font-weight:600}
-.captcha input{width:96px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-size:1rem;text-align:center}
+.captcha input{width:120px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:1rem;text-align:center}
 .captcha .capok{color:#86efac;font-weight:600}
 .vid{color:var(--muted);font-size:.8rem;margin:8px 0 0;word-break:break-all}
 .vid b{color:var(--ink);font-weight:600}
@@ -90,7 +92,7 @@ body{min-height:100vh;min-height:100dvh;padding-left:max(14px,env(safe-area-inse
   .star{flex:0 0 auto;min-width:34px;min-height:44px;padding:2px;font-size:1.35rem}
   .overall{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px;padding-top:8px}
   .overall .oval{font-size:1.5rem}
-  .captcha{margin:10px 0 4px}
+  .captcha{margin:10px 0 6px;padding:10px}
   .btn{display:block;width:100%;text-align:center;padding:15px 20px;min-height:50px}
   .vid{font-size:.78rem}
   .big{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 12px}
@@ -143,9 +145,12 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
       <span class="ostars" id="ostars"></span>
     </div>
     <div class="captcha" id="captcha">
-      <label for="capin" id="capq">Quanto é 3 + 4?</label>
-      <input id="capin" type="number" inputmode="numeric" autocomplete="off" placeholder="Resposta">
-      <span class="capok" id="capok" hidden>✓</span>
+      <span class="captitle">Verificação</span>
+      <div class="caprow">
+        <label for="capin" id="capq">Quanto é 3 + 4?</label>
+        <input id="capin" type="number" inputmode="numeric" autocomplete="off" placeholder="Resposta">
+        <span class="capok" id="capok" hidden>✓</span>
+      </div>
     </div>
     <p class="amsg" id="amsg">Conectando…</p>
     <button class="btn" id="abtn" type="button" disabled>Enviar avaliação</button>
@@ -269,7 +274,7 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
     var avg=count?sum/count:0;
     document.getElementById("avg").textContent=count?fmt(avg):"–";
     document.getElementById("avgstars").textContent=count?starStr(avg):"";
-    document.getElementById("count").textContent=count?count+" avaliação"+(count>1?"ões":""):"Nenhuma avaliação ainda";
+    document.getElementById("count").textContent=count?count+" avaliaç"+(count>1?"ões":"ão"):"Nenhuma avaliação ainda";
     document.getElementById("sum").textContent=count?("Soma total: "+fmt(sum)+" estrelas"):"";
     var html="";
     for(var s=5;s>=1;s--){
