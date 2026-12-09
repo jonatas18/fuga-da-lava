@@ -104,7 +104,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 /* ===== topo / perfil ===== */
 body{min-height:100vh;min-height:100dvh;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
-.top .back{display:inline-flex;align-items:center;min-height:44px;min-width:0}
+.top .back{display:inline-flex;align-items:center;min-height:44px;min-width:0;overflow:hidden}
+.back .bs{display:none}
+.back .bl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .prof{position:relative;flex:0 0 auto;min-width:0}
 .prof[hidden],.pmenu[hidden]{display:none}
 button.chip{width:auto;max-width:100%;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;color:var(--ink);font-size:.85rem;font-weight:500}
@@ -131,6 +133,8 @@ button.ghost{min-height:44px}
   .top .note{padding:0}
   .pem{display:none}
   button.chip{padding:4px 10px 4px 4px}
+  .back .bl{display:none}
+  .back .bs{display:inline}
   .panel{padding:12px;border-radius:16px}
   .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
   .stat{min-width:0;padding:8px 10px}
@@ -186,7 +190,7 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
 <main>
   <div class="top">
     <div class="bar">
-      <a class="back" href="/">← Teste de velocidade</a>
+      <a class="back" href="/"><span class="bl">← Teste de velocidade</span><span class="bs">← Voltar</span></a>
       <div class="prof" id="prof" hidden>
         <button class="chip" id="pbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="pmenu" aria-label="Perfil e conta">
           <span class="av" id="pav" aria-hidden="true">?</span><span class="pem" id="pem"></span><span class="car" aria-hidden="true">▾</span>
