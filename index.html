@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-4tfOIZEzpUe4X5ynW93dDykJPUSBfGQdAKE11Vg7Fsk=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-L0GOQ88fp+6uo/Kz9aHfBgsyMcZkiVRo5cIRDqo6A+c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-IPYQ2IyxcnKRBQyFQtbHY9N4M7VFtpoI9BWrlmcbe6I=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-L0GOQ88fp+6uo/Kz9aHfBgsyMcZkiVRo5cIRDqo6A+c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 42 42 26' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='5' fill='%23fff'/%3E%3C/svg%3E">
 <title>Teste de velocidade da internet</title>
 <meta name="description" content="Teste de velocidade da internet grátis: meça ping, download e upload, veja a qualidade da conexão e o resumo do teste.">
@@ -559,9 +559,29 @@ function cvOf(r){
 }
 
 // ---------- progresso e cronômetro ----------
+let progVal=0,progAnim=null;
 function setProg(f){
   const p=clamp(f,0,1),pc=Math.round(p*100);
+  progVal=p;
   $("pbar").style.width=pc+"%";$("pct").textContent=pc+"%";$("prog").setAttribute("aria-valuenow",pc);
+}
+// volta a barra de progresso a zero aos poucos (usado ao cancelar ou falhar o teste)
+function progToZero(){
+  if(progAnim)cancelAnimationFrame(progAnim);
+  const start=progVal;
+  if(start<=0)return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){setProg(0);return;}
+  const bar=$("pbar"),prevTrans=bar.style.transition;
+  bar.style.transition="none";
+  const t0=performance.now(),DUR=1000;
+  const stepFn=(t)=>{
+    const k=Math.min(1,(t-t0)/DUR);
+    const e=1-Math.pow(1-k,3);
+    setProg(start*(1-e));
+    if(k<1){progAnim=requestAnimationFrame(stepFn);}
+    else{bar.style.transition=prevTrans;progAnim=null;setProg(0);}
+  };
+  progAnim=requestAnimationFrame(stepFn);
 }
 const prog=(range,f)=>setProg(range[0]+range[1]*clamp(f,0,1));
 const fmtClock=ms=>{const t=Math.floor(ms/100),s=Math.floor(t/10);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")+"."+(t%10)};
@@ -1284,6 +1304,8 @@ function setButton(mode){
 function resetUI(){
   if(gaugeAnim)cancelAnimationFrame(gaugeAnim);
   gaugeAnim=null;
+  if(progAnim)cancelAnimationFrame(progAnim);
+  progAnim=null;
   dlPts=[];ulPts=[];usedBytes=0;drawChart();$("bars").innerHTML="";$("srvuse").hidden=true;
   ["ping","lat"].forEach(i=>$(i).innerHTML="–<small> ms</small>");
   ["down","up"].forEach(i=>$(i).innerHTML="–<small> Mbps</small>");
@@ -1368,7 +1390,7 @@ async function runTest(){
   }catch(e){
     const aborted=sig.aborted||(e&&e.name==="AbortError");
     document.querySelectorAll(".step.on").forEach(s=>s.classList.remove("on"));
-    gauge(0,"var(--png)");
+    gaugeToZero();progToZero();
     if(aborted){
       $("phase").textContent=netDrop?"Conexão perdida":"Teste cancelado";
     }else{
