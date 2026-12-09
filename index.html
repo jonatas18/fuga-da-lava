@@ -101,6 +101,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .stat small{color:var(--muted);font-weight:400;font-size:.85rem}
 .stat i{display:block;font-style:normal;color:var(--muted);font-size:.75rem;margin-top:2px}
 .title{font-size:.85rem;color:var(--muted);margin:0 0 8px;display:flex;justify-content:space-between}
+.livetitle{display:inline-flex;align-items:center;gap:7px}
+.livedot{width:9px;height:9px;border-radius:50%;background:#ef4444;flex:0 0 auto;position:relative}
+.livedot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #ef4444;opacity:.6;animation:livepulse 1.6s ease-out infinite}
+@keyframes livepulse{0%{transform:scale(.6);opacity:.7}70%{transform:scale(1.15);opacity:0}100%{transform:scale(1.15);opacity:0}}
+@media (prefers-reduced-motion:reduce){.livedot::after{animation:none;opacity:0}}
 .bars{display:flex;align-items:flex-end;gap:4px;height:64px}
 .bars div{flex:1;background:var(--png);border-radius:3px 3px 0 0;min-height:2px;opacity:.9;transition:height .2s}
 .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;font-size:.78rem;color:var(--muted)}
@@ -336,7 +341,7 @@ button.cancel{border:1px solid #f8717199!important;background:#f8717114!importan
   </section>
 
   <section class="panel">
-    <p class="title"><span>Testes em tempo real</span><span id="data"></span></p>
+    <p class="title"><span class="livetitle"><span class="livedot" aria-hidden="true"></span>Ao Vivo</span><span id="data"></span></p>
     <ul class="hist" id="hist"></ul>
     <p class="note" id="allhist" style="display:none;margin-top:10px"><a href="/historico/" style="color:var(--dl);text-decoration:none">Ver todos os testes →</a></p>
     <p class="note">Toque em um teste para ver os detalhes. Os resultados são de todos os visitantes, sem nome nem endereço IP.</p>
