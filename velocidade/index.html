@@ -338,6 +338,7 @@ button.cancel{border:1px solid #f8717199!important;background:#f8717114!importan
   <section class="panel">
     <p class="title"><span>Testes em tempo real</span><span id="data"></span></p>
     <ul class="hist" id="hist"></ul>
+    <p class="note" id="allhist" style="display:none;margin-top:10px"><a href="/velocidade/historico/" style="color:var(--dl);text-decoration:none">Ver todos os testes →</a></p>
     <p class="note">Toque em um teste para ver os detalhes. Os resultados são de todos os visitantes, sem nome nem endereço IP.</p>
   </section>
 
@@ -998,6 +999,7 @@ function saveHist(r){
 let histState="loading";
 function renderHist(){
   const el=$("hist");
+  const ah=$("allhist");if(ah)ah.style.display=hist.length>3?"":"none";
   if(!hist.length){
     if(histState==="loading"){el.innerHTML='<li class="empty" style="display:block">Carregando histórico…</li>';}
     else if(histState==="erro"){el.innerHTML='<li class="empty" style="display:block">Não consegui carregar o histórico. <button id="histretry" type="button">Tentar novamente</button></li>';const b=$("histretry");if(b)b.onclick=function(){histState="loading";renderHist();loadHistRest();};}
@@ -1005,7 +1007,7 @@ function renderHist(){
     return;
   }
   el.innerHTML='<li class="h"><span>Quando</span><span>Download</span><span>Upload</span><span>Ping</span><span>País</span><span>Provedor</span><span>Navegador</span><span>Dispositivo</span></li>'+
-    hist.map((r,i)=>`<li data-i="${i}" tabindex="0" role="button" aria-label="Ver detalhes do teste de ${new Date(r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}" title="${r.srv+(r.cls?" · "+r.cls:"")}"><span data-label="Quando">${new Date(r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</span><span data-label="Download" style="color:var(--dl)">${fmt(r.d)} Mbps</span><span data-label="Upload" style="color:var(--ul)">${fmt(r.u)} Mbps</span><span data-label="Ping">${fmtMs(r.p)} ms</span><span data-label="País">${r.cc||"–"}</span><span data-label="Provedor">${r.isp||"–"}</span><span data-label="Navegador">${r.brw||"–"}</span><span data-label="Dispositivo">${r.dev||"–"}</span></li>`).join("");
+    hist.slice(0,3).map((r,i)=>`<li data-i="${i}" tabindex="0" role="button" aria-label="Ver detalhes do teste de ${new Date(r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}" title="${r.srv+(r.cls?" · "+r.cls:"")}"><span data-label="Quando">${new Date(r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</span><span data-label="Download" style="color:var(--dl)">${fmt(r.d)} Mbps</span><span data-label="Upload" style="color:var(--ul)">${fmt(r.u)} Mbps</span><span data-label="Ping">${fmtMs(r.p)} ms</span><span data-label="País">${r.cc||"–"}</span><span data-label="Provedor">${r.isp||"–"}</span><span data-label="Navegador">${r.brw||"–"}</span><span data-label="Dispositivo">${r.dev||"–"}</span></li>`).join("");
 }
 renderHist();
 // detalhes de um teste do historico (data, download, upload, ping, jitter, servidor, classificacao, pais)

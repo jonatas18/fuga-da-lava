@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Histórico de testes — jonatasnapivosk.com.br</title>
+<meta name="description" content="Todos os testes de velocidade já feitos no site, em tempo real.">
+<link rel="canonical" href="https://jonatasnapivosk.com.br/velocidade/historico/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-ZNGUhCJdFPj+6w/xUQMEBYDF8zKdQP1ufjJ6qY9PgGA=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<style>
+:root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--edge:#1c2a3a;--edge2:#142030}
+*{box-sizing:border-box}
+body{background:radial-gradient(1000px 520px at 50% -12%,#14304f 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#1b1a3d 0%,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh;padding:calc(20px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}
+main{width:100%;max-width:860px;display:flex;flex-direction:column;gap:12px}
+a{color:var(--dl);text-decoration:none}
+a:hover{text-decoration:underline}
+.top h1{font-size:1.4rem;margin:8px 0 4px}
+.top .back{color:var(--muted);font-size:.85rem}
+.top .back:hover{color:var(--ink)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;background:linear-gradient(180deg,#111c29,#0c141f) padding-box,linear-gradient(160deg,#243449,#18263a 50%,#1f3045) border-box;box-shadow:0 1px 0 #ffffff0d inset,0 14px 32px -16px #000d}
+.title{font-size:.85rem;color:var(--muted);margin:0 0 8px;display:flex;justify-content:space-between}
+.hist{list-style:none;margin:0;padding:0;font-size:.95rem}
+.hist li{display:grid;grid-template-columns:1.1fr .8fr .8fr .7fr .5fr .9fr .7fr .8fr;gap:8px;padding:10px 0;border-top:1px solid var(--edge2);font-variant-numeric:tabular-nums}
+.hist li:first-child{border-top:0}
+.hist .h{color:var(--muted);font-size:.8rem}
+.hist li[data-i]{cursor:pointer}
+.hist li[data-i]:hover{background:#ffffff06}
+.hist li[data-i]:focus-visible{outline:2px solid var(--dl);outline-offset:-2px}
+.note{color:var(--muted);font-size:.75rem;line-height:1.4;margin:0;padding:0 4px}
+.note+.note{margin-top:8px}
+.foot{margin-top:6px;padding-top:14px;border-top:1px solid var(--edge2)}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
+.foot a{color:var(--muted);font-size:.78rem;text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
+.foot a:hover{color:var(--ink);border-bottom-color:#38bdf866}
+.foot .copy{margin:10px 0 0;text-align:center;color:var(--muted);font-size:.72rem;opacity:.8}
+.sumwrap{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px));z-index:20}
+.sumwrap[hidden]{display:none}
+.sum{width:min(480px,100%);max-height:100%;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 16px 40px #000c}
+.sum h2{margin:0 0 10px;font-size:1.05rem}
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sumgrid div{background:var(--panel);border:1px solid var(--edge2);border-left:3px solid var(--c);border-radius:12px;padding:8px 10px;min-width:0}
+.sumgrid span{display:block;color:var(--muted);font-size:.74rem}
+.sumgrid b{display:block;font-size:1.1rem;margin-top:2px;font-variant-numeric:tabular-nums}
+.sumacts{display:flex;gap:8px;margin-top:14px}
+.sumacts button{flex:1;padding:11px;border:0;border-radius:12px;background:linear-gradient(90deg,#0ea5e9,#6366f1);color:#fff;font:inherit;font-weight:600;font-size:1rem;cursor:pointer}
+.sumacts .ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (max-width:599px){.hist .h{display:none}.hist li[data-i]{grid-template-columns:1fr 1fr;gap:6px 14px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}.hist li span{display:block}.hist li span::before{content:attr(data-label);display:block;color:var(--muted);font-size:.75rem}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="back" href="/velocidade/">← Teste de velocidade</a>
+    <h1>Histórico de testes</h1>
+    <p class="note">Todos os testes já feitos, atualizados em tempo real. Os resultados são de todos os visitantes, sem nome nem endereço IP.</p>
+  </div>
+  <section class="panel">
+    <p class="title"><span>Todos os testes</span><span id="count"></span></p>
+    <ul class="hist" id="hist"></ul>
+    <p class="note">Toque em um teste para ver os detalhes.</p>
+    <p class="note"><a href="/velocidade/">← Voltar ao teste de velocidade</a></p>
+  </section>
+  <footer class="foot">
+    <nav>
+      <a href="/velocidade/">Teste de velocidade</a>
+      <a href="/velocidade/termos-de-uso/">Termos de Uso</a>
+      <a href="/velocidade/politica-de-privacidade/">Política de Privacidade</a>
+      <a href="/velocidade/politica-de-cookies/">Política de Cookies</a>
+    </nav>
+    <p class="copy">jonatasnapivosk.com.br</p>
+  </footer>
+</main>
+<div class="sumwrap" id="hwrap" hidden>
+  <div class="sum" role="dialog" aria-modal="true" aria-labelledby="htitle">
+    <h2 id="htitle">Detalhes do teste</h2>
+    <div class="sumgrid" id="hgrid"></div>
+    <div class="sumacts"><button class="ghost" id="hclose">Fechar</button></div>
+  </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+(function(){var CFG={apiKey:"AIzaSyBf4xTjuJfo4kbbiScZoWvfaPEn54I0yoU",authDomain:"monitor-site-d5110.firebaseapp.com",databaseURL:"https://monitor-site-d5110-default-rtdb.firebaseio.com",projectId:"monitor-site-d5110",storageBucket:"monitor-site-d5110.firebasestorage.app",messagingSenderId:"376957048502",appId:"1:376957048502:web:35b17dcb576faa4e6a7817"};try{if(!firebase.apps.length)firebase.initializeApp(CFG);}catch(e){return;}function registrar(d){if(!d||!d.ip||!/^(\d{1,3}\.){3}\d{1,3}$/.test(d.ip))return;try{var u=firebase.auth().currentUser;if(!u)return;var chave=Date.now().toString(36)+Math.random().toString(36).slice(2,8);var atualizacao={};atualizacao["visits/"+chave]={ip:d.ip,country:(d.country_code||"?").slice(0,2),time:new Date().toISOString()};atualizacao["writers/"+u.uid+"/last"]=firebase.database.ServerValue.TIMESTAMP;firebase.database().ref().update(atualizacao).catch(function(){});}catch(e){}}function pronto(){try{window.dispatchEvent(new Event("fb-ready"))}catch(e){}return fetch("https://ipapi.co/json/").then(function(r){return r.json();}).then(registrar).catch(function(){});}function entrar(){return firebase.auth().signInAnonymously().then(function(c){var u=(c&&c.user)||firebase.auth().currentUser;if(!u)throw new Error("x");return u.getIdToken(true).then(function(){return u;});}).catch(function(){return firebase.auth().signOut().then(function(){return firebase.auth().signInAnonymously();}).then(function(c){return (c&&c.user)||firebase.auth().currentUser;});});}function tentar(n){entrar().then(pronto).catch(function(){if(n<3)setTimeout(function(){tentar(n+1)},5000*n);});}try{tentar(1);}catch(e){}})();
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=v=>v<10?v.toFixed(1):String(Math.round(v));
+const fmtMs=v=>v<100?v.toFixed(1):String(Math.round(v));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeTxt=s=>String(s||"").replace(/[^A-Za-z0-9 .\-à-úÀ-Ú]/g,"").slice(0,40);
+const safeCC=s=>String(s||"").replace(/[^A-Z]/g,"").slice(0,2);
+function normHist(list){
+  if(!Array.isArray(list))return[];
+  return list.filter(r=>r&&isFinite(+r.d)&&isFinite(+r.u)&&isFinite(+r.p)).map(r=>({at:+r.at||0,d:+r.d,u:+r.u,p:+r.p,jit:isFinite(+r.jit)?+r.jit:0,srv:safeTxt(r.srv),cls:safeTxt(r.cls),cc:safeCC(r.cc),brw:safeTxt(r.brw),isp:safeTxt(r.isp),dev:safeTxt(r.dev)})).filter(r=>r.at>0).slice(0,30);
+}
+let hist=[], fbReady=false, histState="loading";
+function aplicarGlobal(v){
+  if(!v){histState="empty";renderHist();return;}
+  var list=Object.keys(v).map(function(k){return v[k]});
+  list.sort(function(a,b){return (b.at||0)-(a.at||0)});
+  hist=normHist(list);
+  histState=hist.length?"ok":"empty";
+  renderHist();
+}
+function loadHistRest(){
+  fetch("https://monitor-site-d5110-default-rtdb.firebaseio.com/history.json?orderBy=%22at%22&limitToLast=30")
+    .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})
+    .then(function(v){aplicarGlobal(v);})
+    .catch(function(){if(!hist.length){histState="erro";renderHist();}});
+}
+var restTimer=null;
+function startRestPoll(){if(restTimer)return;restTimer=setInterval(function(){if(!fbReady)loadHistRest();},10000);}
+function stopRestPoll(){if(restTimer){clearInterval(restTimer);restTimer=null;}}
+setTimeout(function(){if(!hist.length&&histState==="loading"){loadHistRest();startRestPoll();}},10000);
+var globalOk=false;
+function loadGlobal(){
+  if(globalOk)return;globalOk=true;
+  try{
+    var ref=firebase.database().ref("history").orderByChild("at").limitToLast(30);
+    ref.once("value").then(function(snap){aplicarGlobal(snap.val());}).catch(function(){});
+    ref.on("value",function(snap){aplicarGlobal(snap.val());});
+    setInterval(function(){ref.once("value").then(function(snap){aplicarGlobal(snap.val());}).catch(function(){});},5000);
+  }catch(e){}
+}
+function renderHist(){
+  const el=$("hist");
+  const ct=$("count");if(ct)ct.textContent=hist.length?hist.length+" testes":"";
+  if(!hist.length){
+    if(histState==="loading"){el.innerHTML='<li class="empty" style="display:block">Carregando histórico…</li>';}
+    else if(histState==="erro"){el.innerHTML='<li class="empty" style="display:block">Não consegui carregar o histórico. <button id="histretry" type="button">Tentar novamente</button></li>';const b=$("histretry");if(b)b.onclick=function(){histState="loading";renderHist();loadHistRest();};}
+    else{el.innerHTML='<li class="empty" style="display:block">Nenhum teste ainda.</li>';}
+    return;
+  }
+  el.innerHTML='<li class="h"><span>Quando</span><span>Download</span><span>Upload</span><span>Ping</span><span>País</span><span>Provedor</span><span>Navegador</span><span>Dispositivo</span></li>'+
+    hist.map((r,i)=>`<li data-i="${i}" tabindex="0" role="button" aria-label="Ver detalhes do teste de ${new Date(r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}" title="${r.srv+(r.cls?" · "+r.cls:"")}"><span data-label="Quando">${new Date(r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</span><span data-label="Download" style="color:var(--dl)">${fmt(r.d)} Mbps</span><span data-label="Upload" style="color:var(--ul)">${fmt(r.u)} Mbps</span><span data-label="Ping">${fmtMs(r.p)} ms</span><span data-label="País">${r.cc||"–"}</span><span data-label="Provedor">${r.isp||"–"}</span><span data-label="Navegador">${r.brw||"–"}</span><span data-label="Dispositivo">${r.dev||"–"}</span></li>`).join("");
+}
+renderHist();
+function openHistDetails(i){
+  const r=hist[i];if(!r)return;
+  const when=new Date(r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  const cell=(c,l,v)=>`<div style="--c:${c}"><span>${l}</span><b>${v}</b></div>`;
+  $("hgrid").innerHTML=
+    cell("var(--line)","Data e hora",when)+
+    cell("var(--dl)","Download",fmt(r.d)+" Mbps")+
+    cell("var(--ul)","Upload",fmt(r.u)+" Mbps")+
+    cell("var(--png)","Ping",fmtMs(r.p)+" ms")+
+    cell("var(--png)","Jitter",r.jit?fmtMs(r.jit)+" ms":"–")+
+    cell("var(--line)","Servidor",esc(r.srv)||"–")+
+    cell("var(--line)","Classificação",esc(r.cls)||"–")+
+    cell("var(--line)","País",r.cc||"–")+
+    cell("var(--line)","Provedor",esc(r.isp)||"–")+
+    cell("var(--line)","Navegador",esc(r.brw)||"–")+
+    cell("var(--line)","Dispositivo",esc(r.dev)||"–");
+  $("hwrap").hidden=false;$("hclose").focus();
+}
+function closeHistDetails(){$("hwrap").hidden=true}
+$("hclose").onclick=closeHistDetails;
+$("hwrap").addEventListener("click",e=>{if(e.target===$("hwrap"))closeHistDetails()});
+$("hist").addEventListener("click",e=>{const li=e.target.closest("li[data-i]");if(li)openHistDetails(+li.dataset.i)});
+$("hist").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const li=e.target.closest("li[data-i]");if(li){e.preventDefault();openHistDetails(+li.dataset.i)}}});
+window.addEventListener("fb-ready",function(){fbReady=true;stopRestPoll();loadGlobal()});
+</script>
+</body>
+</html>
