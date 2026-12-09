@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-fy+WbvqgHdQr85ursPCih8W6xazULmixiVtIItxdCXU=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-b7kV2RzgYGJkI6LQGZ5gGMd4CPcWdDAF3zWfKLZjB/U=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 42 42 26' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='5' fill='%23fff'/%3E%3C/svg%3E">
 <title>Teste de velocidade da internet</title>
 <meta name="description" content="Teste de velocidade da internet grátis: meça ping, download e upload, veja a qualidade da conexão e o resumo do teste.">
@@ -356,6 +356,8 @@ button.cancel{border:1px solid #f8717199!important;background:#f8717114!importan
       <p>A velocidade muda com o Wi-Fi ou cabo, outros aparelhos usando a rede, o horário, a carga do servidor e o aparelho usado. Cada teste é uma foto do momento, por isso vale repetir em horários diferentes.</p>
       <h3>Limitações</h3>
       <p>O teste mede a velocidade até o seu aparelho, não só a internet contratada. O Wi-Fi pode limitar o resultado, principalmente em conexões rápidas. Os valores são uma estimativa e podem variar a cada teste.</p>
+      <h3>Motor de cálculo</h3>
+      <p id="wasmnote">Motor de cálculo: Rust (WebAssembly) — carregando…</p>
     </div>
   </details>
   </div>
@@ -406,11 +408,38 @@ button.cancel{border:1px solid #f8717199!important;background:#f8717114!importan
   <div class="txt"><b>Antes de começar</b><p>Para usar o teste de velocidade, você precisa aceitar os <a href="/velocidade/termos-de-uso/" style="color:#93c5fd">Termos de Uso</a> e a <a href="/velocidade/politica-de-privacidade/" style="color:#93c5fd">Política de Privacidade</a>.</p></div>
   <div class="acts"><button class="ghost" id="tno">Não aceito</button><button id="tyes">Aceitar e continuar</button></div>
 </div>
+<script src="wasm/pkg/velocidade_calc.js"></script>
+<script src="wasm/velocidade_calc_b64.js"></script>
 <script>
 const BASE="https://speed.cloudflare.com", DUR=8000, $=id=>document.getElementById(id);
 const fmt=v=>v<10?v.toFixed(1):String(Math.round(v));
 const fmtMs=v=>v<100?v.toFixed(1):String(Math.round(v));
-const frac=v=>Math.min(1,Math.log10(1+v)/3);
+const frac=v=>wasmCalc?wasmCalc.frac(v):Math.min(1,Math.log10(1+v)/3);
+// ---------- motor de calculo em Rust (WebAssembly), com reserva em JavaScript ----------
+// O arquivo wasm/pkg/velocidade_calc.js expoe o global `wasm_bindgen`.
+// Quando ele carrega, os calculos usam o Rust; se falhar, usam o JavaScript (mesmos resultados).
+let wasmCalc=null;
+function wasmReady(){
+  const n=$("wasmnote");
+  if(n)n.textContent=wasmCalc?"Motor de cálculo: Rust (WebAssembly), direto no navegador.":"Motor de cálculo: JavaScript (o WebAssembly não carregou).";
+}
+// o .wasm vai embutido em base64 (wasm/velocidade_calc_b64.js); decodifica e instancia a partir dos bytes
+function wasmBytes(){
+  const b64=window.__VELOCIDADE_WASM_B64;
+  if(typeof b64!=="string"||!b64)return null;
+  try{
+    const bin=atob(b64), bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    return bytes;
+  }catch(e){return null}
+}
+if(typeof wasm_bindgen==="function"){
+  const bytes=wasmBytes();
+  const pr=bytes?wasm_bindgen(bytes):Promise.reject(new Error("sem wasm"));
+  pr.then(()=>{wasmCalc=wasm_bindgen;wasmReady();}).catch(()=>{wasmCalc=null;wasmReady();});
+}else{
+  wasmReady();
+}
 let dlPts=[], ulPts=[], usedBytes=0;
 
 // escala do medidor
@@ -473,8 +502,18 @@ const abortErr=()=>new DOMException("Aborted","AbortError");
 function link(signal,ctrl){const f=()=>ctrl.abort();signal.addEventListener("abort",f,{once:true});return()=>signal.removeEventListener("abort",f)}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
-function median(a){const s=[...a].sort((x,y)=>x-y),n=s.length;return n?(n%2?s[n>>1]:(s[n/2-1]+s[n/2])/2):NaN}
-function cvOf(r){if(r.length<3)return NaN;const m=r.reduce((a,b)=>a+b,0)/r.length;if(!(m>0))return NaN;return Math.sqrt(r.reduce((a,b)=>a+(b-m)**2,0)/r.length)/m}
+function median(a){
+  if(wasmCalc)return wasmCalc.median(a);
+  const s=[...a].sort((x,y)=>x-y),n=s.length;return n?(n%2?s[n>>1]:(s[n/2-1]+s[n/2])/2):NaN;
+}
+function jitterOf(t){
+  if(wasmCalc)return wasmCalc.jitter(t);
+  return t.slice(1).reduce((a,v,i)=>a+Math.abs(v-t[i]),0)/(t.length-1);
+}
+function cvOf(r){
+  if(wasmCalc)return wasmCalc.cv(r);
+  if(r.length<3)return NaN;const m=r.reduce((a,b)=>a+b,0)/r.length;if(!(m>0))return NaN;return Math.sqrt(r.reduce((a,b)=>a+(b-m)**2,0)/r.length)/m;
+}
 
 // ---------- progresso e cronômetro ----------
 function setProg(f){
@@ -705,12 +744,16 @@ async function latency(signal){
   }
   if(t.length<5)throw new TestError("ping","Não foi possível medir o ping. Verifique sua conexão e tente de novo.");
   const s=[...t].sort((a,b)=>a-b);
-  const jit=t.slice(1).reduce((a,v,i)=>a+Math.abs(v-t[i]),0)/(t.length-1);
+  const jit=jitterOf(t);
   return {min:s[0],max:s[s.length-1],med:median(t),jit,fails,attempts:t.length+fails};
 }
 
 // taxas por janelas de ~500 ms (descartando a aceleração inicial) para medir a estabilidade
 function windowRates(marks,from=1500){
+  if(wasmCalc){
+    const times=marks.map(m=>m.ms), bytes=marks.map(m=>m.b);
+    return Array.from(wasmCalc.window_rates(times,bytes,from));
+  }
   const out=[];let a=null;
   for(const m of marks){
     if(m.ms<from)continue;
@@ -787,7 +830,7 @@ function upload(signal){
 
 // ---------- qualidade da conexão ----------
 const GRADES=[["A+",5],["A",30],["B",60],["C",200],["D",400],["F",Infinity]];   // aumento de latência sob carga (ms)
-const bloatGrade=inc=>GRADES.find(g=>inc<g[1])[0];
+const bloatGrade=inc=>wasmCalc?wasmCalc.bloat_grade(inc):GRADES.find(g=>inc<g[1])[0];
 function bloatOf(idleMed,dl,ul){
   const inc=s=>s.length>=3?Math.max(0,median(s)-idleMed):null;
   const a=inc(dl),b=inc(ul),vals=[a,b].filter(v=>v!==null);
@@ -796,11 +839,12 @@ function bloatOf(idleMed,dl,ul){
   return {dl:a,ul:b,worst,grade:bloatGrade(worst)};
 }
 function stability(cv,jit,loss){
+  if(wasmCalc)return wasmCalc.stability(cv,jit,loss);
   const sSpeed=clamp(100-cv*150), sJit=clamp(100-jit*2.5), sLoss=clamp(100-loss*20);
   return Math.round(.5*sSpeed+.3*sJit+.2*sLoss);
 }
-const lin=(v,good,bad)=>clamp(100*(bad-v)/(bad-good));
-const logs=(v,cap)=>clamp(100*Math.log10(1+v)/Math.log10(1+cap));
+const lin=(v,good,bad)=>wasmCalc?wasmCalc.lin(v,good,bad):clamp(100*(bad-v)/(bad-good));
+const logs=(v,cap)=>wasmCalc?wasmCalc.logs(v,cap):clamp(100*Math.log10(1+v)/Math.log10(1+cap));
 const BG={"A+":100,A:90,B:70,C:45,D:25,F:5};
 const WHY={dl:"velocidade de download",ul:"velocidade de upload",ping:"ping",jit:"jitter",loss:"perda de pacotes",bloat:"bufferbloat",stab:"estabilidade"};
 function classify(m){
