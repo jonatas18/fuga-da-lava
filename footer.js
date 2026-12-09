@@ -22,3 +22,22 @@
     });
   }catch(e){}
 })();
+
+// Ao abrir uma página pelo rodapé (ou por qualquer link), ela começa no topo,
+// e não na última rolagem. O navegador não restaura a rolagem anterior.
+(function(){
+  try{
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  }catch(e){}
+  function toTop(){
+    try{
+      if (!window.location.hash) window.scrollTo({top: 0, left: 0, behavior: "instant"});
+    }catch(e){}
+  }
+  toTop();
+  if (document.readyState === "complete") {
+    toTop();
+  } else {
+    window.addEventListener("load", toTop);
+  }
+})();
