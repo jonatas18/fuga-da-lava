@@ -16,7 +16,7 @@
 <meta name="description" content="Área privada: mapa e detalhes dos testes de velocidade.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/maps/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-HdLcjXsdfKRQG2pYcu7Jx4/SS2+i90sJpxtn29ujwJs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-eevwpGnkT2XAnzaYgb0O9tbUNYxE6gY3Ggcq3T5rxxg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--edge:#1c2a3a;--edge2:#142030}
 *{box-sizing:border-box}
@@ -152,7 +152,13 @@ button.ghost{min-height:44px}
   .hist.reg li span:nth-child(2){text-align:right}
 
   .sumwrap{align-items:flex-end;padding:0}
-  .sum{width:100%;max-height:88vh;max-height:88dvh;border-radius:18px 18px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom,0px))}
+  .sum{width:100%;max-height:88vh;max-height:88dvh;border-radius:18px 18px 0 0;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+  .sum h2{font-size:.98rem;margin-bottom:8px}
+  .sumgrid{gap:6px}
+  .sumgrid div{padding:6px 8px}
+  .sumgrid span{font-size:.7rem}
+  .sumgrid b{font-size:.92rem}
+  .sumacts{margin-top:10px}
   .sumacts button{min-height:46px}
 }
 @media (max-width:380px){
@@ -651,7 +657,7 @@ function openDetails(i){
     cell("var(--line)","Cidade",esc(r.city)||"–")+
     cell("var(--line)","Região",esc(r.region)||"–")+
     cell("var(--line)","IP",esc(r.ip)||"–")+
-    cell("var(--line)","Latitude/Longitude",(r.lat||r.lon)?(r.lat+", "+r.lon):"–")+
+    cell("var(--line)","Latitude/Longitude",(r.lat||r.lon)?(r.lat.toFixed(5)+", "+r.lon.toFixed(5)):"–")+
     cell("var(--line)","Provedor",esc(r.isp)||"–")+
     cell("var(--line)","Navegador",esc(r.brw)||"–")+
     cell("var(--line)","Dispositivo",esc(r.dev)||"–");
