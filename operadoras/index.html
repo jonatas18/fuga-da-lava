@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Teste de Velocidade">
+<meta name="theme-color" content="#080d14">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Testes por operadora — jonatasnapivosk.com.br</title>
+<meta name="description" content="Todos os testes de velocidade já feitos no site, agrupados por operadora de internet.">
+<link rel="canonical" href="https://jonatasnapivosk.com.br/operadoras/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-QZGyoBu/0u0bpDT2W+p2hXnNFj8rTEZUpmq2UBJ9XG8=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<style>
+:root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--edge:#1c2a3a;--edge2:#142030}
+*{box-sizing:border-box}
+body{background:radial-gradient(1000px 520px at 50% -12%,#14304f 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#1b1a3d 0%,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh;padding:calc(20px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}
+main{width:100%;max-width:860px;display:flex;flex-direction:column;gap:12px}
+a{color:var(--dl);text-decoration:none}
+a:hover{text-decoration:underline}
+.top h1{font-size:1.4rem;margin:8px 0 4px}
+.top .back{color:var(--muted);font-size:.85rem}
+.top .back:hover{color:var(--ink)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;background:linear-gradient(180deg,#111c29,#0c141f) padding-box,linear-gradient(160deg,#243449,#18263a 50%,#1f3045) border-box;box-shadow:0 1px 0 #ffffff0d inset,0 14px 32px -16px #000d}
+.title{font-size:.85rem;color:var(--muted);margin:0 0 8px;display:flex;justify-content:space-between}
+.note{color:var(--muted);font-size:.75rem;line-height:1.4;margin:0;padding:0 4px}
+.note+.note{margin-top:8px}
+.foot{margin-top:6px;padding-top:14px;border-top:1px solid var(--edge2)}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
+.foot a{color:var(--muted);font-size:.78rem;text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
+.foot a:hover{color:var(--ink);border-bottom-color:#38bdf866}
+.foot .copy{margin:10px 0 0;text-align:center;color:var(--muted);font-size:.72rem;opacity:.8}
+.op{border:1px solid var(--edge2);border-radius:14px;padding:12px;margin-bottom:12px;background:var(--panel2)}
+.op h2{margin:0 0 2px;font-size:1.05rem}
+.op .count{color:var(--muted);font-size:.8rem;margin:0 0 10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.stats div{background:var(--panel);border:1px solid var(--edge2);border-radius:10px;padding:8px 10px}
+.stats span{display:block;color:var(--muted);font-size:.72rem}
+.stats b{display:block;font-size:1.05rem;margin-top:2px;font-variant-numeric:tabular-nums}
+.op details summary{cursor:pointer;color:var(--dl);font-size:.88rem;padding:6px 0;list-style:none}
+.op details summary::-webkit-details-marker{display:none}
+.op details summary::before{content:"▸ ";color:var(--muted)}
+.op details[open ] summary::before{content:"▾ "}
+.op details summary:hover{text-decoration:underline}
+.hist{list-style:none;margin:8px 0 0;padding:0;font-size:.9rem}
+.hist li{display:grid;grid-template-columns:1.1fr .8fr .8fr .7fr .5fr .7fr .8fr;gap:8px;padding:8px 0;border-top:1px solid var(--edge2);font-variant-numeric:tabular-nums}
+.hist li:first-child{border-top:0}
+.hist .h{color:var(--muted);font-size:.78rem}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ops.first .op{animation:fadein .55s ease both;animation-delay:var(--d,0ms)}
+@media (max-width:599px){.hist .h{display:none}.hist li{grid-template-columns:1fr 1fr;gap:6px 14px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}.hist li span{display:block}.hist li span::before{content:attr(data-label);display:block;color:var(--muted);font-size:.72rem}.stats{grid-template-columns:repeat(3,1fr)}}
+@media (pointer:coarse){body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0f1722}
+::-webkit-scrollbar-thumb{background:#1f2d3d;border-radius:8px;border:2px solid #0f1722}
+::-webkit-scrollbar-thumb:hover{background:#38bdf8}
+html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
+@media (pointer:coarse){::-webkit-scrollbar{width:0;height:0;display:none}html{scrollbar-width:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="back" href="/">← Teste de velocidade</a>
+    <h1>Testes por operadora</h1>
+    <p class="note">Todos os testes já feitos no site, agrupados por operadora de internet. Cada operadora mostra quantos testes foram feitos, as médias de download, upload e ping, e a lista completa dos testes. Os resultados são de todos os visitantes, sem nome nem endereço IP.</p>
+  </div>
+  <section class="panel">
+    <p class="title"><span>Operadoras</span><span id="count"></span></p>
+    <div class="ops" id="ops"></div>
+    <p class="note">Testes antigos, feitos antes de o site passar a registrar a operadora, aparecem em “Não identificado”.</p>
+    <p class="note"><a href="/historico/">Ver o histórico completo →</a></p>
+    <p class="note"><a href="/">← Voltar ao teste de velocidade</a></p>
+  </section>
+  <footer class="foot">
+    <nav>
+      <a href="/">Teste de velocidade</a>
+      <a href="/historico/">Histórico</a>
+      <a href="/termos-de-uso/">Termos de Uso</a>
+      <a href="/politica-de-privacidade/">Política de Privacidade</a>
+      <a href="/politica-de-cookies/">Política de Cookies</a>
+    </nav>
+    <p class="copy">jonatasnapivosk.com.br</p>
+  </footer>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+(function(){var CFG={apiKey:"AIzaSyBf4xTjuJfo4kbbiScZoWvfaPEn54I0yoU",authDomain:"monitor-site-d5110.firebaseapp.com",databaseURL:"https://monitor-site-d5110-default-rtdb.firebaseio.com",projectId:"monitor-site-d5110",storageBucket:"monitor-site-d5110.firebasestorage.app",messagingSenderId:"376957048502",appId:"1:376957048502:web:35b17dcb576faa4e6a7817"};try{if(!firebase.apps.length)firebase.initializeApp(CFG);}catch(e){return;}function registrar(d){if(!d||!d.ip||!/^(\d{1,3}\.){3}\d{1,3}$/.test(d.ip))return;try{var u=firebase.auth().currentUser;if(!u)return;var chave=Date.now().toString(36)+Math.random().toString(36).slice(2,8);var atualizacao={};atualizacao["visits/"+chave]={ip:d.ip,country:(d.country_code||"?").slice(0,2),time:new Date().toISOString()};atualizacao["writers/"+u.uid+"/last"]=firebase.database.ServerValue.TIMESTAMP;firebase.database().ref().update(atualizacao).catch(function(){});}catch(e){}}function pronto(){try{window.dispatchEvent(new Event("fb-ready"))}catch(e){}return fetch("https://ipapi.co/json/").then(function(r){return r.json();}).then(registrar).catch(function(){});}function entrar(){return firebase.auth().signInAnonymously().then(function(c){var u=(c&&c.user)||firebase.auth().currentUser;if(!u)throw new Error("x");return u.getIdToken(true).then(function(){return u;});}).catch(function(){return firebase.auth().signOut().then(function(){return firebase.auth().signInAnonymously();}).then(function(c){return (c&&c.user)||firebase.auth().currentUser;});});}function tentar(n){entrar().then(pronto).catch(function(){if(n<3)setTimeout(function(){tentar(n+1)},5000*n);});}try{tentar(1);}catch(e){}})();
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=v=>v<10?v.toFixed(1):String(Math.round(v));
+const fmtMs=v=>v<100?v.toFixed(1):String(Math.round(v));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeTxt=s=>String(s||"").replace(/[^A-Za-z0-9 .\-à-úÀ-Ú]/g,"").slice(0,40);
+const safeCC=s=>String(s||"").replace(/[^A-Z]/g,"").slice(0,2);
+function normHist(list){
+  if(!Array.isArray(list))return[];
+  return list.filter(r=>r&&isFinite(+r.d)&&isFinite(+r.u)&&isFinite(+r.p)).map(r=>({at:+r.at||0,d:+r.d,u:+r.u,p:+r.p,jit:isFinite(+r.jit)?+r.jit:0,srv:safeTxt(r.srv),cls:safeTxt(r.cls),cc:safeCC(r.cc),brw:safeTxt(r.brw),isp:safeTxt(r.isp),dev:safeTxt(r.dev)})).filter(r=>r.at>0).slice(0,100);
+}
+let hist=[], fbReady=false, histState="loading", opsShown=false;
+function aplicarGlobal(v){
+  if(!v){histState="empty";renderOps();return;}
+  var list=Object.keys(v).map(function(k){return v[k]});
+  list.sort(function(a,b){return (b.at||0)-(a.at||0)});
+  hist=normHist(list);
+  histState=hist.length?"ok":"empty";
+  renderOps();
+}
+function loadHistRest(){
+  fetch("https://monitor-site-d5110-default-rtdb.firebaseio.com/history.json?orderBy=%22at%22&limitToLast=100")
+    .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})
+    .then(function(v){aplicarGlobal(v);})
+    .catch(function(){if(!hist.length){histState="erro";renderOps();}});
+}
+var restTimer=null;
+function startRestPoll(){if(restTimer)return;restTimer=setInterval(function(){if(!fbReady)loadHistRest();},10000);}
+function stopRestPoll(){if(restTimer){clearInterval(restTimer);restTimer=null;}}
+setTimeout(function(){if(!hist.length&&histState==="loading"){loadHistRest();startRestPoll();}},10000);
+var globalOk=false;
+function loadGlobal(){
+  if(globalOk)return;globalOk=true;
+  try{
+    var ref=firebase.database().ref("history").orderByChild("at").limitToLast(100);
+    ref.once("value").then(function(snap){aplicarGlobal(snap.val());}).catch(function(){});
+    ref.on("value",function(snap){aplicarGlobal(snap.val());});
+    setInterval(function(){ref.once("value").then(function(snap){aplicarGlobal(snap.val());}).catch(function(){});},5000);
+  }catch(e){}
+}
+function groupByISP(){
+  var groups={};
+  hist.forEach(function(r){
+    var k=r.isp||"Não identificado";
+    if(!groups[k])groups[k]=[];
+    groups[k].push(r);
+  });
+  return Object.keys(groups).map(function(k){
+    var g=groups[k];
+    var avg=function(f){return g.reduce(function(s,r){return s+r[f]},0)/g.length};
+    return {name:k,tests:g,avgD:avg("d"),avgU:avg("u"),avgP:avg("p")};
+  }).sort(function(a,b){return b.tests.length-a.tests.length});
+}
+function renderOps(){
+  const el=$("ops");
+  const ct=$("count");if(ct)ct.textContent=hist.length?hist.length+" testes":"";
+  if(!hist.length){
+    if(histState==="loading"){el.innerHTML='<p class="note">Carregando testes…</p>';}
+    else if(histState==="erro"){el.innerHTML='<p class="note">Não consegui carregar os testes. <button id="opretry" type="button">Tentar novamente</button></p>';const b=$("opretry");if(b)b.onclick=function(){histState="loading";renderOps();loadHistRest();};}
+    else{el.innerHTML='<p class="note">Nenhum teste ainda.</p>';}
+    return;
+  }
+  var groups=groupByISP();
+  el.innerHTML=groups.map(function(g,i){
+    var rows=g.tests.map(function(r){
+      return `<li><span data-label="Quando">${new Date(r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</span><span data-label="Download" style="color:var(--dl)">${fmt(r.d)} Mbps</span><span data-label="Upload" style="color:var(--ul)">${fmt(r.u)} Mbps</span><span data-label="Ping">${fmtMs(r.p)} ms</span><span data-label="País">${r.cc||"–"}</span><span data-label="Navegador">${r.brw||"–"}</span><span data-label="Dispositivo">${r.dev||"–"}</span></li>`;
+    }).join("");
+    return `<article class="op" style="--d:${Math.min(i,10)*45}ms"><h2>${esc(g.name)}</h2><p class="count">${g.tests.length} ${g.tests.length===1?"teste":"testes"}</p><div class="stats"><div><span>Download médio</span><b style="color:var(--dl)">${fmt(g.avgD)} Mbps</b></div><div><span>Upload médio</span><b style="color:var(--ul)">${fmt(g.avgU)} Mbps</b></div><div><span>Ping médio</span><b>${fmtMs(g.avgP)} ms</b></div></div><details><summary>Ver os ${g.tests.length} ${g.tests.length===1?"teste":"testes"}</summary><ul class="hist"><li class="h"><span>Quando</span><span>Download</span><span>Upload</span><span>Ping</span><span>País</span><span>Navegador</span><span>Dispositivo</span></li>${rows}</ul></details></article>`;
+  }).join("");
+  if(!opsShown){opsShown=true;el.classList.add("first");setTimeout(function(){el.classList.remove("first");},500);}
+}
+renderOps();
+window.addEventListener("fb-ready",function(){fbReady=true;stopRestPoll();loadGlobal()});
+</script>
+</body>
+</html>
