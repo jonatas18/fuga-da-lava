@@ -6,7 +6,7 @@
 <title>Histórico de testes — jonatasnapivosk.com.br</title>
 <meta name="description" content="Todos os testes de velocidade já feitos no site, em tempo real.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/velocidade/historico/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-d+/OXNQ65Fu4rBdh/KXEOnyzMZ8CwmEq0R8bLb4PrmE=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-KzbZMF2fhsvoBfGQ/twPB+dX7xDsfxkF37Elj2DkdxI=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--edge:#1c2a3a;--edge2:#142030}
 *{box-sizing:border-box}
@@ -45,8 +45,6 @@ a:hover{text-decoration:underline}
 .sumacts button{flex:1;padding:11px;border:0;border-radius:12px;background:linear-gradient(90deg,#0ea5e9,#6366f1);color:#fff;font:inherit;font-weight:600;font-size:1rem;cursor:pointer}
 .sumacts .ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.spin{width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--dl);border-radius:50%;animation:spin .8s linear infinite;display:inline-block;vertical-align:-4px;margin-right:8px}
-@keyframes spin{to{transform:rotate(360deg)}}
 @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .hist.first li{animation:fadein .55s ease both;animation-delay:var(--d,0ms)}
 @media (max-width:599px){.hist .h{display:none}.hist li[data-i]{grid-template-columns:1fr 1fr;gap:6px 14px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}.hist li span{display:block}.hist li span::before{content:attr(data-label);display:block;color:var(--muted);font-size:.75rem}}
@@ -132,7 +130,7 @@ function renderHist(){
   const el=$("hist");
   const ct=$("count");if(ct)ct.textContent=hist.length?hist.length+" testes":"";
   if(!hist.length){
-    if(histState==="loading"){el.innerHTML='<li class="empty" style="display:block"><span class="spin"></span>Carregando histórico…</li>';}
+    if(histState==="loading"){el.innerHTML='<li class="empty" style="display:block">Carregando histórico…</li>';}
     else if(histState==="erro"){el.innerHTML='<li class="empty" style="display:block">Não consegui carregar o histórico. <button id="histretry" type="button">Tentar novamente</button></li>';const b=$("histretry");if(b)b.onclick=function(){histState="loading";renderHist();loadHistRest();};}
     else{el.innerHTML='<li class="empty" style="display:block">Nenhum teste ainda.</li>';}
     return;
