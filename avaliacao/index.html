@@ -64,17 +64,23 @@ a:hover{text-decoration:underline}
 @media (max-width:600px){
   body{padding-left:10px;padding-right:10px}
   .panel{padding:14px}
-  .aspect{flex-direction:column;align-items:flex-start;gap:2px;padding:10px 0}
-  .alabel{width:auto}
+  .aspect{flex-direction:column;align-items:flex-start;gap:4px;padding:12px 0}
+  .alabel{width:auto;font-size:1rem}
   .stars{gap:2px}
-  .star{font-size:2.3rem;padding:6px}
-  .overall{flex-wrap:wrap;gap:6px}
-  .overall .oval{font-size:1.4rem}
+  .star{font-size:2.5rem;padding:8px 6px}
+  .overall{flex-direction:column;align-items:flex-start;gap:4px}
+  .overall .oval{font-size:1.5rem}
   .btn{width:100%;text-align:center;padding:14px 20px}
-  .big .avg{font-size:2.2rem}
+  .big{flex-direction:column;align-items:flex-start;gap:2px}
+  .big .avg{font-size:2.4rem}
   .aspavg .arow{flex-direction:column;align-items:flex-start;gap:2px;margin:10px 0}
   .aspavg .al{width:auto}
   .dist .dl{width:30px}
+}
+@media (max-width:600px) and (orientation:portrait){
+  .top h1{font-size:1.3rem}
+  .aspect{padding:14px 0}
+  .star{font-size:2.6rem;padding:8px}
 }
 </style>
 </head>
