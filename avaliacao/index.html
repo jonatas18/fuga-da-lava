@@ -15,7 +15,7 @@
 <meta name="claude:search" content="Página de avaliação com estrelas de 1 a 5 para quatro itens (velocidade, design, facilidade de uso e conteúdo), nota geral, média e distribuição das avaliações de todos os visitantes. Visual escuro, otimizado para celular na vertical.">
 <meta name="description" content="Avalie o teste de velocidade em 4 itens (Velocidade, Design, Facilidade de uso e Conteúdo) e veja a soma total das avaliações.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/avaliacao/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-GletJHEUR/ym9Nb3UVuPQhsvINGbnLDjmPiEKJhOp9I='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-VaOY8Ny9+PpHlubkZxqpd4xKxI8+4oRrsfyQtdYfG+w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--edge:#1c2a3a;--edge2:#142030}
 *{box-sizing:border-box}
@@ -283,16 +283,30 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
     });
     document.getElementById("aspavg").innerHTML=ah;
   }
+  var aggLoaded=false;
+  function renderAggList(list){
+    aggLoaded=true;
+    renderAgg(list);
+  }
+  function restAgg(){
+    fetch("https://monitor-site-d5110-default-rtdb.firebaseio.com/avaliacoes.json").then(function(r){return r.json();}).then(function(v){
+      var list=v?Object.keys(v).map(function(k){return v[k];}):[];
+      renderAggList(list);
+    }).catch(function(){
+      if(!aggLoaded)document.getElementById("count").textContent="Não foi possível carregar as avaliações. Recarregue a página.";
+    });
+  }
   function loadAgg(){
     var ref=firebase.database().ref("avaliacoes").orderByChild("at");
     ref.once("value").then(function(snap){
       var v=snap.val()||{},list=Object.keys(v).map(function(k){return v[k];});
-      renderAgg(list);
+      renderAggList(list);
     }).catch(function(){});
     ref.on("value",function(snap){
       var v=snap.val()||{},list=Object.keys(v).map(function(k){return v[k];});
-      renderAgg(list);
+      renderAggList(list);
     });
+    setTimeout(function(){ if(!aggLoaded) restAgg(); },10000);
   }
   function genVoteId(){
     var c="abcdefghijklmnopqrstuvwxyz0123456789",s="";
