@@ -7,7 +7,7 @@
 <meta name="description" content="Área privada de pesquisa: mapa e detalhes dos testes de velocidade.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/velocidade/pesquisa/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com https://unpkg.com 'sha256-LXUA27sqJxlOaDdo/kP1mcIg7VmvQAcmtF39cAdCcPg='; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: https://unpkg.com https://tile.openstreetmap.org; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com https://unpkg.com 'sha256-boZ7LUPYbDtAPvrLgcplxQhg9e0jPJwB/CtGVVV+54k='; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: https://unpkg.com https://tile.openstreetmap.org; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--edge:#1c2a3a;--edge2:#142030}
@@ -138,7 +138,7 @@ const OWNER="jonatasnapivoski17@gmail.com";
 let tests=[], map=null, markers=[], mapReady=false;
 function showLogin(msg){
   $("login").hidden=false;$("dash").hidden=true;
-  if(msg)$("loginerr").textContent=msg;
+  $("loginerr").textContent=msg||"";
 }
 function showDash(){
   $("login").hidden=true;$("dash").hidden=false;
@@ -159,7 +159,7 @@ $("lout").onclick=function(){firebase.auth().signOut();};
 firebase.auth().onAuthStateChanged(function(user){
   if(user&&user.email===OWNER){
     showDash();initMap();loadResearch();
-  }else if(user){
+  }else if(user&&!user.isAnonymous){
     showLogin("Esta conta não tem acesso a esta página.");
   }else{
     showLogin("");
