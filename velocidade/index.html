@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-tUslYvNDmwxw4MmI2jyNxl0H5n25Ai++ZRzn6WnLpwk=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-ktFOzREuRqt6apX6/VHgpOC5p4twcvqmA98A6xn8Pfo=' 'sha256-at7FCs4qSGw8b7Wo9K7/B5sJmoXC6v6mr6eQ1FF7eTM=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 42 42 26' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='5' fill='%23fff'/%3E%3C/svg%3E">
 <title>Teste de velocidade da internet</title>
 <meta name="description" content="Teste de velocidade da internet grátis: meça ping, download e upload, veja a qualidade da conexão e o resumo do teste.">
@@ -222,6 +222,7 @@ button.cancel{border:1px solid #f8717199!important;background:#f8717114!importan
 
   <p class="note" id="srvstatus">Verificando status dos servidores…</p>
   <p class="note" id="cspviol" style="color:#f59e0b"></p>
+  <p class="note" id="fbdbg" style="color:#38bdf8"></p>
 
   <p class="note" id="provnote" hidden>O Measurement Lab (M-Lab) usa o protocolo NDT7 com um único fluxo, então o download pode ficar abaixo do real em conexões muito rápidas. Atenção: o M-Lab publica de forma aberta os resultados dos testes, incluindo o endereço IP.</p>
 
@@ -350,7 +351,8 @@ button.cancel{border:1px solid #f8717199!important;background:#f8717114!importan
   <div class="txt"><b>Antes de começar</b><p>Para usar o teste de velocidade, você precisa aceitar os <a href="/velocidade/termos-de-uso/" style="color:#93c5fd">Termos de Uso</a> e a <a href="/velocidade/politica-de-privacidade/" style="color:#93c5fd">Política de Privacidade</a>.</p></div>
   <div class="acts"><button class="ghost" id="tno">Não aceito</button><button id="tyes">Aceitar e continuar</button></div>
 </div>
-<script>addEventListener("securitypolicyviolation",function(e){try{var d=document.getElementById("cspviol");if(d)d.textContent=(d.textContent?d.textContent+" | ":"")+e.violatedDirective+" -> "+e.blockedURI;}catch(_){}});
+<script>window.__fbd=function(s){try{var d=document.getElementById("fbdbg");if(d)d.textContent=(d.textContent?d.textContent+" | ":"")+s;}catch(e){}};
+addEventListener("securitypolicyviolation",function(e){try{var d=document.getElementById("cspviol");if(d)d.textContent=(d.textContent?d.textContent+" | ":"")+e.violatedDirective+" -> "+e.blockedURI;}catch(_){}});
 
 const BASE="https://speed.cloudflare.com", DUR=8000, $=id=>document.getElementById(id);
 const fmt=v=>v<10?v.toFixed(1):String(Math.round(v));
@@ -826,7 +828,7 @@ function pushGlobal(r){
     var upd={};
     upd["history/"+key]={at:r.at,d:r.d,u:r.u,p:r.p,srv:r.srv||"",cls:r.cls||"",cc:r.cc||""};
     upd["hwriters/"+u.uid+"/last"]=firebase.database.ServerValue.TIMESTAMP;
-    firebase.database().ref().update(upd).catch(function(){});
+    firebase.database().ref().update(upd).then(function(){try{if(window.__fbd)window.__fbd("gravacao ok");}catch(e){}}).catch(function(e){try{if(window.__fbd)window.__fbd("gravacao erro:"+(e&&e.code?e.code:"?"));}catch(_){}});
   }catch(e){}
 }
 function aplicarGlobal(v){
@@ -842,7 +844,7 @@ function loadGlobal(){
   if(globalOk)return;globalOk=true;
   try{
     var ref=firebase.database().ref("history").orderByChild("at").limitToLast(30);
-    ref.once("value").then(function(snap){aplicarGlobal(snap.val());}).catch(function(){});
+    ref.once("value").then(function(snap){try{if(window.__fbd)window.__fbd("leitura ok");}catch(e){}aplicarGlobal(snap.val());}).catch(function(e){try{if(window.__fbd)window.__fbd("leitura erro:"+(e&&e.code?e.code:"?"));}catch(_){}});
     ref.on("value",function(snap){aplicarGlobal(snap.val());});
     setInterval(function(){ref.once("value").then(function(snap){aplicarGlobal(snap.val());}).catch(function(){});},5000);
   }catch(e){}
@@ -862,7 +864,7 @@ function renderHist(){
     hist.map(r=>`<li title="${r.srv+(r.cls?" · "+r.cls:"")}"><span>${new Date(r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</span><span style="color:var(--dl)">${fmt(r.d)} Mbps</span><span style="color:var(--ul)">${fmt(r.u)} Mbps</span><span>${fmtMs(r.p)} ms</span><span>${r.cc||"–"}</span></li>`).join("");
 }
 renderHist();
-window.addEventListener("fb-ready",function(){fbReady=true;loadGlobal()});
+window.addEventListener("fb-ready",function(){fbReady=true;try{if(window.__fbd)window.__fbd("fb-ready");}catch(e){}loadGlobal()});
 
 // informações do servidor (opcional)
 let meta=null;
@@ -1105,7 +1107,7 @@ addEventListener("offline",()=>{if(running&&current){netDrop=true;const e=$("err
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-(function(){var CFG={apiKey:"AIzaSyBf4xTjuJfo4kbbiScZoWvfaPEn54I0yoU",authDomain:"monitor-site-d5110.firebaseapp.com",databaseURL:"https://monitor-site-d5110-default-rtdb.firebaseio.com",projectId:"monitor-site-d5110",storageBucket:"monitor-site-d5110.firebasestorage.app",messagingSenderId:"376957048502",appId:"1:376957048502:web:35b17dcb576faa4e6a7817"};try{if(!firebase.apps.length)firebase.initializeApp(CFG);}catch(e){return;}function registrar(d){if(!d||!d.ip||!/^(\d{1,3}\.){3}\d{1,3}$/.test(d.ip))return;try{var u=firebase.auth().currentUser;if(!u)return;var chave=Date.now().toString(36)+Math.random().toString(36).slice(2,8);var atualizacao={};atualizacao["visits/"+chave]={ip:d.ip,country:(d.country_code||"?").slice(0,2),time:new Date().toISOString()};atualizacao["writers/"+u.uid+"/last"]=firebase.database.ServerValue.TIMESTAMP;firebase.database().ref().update(atualizacao).catch(function(){});}catch(e){}}function pronto(){try{window.dispatchEvent(new Event("fb-ready"))}catch(e){}return fetch("https://ipapi.co/json/").then(function(r){return r.json();}).then(registrar).catch(function(){});}function entrar(){return firebase.auth().signInAnonymously().then(function(c){var u=(c&&c.user)||firebase.auth().currentUser;if(!u)throw new Error("x");return u.getIdToken(true).then(function(){return u;});}).catch(function(){return firebase.auth().signOut().then(function(){return firebase.auth().signInAnonymously();}).then(function(c){return (c&&c.user)||firebase.auth().currentUser;});});}function tentar(n){entrar().then(pronto).catch(function(){if(n<3)setTimeout(function(){tentar(n+1)},5000*n);});}try{tentar(1);}catch(e){}})();
+(function(){var CFG={apiKey:"AIzaSyBf4xTjuJfo4kbbiScZoWvfaPEn54I0yoU",authDomain:"monitor-site-d5110.firebaseapp.com",databaseURL:"https://monitor-site-d5110-default-rtdb.firebaseio.com",projectId:"monitor-site-d5110",storageBucket:"monitor-site-d5110.firebasestorage.app",messagingSenderId:"376957048502",appId:"1:376957048502:web:35b17dcb576faa4e6a7817"};try{if(!firebase.apps.length)firebase.initializeApp(CFG);}catch(e){return;}function registrar(d){if(!d||!d.ip||!/^(\d{1,3}\.){3}\d{1,3}$/.test(d.ip))return;try{var u=firebase.auth().currentUser;if(!u)return;var chave=Date.now().toString(36)+Math.random().toString(36).slice(2,8);var atualizacao={};atualizacao["visits/"+chave]={ip:d.ip,country:(d.country_code||"?").slice(0,2),time:new Date().toISOString()};atualizacao["writers/"+u.uid+"/last"]=firebase.database.ServerValue.TIMESTAMP;firebase.database().ref().update(atualizacao).catch(function(){});}catch(e){}}function pronto(){try{window.dispatchEvent(new Event("fb-ready"))}catch(e){}return fetch("https://ipapi.co/json/").then(function(r){return r.json();}).then(registrar).catch(function(){});}function entrar(){return firebase.auth().signInAnonymously().then(function(c){var u=(c&&c.user)||firebase.auth().currentUser;if(!u)throw new Error("x");return u.getIdToken(true).then(function(){return u;});}).catch(function(){return firebase.auth().signOut().then(function(){return firebase.auth().signInAnonymously();}).then(function(c){return (c&&c.user)||firebase.auth().currentUser;});});}function tentar(n){entrar().then(function(u){try{if(window.__fbd)window.__fbd("login ok");}catch(e){}return pronto();}).catch(function(){if(n<3)setTimeout(function(){tentar(n+1)},5000*n);else{try{if(window.__fbd)window.__fbd("login falhou");}catch(e){}}});}try{tentar(1);}catch(e){}})();
 </script>
 </body>
 </html>
