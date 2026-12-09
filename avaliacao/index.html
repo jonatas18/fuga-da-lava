@@ -118,6 +118,9 @@ body{min-height:100vh;min-height:100dvh;padding-left:max(14px,env(safe-area-inse
 ::-webkit-scrollbar-thumb:hover{background:#38bdf8}
 html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
 @media (pointer:coarse){::-webkit-scrollbar{width:0;height:0;display:none}html{scrollbar-width:none}}
+.foot nav{align-items:flex-start}
+.fgroup{display:flex;flex-direction:column;gap:2px;min-width:150px;text-align:left}
+.fgroup span{color:var(--ink);font-size:.75rem;font-weight:600;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -161,13 +164,10 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
   </section>
 
   <footer class="foot">
-    <nav>
-      <a href="/">Teste de velocidade</a>
-      <a href="/historico/">Histórico</a>
-      <a href="/suporte/">Suporte</a>
-      <a href="/termos-de-uso/">Termos de Uso</a>
-      <a href="/politica-de-privacidade/">Política de Privacidade</a>
-      <a href="/politica-de-cookies/">Política de Cookies</a>
+    <nav aria-label="Navegação do site">
+      <div class="fgroup"><span>Principal</span><a href="/">Teste de velocidade</a><a href="/provedores/">Provedores</a><a href="/medicoes/">Medições</a></div>
+      <div class="fgroup"><span>Pesquisa</span><a href="/estatisticas/">Estatísticas</a><a href="/metodologia/">Metodologia</a><a href="/servidores/">Servidores</a></div>
+      <div class="fgroup"><span>Institucional</span><a href="/sobre/">Sobre</a><a href="/suporte/">Suporte</a><a href="/avaliacao/">Avalie o site</a><a href="/termos-de-uso/">Termos de Uso</a><a href="/politica-de-privacidade/">Política de Privacidade</a><a href="/politica-de-cookies/">Política de Cookies</a></div>
     </nav>
     <p class="copy">jonatasnapivosk.com.br — avaliação</p>
   </footer>

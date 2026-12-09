@@ -57,6 +57,9 @@ form .btn{width:100%;border:0;cursor:pointer;margin-top:14px}
 ::-webkit-scrollbar-thumb:hover{background:#38bdf8}
 html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
 @media (pointer:coarse){::-webkit-scrollbar{width:0;height:0;display:none}html{scrollbar-width:none}}
+.foot nav{align-items:flex-start}
+.fgroup{display:flex;flex-direction:column;gap:2px;min-width:150px;text-align:left}
+.fgroup span{color:var(--ink);font-size:.75rem;font-weight:600;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -71,7 +74,7 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
     <h2>Perguntas frequentes</h2>
     <details>
       <summary>Como funciona o teste?</summary>
-      <p>O teste mede a velocidade da sua conexão em cerca de 20 segundos: download, upload, ping, jitter, perda de pacotes e estabilidade. Ele escolhe automaticamente o melhor servidor entre Cloudflare e Measurement Lab (M-Lab), de preferência um servidor no seu país. Ao final, o resultado entra no <a href="/historico/">histórico em tempo real</a>, junto com os testes de todos os visitantes, sem nome nem endereço IP.</p>
+      <p>O teste mede a velocidade da sua conexão em cerca de 20 segundos: download, upload, ping, jitter, perda de pacotes e estabilidade. Ele escolhe automaticamente o melhor servidor entre Cloudflare e Measurement Lab (M-Lab), de preferência um servidor no seu país. Ao final, o resultado entra no <a href="/medicoes/">histórico em tempo real</a>, junto com os testes de todos os visitantes, sem nome nem endereço IP.</p>
     </details>
     <details>
       <summary>Por que minha velocidade é diferente da contratada?</summary>
@@ -123,12 +126,10 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
   </section>
 
   <footer class="foot">
-    <nav>
-      <a href="/">Teste de velocidade</a>
-      <a href="/historico/">Histórico</a>
-      <a href="/termos-de-uso/">Termos de Uso</a>
-      <a href="/politica-de-privacidade/">Política de Privacidade</a>
-      <a href="/politica-de-cookies/">Política de Cookies</a>
+    <nav aria-label="Navegação do site">
+      <div class="fgroup"><span>Principal</span><a href="/">Teste de velocidade</a><a href="/provedores/">Provedores</a><a href="/medicoes/">Medições</a></div>
+      <div class="fgroup"><span>Pesquisa</span><a href="/estatisticas/">Estatísticas</a><a href="/metodologia/">Metodologia</a><a href="/servidores/">Servidores</a></div>
+      <div class="fgroup"><span>Institucional</span><a href="/sobre/">Sobre</a><a href="/suporte/">Suporte</a><a href="/avaliacao/">Avalie o site</a><a href="/termos-de-uso/">Termos de Uso</a><a href="/politica-de-privacidade/">Política de Privacidade</a><a href="/politica-de-cookies/">Política de Cookies</a></div>
     </nav>
     <p class="copy">jonatasnapivosk.com.br — suporte</p>
   </footer>
