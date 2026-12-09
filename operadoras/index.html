@@ -14,7 +14,7 @@
 <title>Testes por operadora — jonatasnapivosk.com.br</title>
 <meta name="description" content="Todos os testes de velocidade já feitos no site, agrupados por operadora de internet.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/operadoras/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-QZGyoBu/0u0bpDT2W+p2hXnNFj8rTEZUpmq2UBJ9XG8=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-TGTpAIJDBjqxH/gdiFb/L9D3B3DAZx5Ze7I40U/R0mc=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--edge:#1c2a3a;--edge2:#142030}
 *{box-sizing:border-box}
@@ -134,17 +134,39 @@ function loadGlobal(){
     setInterval(function(){ref.once("value").then(function(snap){aplicarGlobal(snap.val());}).catch(function(){});},5000);
   }catch(e){}
 }
+function friendlyISP(o){
+  if(!o)return o;
+  var u=String(o).toUpperCase();
+  if(u.indexOf("TELEF")>=0||u.indexOf("VIVO")>=0)return"Vivo";
+  if(u.indexOf("BRISANET")>=0)return"Brisanet";
+  if(u.indexOf("UNIFIQUE")>=0)return"Unifique";
+  if(u.indexOf("COPEL")>=0)return"Copel";
+  if(u.indexOf("DESKTOP")>=0)return"Desktop";
+  if(u.indexOf("VERO")>=0)return"Vero";
+  if(u.indexOf("SKY")>=0)return"Sky";
+  if(u.indexOf("SURF")>=0)return"Surf";
+  if(u.indexOf("DATORA")>=0)return"Datora";
+  if(u.indexOf("AMERICANET")>=0)return"Americanet";
+  if(u.indexOf("MHNET")>=0)return"Mhnet";
+  if(u.indexOf("ALGAR")>=0)return"Algar";
+  if(u.indexOf("CLARO")>=0||u.indexOf("NEXTEL")>=0||u.indexOf("EMBRATEL")>=0||u.indexOf("NET SERV")>=0)return"Claro";
+  if(u.indexOf("TIM")>=0)return"TIM";
+  if(u.indexOf("OI S.A")>=0||u.indexOf("OI MOVEL")>=0||u.indexOf("OI MÓVEL")>=0||u.indexOf("BRASIL TELECOM")>=0||u.indexOf("TELEMAR")>=0)return"Oi";
+  if(u.indexOf("CLOUDFLARE")>=0)return"Cloudflare";
+  return o;
+}
 function groupByISP(){
   var groups={};
   hist.forEach(function(r){
-    var k=r.isp||"Não identificado";
-    if(!groups[k])groups[k]=[];
-    groups[k].push(r);
+    var name=friendlyISP(r.isp||"")||"Não identificado";
+    var key=name.toUpperCase();
+    if(!groups[key])groups[key]={name:name,tests:[]};
+    groups[key].tests.push(r);
   });
   return Object.keys(groups).map(function(k){
     var g=groups[k];
-    var avg=function(f){return g.reduce(function(s,r){return s+r[f]},0)/g.length};
-    return {name:k,tests:g,avgD:avg("d"),avgU:avg("u"),avgP:avg("p")};
+    var avg=function(f){return g.tests.reduce(function(s,r){return s+r[f]},0)/g.tests.length};
+    return {name:g.name,tests:g.tests,avgD:avg("d"),avgU:avg("u"),avgP:avg("p")};
   }).sort(function(a,b){return b.tests.length-a.tests.length});
 }
 function renderOps(){
