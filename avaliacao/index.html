@@ -47,11 +47,9 @@ a:hover{text-decoration:underline}
 .overall .ostars{color:#f59e0b;font-size:1.05rem;letter-spacing:2px}
 .amsg{color:#86efac;font-size:.9rem;min-height:1.3em;margin:10px 0 0}
 .amsg.err{color:#fca5a5}
-.captcha{border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:12px;margin:14px 0 8px}
-.captcha .captitle{display:block;font-size:.78rem;font-weight:600;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
-.captcha .caprow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.captcha{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
 .captcha label{font-weight:600}
-.captcha input{width:120px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:1rem;text-align:center}
+.captcha input{width:120px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-size:1rem;text-align:center}
 .captcha .capok{color:#86efac;font-weight:600}
 .vid{color:var(--muted);font-size:.8rem;margin:8px 0 0;word-break:break-all}
 .vid b{color:var(--ink);font-weight:600}
@@ -92,7 +90,7 @@ body{min-height:100vh;min-height:100dvh;padding-left:max(14px,env(safe-area-inse
   .star{flex:0 0 auto;min-width:34px;min-height:44px;padding:2px;font-size:1.35rem}
   .overall{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px;padding-top:8px}
   .overall .oval{font-size:1.5rem}
-  .captcha{margin:10px 0 6px;padding:10px}
+  .captcha{margin:10px 0 4px}
   .btn{display:block;width:100%;text-align:center;padding:15px 20px;min-height:50px}
   .vid{font-size:.78rem}
   .big{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 12px}
@@ -145,12 +143,9 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
       <span class="ostars" id="ostars"></span>
     </div>
     <div class="captcha" id="captcha">
-      <span class="captitle">Verificação</span>
-      <div class="caprow">
-        <label for="capin" id="capq">Quanto é 3 + 4?</label>
-        <input id="capin" type="number" inputmode="numeric" autocomplete="off" placeholder="Resposta">
-        <span class="capok" id="capok" hidden>✓</span>
-      </div>
+      <label for="capin" id="capq">Quanto é 3 + 4?</label>
+      <input id="capin" type="number" inputmode="numeric" autocomplete="off" placeholder="Resposta">
+      <span class="capok" id="capok" hidden>✓</span>
     </div>
     <p class="amsg" id="amsg">Conectando…</p>
     <button class="btn" id="abtn" type="button" disabled>Enviar avaliação</button>
