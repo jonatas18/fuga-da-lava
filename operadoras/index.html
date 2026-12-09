@@ -14,7 +14,7 @@
 <title>Testes por operadora — jonatasnapivosk.com.br</title>
 <meta name="description" content="Todos os testes de velocidade já feitos no site, agrupados por operadora de internet.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/operadoras/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-enSxhuofdvnsutTT8yeEhUL2yd5PNLDVA5c4RL1pWxo=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-6qNCPzLTrb5/8bfwSjZsQDDal1bssn/3yVrlO9MA4IM=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--c:var(--dl);box-sizing:border-box}
 *{box-sizing:border-box}
@@ -255,7 +255,11 @@ function draw(){
   const max=Math.max.apply(null,DATA.map(r=>r[key]))||1;
   $("ct").textContent=m.t+" por operadora";
   $("cs").textContent=m.s+" · em "+m.u;
-  $("bars").innerHTML=rows.map(r=>`<div class="row"><div class="nm">${esc(r.name)}<small>${r.n.toLocaleString("pt-BR")} testes</small></div><div class="track" style="--c:${m.c}"><div class="fill" style="width:${Math.max(3,r[key]/max*100)}%"></div><span class="val">${f(r[key],cur)} ${m.u}</span></div></div>`).join("");
+  $("bars").innerHTML=rows.map(r=>{
+    const w=Math.max(3,r[key]/max*100);
+    const pos=w<15?` style="left:calc(${w}% + 8px)"`:"";
+    return `<div class="row"><div class="nm">${esc(r.name)}<small>${r.n.toLocaleString("pt-BR")} ${r.n===1?"teste":"testes"}</small></div><div class="track" style="--c:${m.c}"><div class="fill" style="width:${w}%"></div><span class="val"${pos}>${f(r[key],cur)} ${m.u}</span></div></div>`;
+  }).join("");
   $("hint").textContent=m.hi?"Ordenado do mais rápido ao mais lento.":"Ordenado da menor para a maior latência.";
   document.querySelectorAll(".step").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===cur));
 }
