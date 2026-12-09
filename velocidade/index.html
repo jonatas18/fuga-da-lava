@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-b7kV2RzgYGJkI6LQGZ5gGMd4CPcWdDAF3zWfKLZjB/U=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-GSqopZrzvC/+XkbSxXYJpTLnjeW1m0RmRcmkT3JJ2QM=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 42 42 26' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='5' fill='%23fff'/%3E%3C/svg%3E">
 <title>Teste de velocidade da internet</title>
 <meta name="description" content="Teste de velocidade da internet grátis: meça ping, download e upload, veja a qualidade da conexão e o resumo do teste.">
@@ -930,12 +930,26 @@ function pushGlobal(r){
   }catch(e){}
 }
 function aplicarGlobal(v){
-  if(!v)return;
+  if(!v){histState="empty";renderHist();return;}
   var list=Object.keys(v).map(function(k){return v[k]});
   list.sort(function(a,b){return (b.at||0)-(a.at||0)});
   hist=normHist(list);
+  histState=hist.length?"ok":"empty";
   renderHist();
 }
+// busca o historico direto pela API REST do Firebase (nao precisa de login nem do SDK).
+// E o caminho de reserva quando a conexao do SDK demora ou falha: a lista aparece mesmo assim.
+function loadHistRest(){
+  fetch("https://monitor-site-d5110-default-rtdb.firebaseio.com/history.json?orderBy=%22at%22&limitToLast=30")
+    .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})
+    .then(function(v){aplicarGlobal(v);})
+    .catch(function(){if(!hist.length){histState="erro";renderHist();}});
+}
+var restTimer=null;
+function startRestPoll(){if(restTimer)return;restTimer=setInterval(function(){if(!fbReady)loadHistRest();},10000);}
+function stopRestPoll(){if(restTimer){clearInterval(restTimer);restTimer=null;}}
+// se o SDK nao entregar o historico em 10 s, busca pelo REST e continua atualizando por ele
+setTimeout(function(){if(!hist.length&&histState==="loading"){loadHistRest();startRestPoll();}},10000);
 var globalOk=false;
 function loadGlobal(){
   if(globalOk)return;globalOk=true;
@@ -953,9 +967,16 @@ function saveHist(r){
   pushGlobal(r);
   renderHist();
 }
+// estado do historico: loading (aguardando o banco), ok, empty (banco confirmou vazio), erro
+let histState="loading";
 function renderHist(){
   const el=$("hist");
-  if(!hist.length){el.innerHTML='<li class="empty" style="display:block">Nenhum teste ainda.</li>';return}
+  if(!hist.length){
+    if(histState==="loading"){el.innerHTML='<li class="empty" style="display:block">Carregando histórico…</li>';}
+    else if(histState==="erro"){el.innerHTML='<li class="empty" style="display:block">Não consegui carregar o histórico. <button id="histretry" type="button">Tentar novamente</button></li>';const b=$("histretry");if(b)b.onclick=function(){histState="loading";renderHist();loadHistRest();};}
+    else{el.innerHTML='<li class="empty" style="display:block">Nenhum teste ainda.</li>';}
+    return;
+  }
   el.innerHTML='<li class="h"><span>Quando</span><span>Download</span><span>Upload</span><span>Ping</span><span>País</span></li>'+
     hist.map((r,i)=>`<li data-i="${i}" tabindex="0" role="button" aria-label="Ver detalhes do teste de ${new Date(r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}" title="${r.srv+(r.cls?" · "+r.cls:"")}"><span>${new Date(r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</span><span style="color:var(--dl)">${fmt(r.d)} Mbps</span><span style="color:var(--ul)">${fmt(r.u)} Mbps</span><span>${fmtMs(r.p)} ms</span><span>${r.cc||"–"}</span></li>`).join("");
 }
@@ -981,7 +1002,7 @@ $("hclose").onclick=closeHistDetails;
 $("hwrap").addEventListener("click",e=>{if(e.target===$("hwrap"))closeHistDetails()});
 $("hist").addEventListener("click",e=>{const li=e.target.closest("li[data-i]");if(li)openHistDetails(+li.dataset.i)});
 $("hist").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const li=e.target.closest("li[data-i]");if(li){e.preventDefault();openHistDetails(+li.dataset.i)}}});
-window.addEventListener("fb-ready",function(){fbReady=true;loadGlobal()});
+window.addEventListener("fb-ready",function(){fbReady=true;stopRestPoll();loadGlobal()});
 
 // informações do servidor (opcional)
 let meta=null;
