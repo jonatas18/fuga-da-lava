@@ -6,7 +6,7 @@
 <title>Suporte — Teste de velocidade</title>
 <meta name="description" content="Central de suporte do teste de velocidade: perguntas frequentes e como falar conosco.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/velocidade/suporte/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg= 'sha256-A66qynI1VVKA/gpcbbvVO7pMxgaMazOw2Fh8XC2RYZk=''; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--edge:#1c2a3a;--edge2:#142030}
 *{box-sizing:border-box}
@@ -31,6 +31,12 @@ details p{color:var(--ink);font-size:.9rem;line-height:1.55;margin:10px 0 0}
 details p a{color:var(--dl)}
 .btn{display:inline-block;padding:13px 20px;border-radius:12px;background:linear-gradient(90deg,#0ea5e9,#6366f1);color:#fff;font-weight:600;font-size:1rem;text-decoration:none}
 .btn:hover{text-decoration:none;opacity:.92}
+form label{display:block;color:var(--muted);font-size:.82rem;margin:12px 0 4px}
+form input,form select,form textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-size:1rem}
+form textarea{resize:vertical;min-height:110px}
+form input:focus,form select:focus,form textarea:focus{outline:2px solid var(--dl);outline-offset:1px}
+form .btn{width:100%;border:0;cursor:pointer;margin-top:14px}
+.err{color:#fca5a5;font-size:.85rem;min-height:1.2em;margin:10px 0 0}
 .foot{margin-top:6px;padding-top:14px;border-top:1px solid var(--edge2)}
 .foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
 .foot a{color:var(--muted);font-size:.78rem;text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
@@ -70,19 +76,35 @@ details p a{color:var(--dl)}
     </details>
     <details>
       <summary>Como peço a remoção de um resultado do histórico?</summary>
-      <p>Escreva para <a href="mailto:jonatasnapivoski17@gmail.com">jonatasnapivoski17@gmail.com</a> informando a data, a hora e os valores do teste. Como o histórico é global e anônimo, precisamos desses dados para localizar o resultado.</p>
+      <p>Use o formulário abaixo (assunto "Remoção de resultado") e informe a data, a hora e os valores do teste. Como o histórico é global e anônimo, precisamos desses dados para localizar o resultado.</p>
     </details>
     <details>
       <summary>O teste não carrega ou não funciona. O que fazer?</summary>
-      <p>Primeiro, confirme que a internet está funcionando em outros sites. Depois, recarregue a página e tente de novo. Se não resolver, tente em outro navegador ou desative temporariamente VPN e bloqueador de anúncios, que podem interferir no teste. Se o problema continuar, escreva para nós pelo e-mail abaixo contando o que aparece na tela.</p>
+      <p>Primeiro, confirme que a internet está funcionando em outros sites. Depois, recarregue a página e tente de novo. Se não resolver, tente em outro navegador ou desative temporariamente VPN e bloqueador de anúncios, que podem interferir no teste. Se o problema continuar, use o formulário abaixo contando o que aparece na tela.</p>
     </details>
   </section>
 
   <section class="panel">
     <h2>Fale conosco</h2>
-    <p>Não achou a resposta? Escreva para nós. Responderemos assim que possível.</p>
-    <p><a class="btn" href="mailto:jonatasnapivoski17@gmail.com?subject=Suporte%20%E2%80%94%20Teste%20de%20velocidade">Enviar e-mail para o suporte</a></p>
-    <p class="note">E-mail: jonatasnapivoski17@gmail.com — ao escrever, conte o que aconteceu, em qual aparelho e navegador, e, se for sobre um teste, a data e a hora aproximadas.</p>
+    <p>Não achou a resposta? Preencha o formulário. Responderemos assim que possível.</p>
+    <form id="cform" novalidate>
+      <label for="cnome">Seu nome</label>
+      <input id="cnome" type="text" autocomplete="name" required>
+      <label for="cemail">Seu e-mail</label>
+      <input id="cemail" type="email" autocomplete="email" required>
+      <label for="cassunto">Assunto</label>
+      <select id="cassunto">
+        <option>Dúvida sobre o teste</option>
+        <option>Problema no teste</option>
+        <option>Remoção de resultado</option>
+        <option>Outro</option>
+      </select>
+      <label for="cmsg">Mensagem</label>
+      <textarea id="cmsg" rows="5" required></textarea>
+      <p class="err" id="cerr"></p>
+      <button class="btn" id="cbtn" type="submit">Enviar mensagem</button>
+    </form>
+    <p class="note" style="margin-top:12px">Ao enviar, seu aplicativo de e-mail vai abrir com a mensagem pronta. É só confirmar o envio por lá. Conte o que aconteceu, em qual aparelho e navegador, e, se for sobre um teste, a data e a hora aproximadas.</p>
   </section>
 
   <footer class="foot">
@@ -99,6 +121,23 @@ details p a{color:var(--dl)}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+document.getElementById("cform").addEventListener("submit",function(e){
+  e.preventDefault();
+  var nome=document.getElementById("cnome").value.trim();
+  var email=document.getElementById("cemail").value.trim();
+  var assunto=document.getElementById("cassunto").value;
+  var msg=document.getElementById("cmsg").value.trim();
+  var err=document.getElementById("cerr");
+  err.textContent="";
+  if(!nome){err.textContent="Informe seu nome.";document.getElementById("cnome").focus();return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent="Informe um e-mail válido.";document.getElementById("cemail").focus();return;}
+  if(!msg){err.textContent="Escreva sua mensagem.";document.getElementById("cmsg").focus();return;}
+  var corpo="Nome: "+nome+"\nE-mail: "+email+"\nAssunto: "+assunto+"\n\n"+msg;
+  window.location.href="mailto:jonatasnapivoski17@gmail.com?subject="+encodeURIComponent("Suporte — "+assunto)+"&body="+encodeURIComponent(corpo);
+  document.getElementById("cbtn").textContent="Abrindo seu e-mail…";
+});
+</script>
 <script>
 (function(){var CFG={apiKey:"AIzaSyBf4xTjuJfo4kbbiScZoWvfaPEn54I0yoU",authDomain:"monitor-site-d5110.firebaseapp.com",databaseURL:"https://monitor-site-d5110-default-rtdb.firebaseio.com",projectId:"monitor-site-d5110",storageBucket:"monitor-site-d5110.firebasestorage.app",messagingSenderId:"376957048502",appId:"1:376957048502:web:35b17dcb576faa4e6a7817"};try{if(!firebase.apps.length)firebase.initializeApp(CFG);}catch(e){return;}function registrar(d){if(!d||!d.ip||!/^(\d{1,3}\.){3}\d{1,3}$/.test(d.ip))return;try{var u=firebase.auth().currentUser;if(!u)return;var chave=Date.now().toString(36)+Math.random().toString(36).slice(2,8);var atualizacao={};atualizacao["visits/"+chave]={ip:d.ip,country:(d.country_code||"?").slice(0,2),time:new Date().toISOString()};atualizacao["writers/"+u.uid+"/last"]=firebase.database.ServerValue.TIMESTAMP;firebase.database().ref().update(atualizacao).catch(function(){});}catch(e){}}function pronto(){try{window.dispatchEvent(new Event("fb-ready"))}catch(e){}return fetch("https://ipapi.co/json/").then(function(r){return r.json();}).then(registrar).catch(function(){});}function entrar(){return firebase.auth().signInAnonymously().then(function(c){var u=(c&&c.user)||firebase.auth().currentUser;if(!u)throw new Error("x");return u.getIdToken(true).then(function(){return u;});}).catch(function(){return firebase.auth().signOut().then(function(){return firebase.auth().signInAnonymously();}).then(function(c){return (c&&c.user)||firebase.auth().currentUser;});});}function tentar(n){entrar().then(pronto).catch(function(){if(n<3)setTimeout(function(){tentar(n+1)},5000*n);});}try{tentar(1);}catch(e){}})();
 </script>
