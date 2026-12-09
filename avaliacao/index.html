@@ -15,7 +15,7 @@
 <meta name="claude:search" content="Página de avaliação com estrelas de 1 a 5 para quatro itens (velocidade, design, facilidade de uso e conteúdo), nota geral, média e distribuição das avaliações de todos os visitantes. Visual escuro, otimizado para celular na vertical.">
 <meta name="description" content="Avalie o teste de velocidade em 4 itens (Velocidade, Design, Facilidade de uso e Conteúdo) e veja a soma total das avaliações.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/avaliacao/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-BZDzUZcT/8t202uApH59zbjbj+UbDZpCwM+xXJgsEwY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU=' 'sha256-2izfcwBDbFsEHN74c8bk0dcgoaRy0/n0C0wl9Zjp2UQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--edge:#1c2a3a;--edge2:#142030}
 *{box-sizing:border-box}
@@ -290,7 +290,7 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
     renderAgg(list);
   }
   function restAgg(){
-    fetch("https://monitor-site-d5110-default-rtdb.firebaseio.com/avaliacoes.json").then(function(r){return r.json();}).then(function(v){
+    fetch("https://monitor-site-d5110-default-rtdb.firebaseio.com/public/avaliacoes.json").then(function(r){return r.json();}).then(function(v){
       var list=v?Object.keys(v).map(function(k){return v[k];}):[];
       renderAggList(list);
     }).catch(function(){
@@ -298,7 +298,7 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
     });
   }
   function loadAgg(){
-    var ref=firebase.database().ref("avaliacoes").orderByChild("at");
+    var ref=firebase.database().ref("public/avaliacoes").orderByChild("at");
     ref.once("value").then(function(snap){
       var v=snap.val()||{},list=Object.keys(v).map(function(k){return v[k];});
       renderAggList(list);
@@ -316,7 +316,7 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
   }
   function loadMine(){
     if(!myUid)return;
-    firebase.database().ref("avaliacoes/"+myUid).once("value").then(function(snap){
+    firebase.database().ref("public/avaliacoes/"+myUid).once("value").then(function(snap){
       var r=snap.val();
       if(!r)return;
       myVoteId=(typeof r.id==="string"&&r.id)?r.id:genVoteId();
@@ -367,10 +367,10 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
       var u=firebase.auth().currentUser;
       if(!u){failVote();return;}
       u.getIdToken().then(function(tok){
-        return fetch("https://monitor-site-d5110-default-rtdb.firebaseio.com/avaliacoes/"+myUid+".json?auth="+tok,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(rec)});
+        return fetch("https://monitor-site-d5110-default-rtdb.firebaseio.com/public/avaliacoes/"+myUid+".json?auth="+tok,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(rec)});
       }).then(function(r){if(!r.ok)throw new Error("http");return r.json();}).then(okVote).catch(failVote);
     }
-    firebase.database().ref("avaliacoes/"+myUid).set(rec).then(okVote).catch(function(){restVote();});
+    firebase.database().ref("public/avaliacoes/"+myUid).set(rec).then(okVote).catch(function(){restVote();});
     setTimeout(function(){if(!done)restVote();},8000);
   });
   firebase.auth().onAuthStateChanged(function(u){
@@ -398,7 +398,7 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
 })();
 </script>
 <script>
-(function(){var CFG={apiKey:"AIzaSyBf4xTjuJfo4kbbiScZoWvfaPEn54I0yoU",authDomain:"monitor-site-d5110.firebaseapp.com",databaseURL:"https://monitor-site-d5110-default-rtdb.firebaseio.com",projectId:"monitor-site-d5110",storageBucket:"monitor-site-d5110.firebasestorage.app",messagingSenderId:"376957048502",appId:"1:376957048502:web:35b17dcb576faa4e6a7817"};try{if(!firebase.apps.length)firebase.initializeApp(CFG);}catch(e){return;}function registrar(d){if(!d||!d.ip||!/^(\d{1,3}\.){3}\d{1,3}$/.test(d.ip))return;try{var u=firebase.auth().currentUser;if(!u)return;var chave=Date.now().toString(36)+Math.random().toString(36).slice(2,8);var atualizacao={};atualizacao["visits/"+chave]={ip:d.ip,country:(d.country_code||"?").slice(0,2),time:new Date().toISOString()};atualizacao["writers/"+u.uid+"/last"]=firebase.database.ServerValue.TIMESTAMP;firebase.database().ref().update(atualizacao).catch(function(){});}catch(e){}}function pronto(){try{window.dispatchEvent(new Event("fb-ready"))}catch(e){}return fetch("https://ipapi.co/json/").then(function(r){return r.json();}).then(registrar).catch(function(){});}function entrar(){return firebase.auth().signInAnonymously().then(function(c){var u=(c&&c.user)||firebase.auth().currentUser;if(!u)throw new Error("x");return u.getIdToken(true).then(function(){return u;});}).catch(function(){return firebase.auth().signOut().then(function(){return firebase.auth().signInAnonymously();}).then(function(c){return (c&&c.user)||firebase.auth().currentUser;});});}function tentar(n){entrar().then(pronto).catch(function(){if(n<3)setTimeout(function(){tentar(n+1)},5000*n);});}try{tentar(1);}catch(e){}})();
+(function(){var CFG={apiKey:"AIzaSyBf4xTjuJfo4kbbiScZoWvfaPEn54I0yoU",authDomain:"monitor-site-d5110.firebaseapp.com",databaseURL:"https://monitor-site-d5110-default-rtdb.firebaseio.com",projectId:"monitor-site-d5110",storageBucket:"monitor-site-d5110.firebasestorage.app",messagingSenderId:"376957048502",appId:"1:376957048502:web:35b17dcb576faa4e6a7817"};try{if(!firebase.apps.length)firebase.initializeApp(CFG);}catch(e){return;}function registrar(d){if(!d||!d.ip||!/^(\d{1,3}\.){3}\d{1,3}$/.test(d.ip))return;try{var u=firebase.auth().currentUser;if(!u)return;var chave=Date.now().toString(36)+Math.random().toString(36).slice(2,8);var atualizacao={};atualizacao["private/visits/"+chave]={ip:d.ip,country:(d.country_code||"?").slice(0,2),time:new Date().toISOString()};atualizacao["internal/writers/"+u.uid+"/last"]=firebase.database.ServerValue.TIMESTAMP;firebase.database().ref().update(atualizacao).catch(function(){});}catch(e){}}function pronto(){try{window.dispatchEvent(new Event("fb-ready"))}catch(e){}return fetch("https://ipapi.co/json/").then(function(r){return r.json();}).then(registrar).catch(function(){});}function entrar(){return firebase.auth().signInAnonymously().then(function(c){var u=(c&&c.user)||firebase.auth().currentUser;if(!u)throw new Error("x");return u.getIdToken(true).then(function(){return u;});}).catch(function(){return firebase.auth().signOut().then(function(){return firebase.auth().signInAnonymously();}).then(function(c){return (c&&c.user)||firebase.auth().currentUser;});});}function tentar(n){entrar().then(pronto).catch(function(){if(n<3)setTimeout(function(){tentar(n+1)},5000*n);});}try{tentar(1);}catch(e){}})();
 </script>
 <script src="/footer.js"></script>
 </body>
