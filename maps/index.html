@@ -16,7 +16,7 @@
 <meta name="description" content="Área privada: mapa e detalhes dos testes de velocidade.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/maps/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-qV0md3jPCOuJyAq2vHUkcjMb8aOnlwUztHI1V1q5+wQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-oImb9q1FCgVlxyQdu5LS5VIHoJkylGel862b8gUTfZY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--edge:#1c2a3a;--edge2:#142030}
 *{box-sizing:border-box}
@@ -205,14 +205,14 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
   <section class="panel loginbox" id="login">
     <p class="title"><span>Entrar</span></p>
     <form id="loginform">
-      <label for="lemail">E-mail</label>
-      <input id="lemail" type="email" autocomplete="username" required>
+      <label for="lemail">Usuário ou e-mail</label>
+      <input id="lemail" type="text" autocomplete="username" placeholder="jonatasnapivosk ou e-mail" required>
       <label for="lpass">Senha</label>
       <input id="lpass" type="password" autocomplete="current-password" required>
       <p class="err" id="loginerr"></p>
       <button id="lbtn" type="submit">Entrar</button>
     </form>
-    <p class="note" style="margin-top:12px">Use o mesmo e-mail e senha do painel de visitas.</p>
+    <p class="note" style="margin-top:12px">Use o mesmo usuário/e-mail e senha do painel de visitas.</p>
   </section>
 
   <div id="dash" hidden>
@@ -278,13 +278,17 @@ function showDash(){
 $("loginform").addEventListener("submit",function(e){
   e.preventDefault();
   var em=$("lemail").value.trim(), pw=$("lpass").value;
+  if(em.indexOf("@")===-1){
+    if(em.toLowerCase()==="jonatasnapivosk"){em=OWNER;}
+    else{$("loginerr").textContent="Usuário não encontrado.";return;}
+  }
   $("loginerr").textContent="";$("lbtn").disabled=true;
   firebase.auth().signInWithEmailAndPassword(em,pw).then(function(){
     $("lbtn").disabled=false;
   }).catch(function(err){
     $("lbtn").disabled=false;
     var c=err&&err.code||"";
-    $("loginerr").textContent=(c==="auth/wrong-password"||c==="auth/user-not-found"||c==="auth/invalid-credential")?"E-mail ou senha incorretos.":(c==="auth/invalid-email"?"E-mail inválido.":(c==="auth/too-many-requests"?"Muitas tentativas. Aguarde e tente de novo.":"Não consegui entrar. Tente de novo."));
+    $("loginerr").textContent=(c==="auth/wrong-password"||c==="auth/user-not-found"||c==="auth/invalid-credential")?"Usuário/e-mail ou senha incorretos.":(c==="auth/invalid-email"?"E-mail inválido.":(c==="auth/too-many-requests"?"Muitas tentativas. Aguarde e tente de novo.":"Não consegui entrar. Tente de novo."));
   });
 });
 function closeMenu(){$("pmenu").hidden=true;$("pbtn").setAttribute("aria-expanded","false");}
