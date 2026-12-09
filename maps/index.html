@@ -16,7 +16,7 @@
 <meta name="description" content="Área privada: mapa e detalhes dos testes de velocidade.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/maps/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-eevwpGnkT2XAnzaYgb0O9tbUNYxE6gY3Ggcq3T5rxxg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-qV0md3jPCOuJyAq2vHUkcjMb8aOnlwUztHI1V1q5+wQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--edge:#1c2a3a;--edge2:#142030}
 *{box-sizing:border-box}
@@ -90,7 +90,7 @@ button:disabled{opacity:.55;cursor:default}
 button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);width:auto;padding:10px 16px;font-size:.9rem}
 .sumwrap{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px));z-index:20}
 .sumwrap[hidden]{display:none}
-.sum{width:min(480px,100%);max-height:100%;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 16px 40px #000c}
+.sum{width:min(480px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 16px 40px #000c}
 .sum h2{margin:0 0 10px;font-size:1.05rem}
 .sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sumgrid div{background:var(--panel);border:1px solid var(--edge2);border-left:3px solid var(--c);border-radius:12px;padding:8px 10px;min-width:0}
@@ -661,9 +661,9 @@ function openDetails(i){
     cell("var(--line)","Provedor",esc(r.isp)||"–")+
     cell("var(--line)","Navegador",esc(r.brw)||"–")+
     cell("var(--line)","Dispositivo",esc(r.dev)||"–");
-  $("hwrap").hidden=false;$("hclose").focus();
+  $("hwrap").hidden=false;document.body.style.overflow="hidden";document.documentElement.style.overflow="hidden";$("hclose").focus();
 }
-function closeDetails(){$("hwrap").hidden=true;}
+function closeDetails(){$("hwrap").hidden=true;document.body.style.overflow="";document.documentElement.style.overflow="";}
 $("hclose").onclick=closeDetails;
 $("hwrap").addEventListener("click",function(e){if(e.target===$("hwrap"))closeDetails();});
 $("hist").addEventListener("click",function(e){var li=e.target.closest("li[data-i]");if(li)openDetails(+li.dataset.i);});
