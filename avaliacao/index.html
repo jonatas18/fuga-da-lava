@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Avalie o site — Teste de velocidade</title>
-<meta name="description" content="Avalie o teste de velocidade de 1 a 5 estrelas e veja a soma total das avaliações.">
+<meta name="description" content="Avalie o teste de velocidade em 4 itens (Velocidade, Design, Facilidade de uso e Conteúdo) e veja a soma total das avaliações.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/avaliacao/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-7z+M3+uWHqMmiE4/1S4Kte2NPoVPEXd7S43kz6DTCo0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-zCqCebHyDTcXUfL8P1fFB/le3TzBx2pQ3e7/YPJtF7g='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--edge:#1c2a3a;--edge2:#142030}
 *{box-sizing:border-box}
@@ -25,12 +25,21 @@ a:hover{text-decoration:underline}
 .btn{display:inline-block;padding:13px 20px;border-radius:12px;background:linear-gradient(90deg,#0ea5e9,#6366f1);color:#fff;font-weight:600;font-size:1rem;text-decoration:none}
 .btn:hover{text-decoration:none;opacity:.92}
 .btn:disabled{opacity:.6;cursor:default}
-.stars{display:flex;gap:6px;margin:6px 0 4px}
-.star{background:none;border:0;padding:4px;font-size:2.4rem;line-height:1;color:#334155;cursor:pointer}
+.aspect{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--edge2)}
+.aspect:last-of-type{border-bottom:0}
+.alabel{width:150px;font-size:.95rem;font-weight:600}
+.stars{display:flex;gap:4px}
+.star{background:none;border:0;padding:4px;font-size:1.9rem;line-height:1;color:#334155;cursor:pointer}
 .star.on{color:#f59e0b}
 .star:focus{outline:2px solid var(--dl);outline-offset:2px;border-radius:8px}
+.overall{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--edge2)}
+.overall .olab{font-size:.95rem;font-weight:600}
+.overall .oval{font-size:1.6rem;font-weight:700;line-height:1}
+.overall .ostars{color:#f59e0b;font-size:1.2rem;letter-spacing:2px}
 .amsg{color:#86efac;font-size:.9rem;min-height:1.3em;margin:10px 0 0}
 .amsg.err{color:#fca5a5}
+.vid{color:var(--muted);font-size:.8rem;margin:8px 0 0;word-break:break-all}
+.vid b{color:var(--ink);font-weight:600}
 .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .big .avg{font-size:2.6rem;font-weight:700;line-height:1}
 .big .avgstars{color:#f59e0b;font-size:1.5rem;letter-spacing:2px}
@@ -41,6 +50,12 @@ a:hover{text-decoration:underline}
 .dist .bar{flex:1;height:10px;border-radius:6px;background:var(--panel2);overflow:hidden}
 .dist .bar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#fbbf24)}
 .dist .dn{width:30px;text-align:right;color:var(--muted);font-size:.85rem}
+.aspavg{margin:12px 0 4px;padding-top:12px;border-top:1px solid var(--edge2)}
+.aspavg h3{font-size:.95rem;margin:0 0 8px}
+.aspavg .arow{display:flex;align-items:center;gap:10px;margin:6px 0}
+.aspavg .al{width:150px;color:var(--muted);font-size:.85rem}
+.aspavg .av{font-weight:700;font-size:.95rem}
+.aspavg .astars{color:#f59e0b;font-size:.95rem;letter-spacing:1px}
 .foot{margin-top:6px;padding-top:14px;border-top:1px solid var(--edge2)}
 .foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
 .foot a{color:var(--muted);font-size:.78rem;text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
@@ -53,15 +68,21 @@ a:hover{text-decoration:underline}
   <div class="top">
     <a class="back" href="/">← Teste de velocidade</a>
     <h1>Avalie o site</h1>
-    <p class="note">Conte o que achou do teste de velocidade. Sua avaliação é anônima e entra na soma total abaixo.</p>
+    <p class="note">Conte o que achou do teste de velocidade. Avalie os 4 itens abaixo, de 1 a 5 estrelas. Sua avaliação é anônima e entra na soma total abaixo. Cada voto tem um ID único para pesquisa.</p>
   </div>
 
   <section class="panel">
     <h2>Sua avaliação</h2>
-    <p>Toque nas estrelas de 1 a 5 e envie. Você pode mudar sua avaliação depois.</p>
-    <div class="stars" id="stars" role="radiogroup" aria-label="Avaliação de 1 a 5 estrelas"></div>
+    <p>Toque nas estrelas de cada item e envie. Você pode mudar sua avaliação depois.</p>
+    <div id="aspects"></div>
+    <div class="overall">
+      <span class="olab">Sua nota geral:</span>
+      <span class="oval" id="oval">–</span>
+      <span class="ostars" id="ostars"></span>
+    </div>
     <p class="amsg" id="amsg">Conectando…</p>
     <button class="btn" id="abtn" type="button" disabled>Enviar avaliação</button>
+    <p class="vid" id="vid"></p>
   </section>
 
   <section class="panel">
@@ -73,7 +94,8 @@ a:hover{text-decoration:underline}
     </div>
     <p class="sum" id="sum"></p>
     <div id="dist"></div>
-    <p class="note">A média, a quantidade e a soma são de todas as avaliações enviadas, atualizadas em tempo real. Cada visitante avalia uma vez (pode mudar depois).</p>
+    <div class="aspavg" id="aspavg"></div>
+    <p class="note">A média, a quantidade e a soma são de todas as avaliações enviadas, atualizadas em tempo real. Cada visitante avalia uma vez (pode mudar depois). A média por item mostra o desempenho do site em cada aspecto.</p>
   </section>
 
   <footer class="foot">
@@ -95,44 +117,91 @@ a:hover{text-decoration:underline}
 (function(){
   var CFG={apiKey:"AIzaSyBf4xTjuJfo4kbbiScZoWvfaPEn54I0yoU",authDomain:"monitor-site-d5110.firebaseapp.com",databaseURL:"https://monitor-site-d5110-default-rtdb.firebaseio.com",projectId:"monitor-site-d5110",storageBucket:"monitor-site-d5110.firebasestorage.app",messagingSenderId:"376957048502",appId:"1:376957048502:web:35b17dcb576faa4e6a7817"};
   try{if(!firebase.apps.length)firebase.initializeApp(CFG);}catch(e){return;}
-  var sel=0,myUid=null,myRating=0;
-  var starsEl=document.getElementById("stars");
+  var ASPECTS=[
+    {key:"vel",label:"Velocidade"},
+    {key:"des",label:"Design"},
+    {key:"fac",label:"Facilidade de uso"},
+    {key:"con",label:"Conteúdo"}
+  ];
+  var sel={vel:0,des:0,fac:0,con:0};
+  var my={vel:0,des:0,fac:0,con:0};
+  var myUid=null,myVoteId=null,myCreated=null,myRating=0;
+  var aspectEl=document.getElementById("aspects");
   var msgEl=document.getElementById("amsg");
   var btnEl=document.getElementById("abtn");
+  var vidEl=document.getElementById("vid");
+  var starBtns={};
   function starStr(avg){
     var full=Math.round(avg),s="";
     for(var i=1;i<=5;i++)s+=i<=full?"★":"☆";
     return s;
   }
+  function eff(key){return sel[key]||my[key]||0;}
+  function overall(){
+    var s=0,n=0;
+    ASPECTS.forEach(function(a){var v=eff(a.key);if(v>=1&&v<=5){s+=v;n++;}});
+    return n?s/n:0;
+  }
   function paint(){
-    var n=sel||myRating,btns=starsEl.children;
-    for(var i=0;i<btns.length;i++)btns[i].classList.toggle("on",i<n);
+    ASPECTS.forEach(function(a){
+      var n=eff(a.key),btns=starBtns[a.key]||[];
+      for(var i=0;i<btns.length;i++)btns[i].classList.toggle("on",i<n);
+    });
+    var ov=overall();
+    document.getElementById("oval").textContent=ov?ov.toFixed(1).replace(".",","):"–";
+    document.getElementById("ostars").textContent=ov?starStr(ov):"";
   }
-  function setSel(v){sel=v;msgEl.textContent="";msgEl.classList.remove("err");paint();}
-  for(var i=1;i<=5;i++){
-    var b=document.createElement("button");
-    b.type="button";b.className="star";b.textContent="★";
-    b.setAttribute("aria-label",i+" estrela"+(i>1?"s":""));
-    (function(v,btn){btn.addEventListener("click",function(){setSel(v);});})(i,b);
-    starsEl.appendChild(b);
-  }
+  function setAspect(key,v){sel[key]=v;msgEl.textContent="";msgEl.classList.remove("err");paint();}
+  ASPECTS.forEach(function(a){
+    var row=document.createElement("div");
+    row.className="aspect";
+    var lab=document.createElement("div");
+    lab.className="alabel";lab.textContent=a.label;
+    row.appendChild(lab);
+    var stars=document.createElement("div");
+    stars.className="stars";
+    stars.setAttribute("role","radiogroup");
+    stars.setAttribute("aria-label",a.label+" de 1 a 5 estrelas");
+    starBtns[a.key]=[];
+    for(var i=1;i<=5;i++){
+      var b=document.createElement("button");
+      b.type="button";b.className="star";b.textContent="★";
+      b.setAttribute("aria-label",i+" estrela"+(i>1?"s":"")+" em "+a.label);
+      (function(k,v,btn){btn.addEventListener("click",function(){setAspect(k,v);});})(a.key,i,b);
+      stars.appendChild(b);starBtns[a.key].push(b);
+    }
+    row.appendChild(stars);
+    aspectEl.appendChild(row);
+  });
+  function fmt(n){return n.toFixed(1).replace(".",",");}
   function renderAgg(list){
     var count=0,sum=0,dist=[0,0,0,0,0,0];
+    var aSum={vel:0,des:0,fac:0,con:0},aCnt={vel:0,des:0,fac:0,con:0};
     list.forEach(function(r){
       var v=+r.v||0;
-      if(v>=1&&v<=5){count++;sum+=v;dist[v]++;}
+      if(v>=1&&v<=5){count++;sum+=v;dist[Math.round(v)]++;}
+      ASPECTS.forEach(function(a){
+        var av=+r[a.key]||0;
+        if(av>=1&&av<=5){aSum[a.key]+=av;aCnt[a.key]++;}
+      });
     });
     var avg=count?sum/count:0;
-    document.getElementById("avg").textContent=count?avg.toFixed(1).replace(".",","):"–";
+    document.getElementById("avg").textContent=count?fmt(avg):"–";
     document.getElementById("avgstars").textContent=count?starStr(avg):"";
     document.getElementById("count").textContent=count?count+" avaliação"+(count>1?"ões":""):"Nenhuma avaliação ainda";
-    document.getElementById("sum").textContent=count?("Soma total: "+sum+" estrela"+(sum===1?"":"s")):"";
+    document.getElementById("sum").textContent=count?("Soma total: "+fmt(sum)+" estrelas"):"";
     var html="";
     for(var s=5;s>=1;s--){
       var n=dist[s],pct=count?Math.round(n/count*100):0;
       html+='<div class="dist"><span class="dl">'+s+' ★</span><div class="bar"><i style="width:'+pct+'%"></i></div><span class="dn">'+n+'</span></div>';
     }
     document.getElementById("dist").innerHTML=html;
+    var ah="<h3>Média por item</h3>";
+    ASPECTS.forEach(function(a){
+      var c=aCnt[a.key],av=c?aSum[a.key]/c:0;
+      ah+='<div class="arow"><span class="al">'+a.label+'</span><span class="av">'+(c?fmt(av):"–")+'</span><span class="astars">'+(c?starStr(av):"")+'</span></div>';
+    });
+    document.getElementById("aspavg").innerHTML=ah;
   }
   function loadAgg(){
     var ref=firebase.database().ref("avaliacoes").orderByChild("at");
@@ -145,23 +214,47 @@ a:hover{text-decoration:underline}
       renderAgg(list);
     });
   }
+  function genVoteId(){
+    return "av-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
+  }
   function loadMine(){
     if(!myUid)return;
     firebase.database().ref("avaliacoes/"+myUid).once("value").then(function(snap){
       var r=snap.val();
-      if(r&&+r.v>=1&&+r.v<=5){myRating=+r.v;paint();btnEl.textContent="Atualizar avaliação";}
+      if(!r)return;
+      myVoteId=(typeof r.id==="string"&&r.id)?r.id:genVoteId();
+      myCreated=(+r.created||+r.at||Date.now());
+      var fallback=(+r.v>=1&&+r.v<=5)?+r.v:0;
+      ASPECTS.forEach(function(a){
+        var av=+r[a.key]||0;
+        my[a.key]=(av>=1&&av<=5)?av:fallback;
+      });
+      myRating=(+r.v>=1&&+r.v<=5)?+r.v:overall();
+      paint();
+      btnEl.textContent="Atualizar avaliação";
+      vidEl.innerHTML='ID da sua avaliação: <b>'+myVoteId+'</b>';
     }).catch(function(){});
   }
   btnEl.addEventListener("click",function(){
-    var v=sel||myRating;
-    if(!v||v<1||v>5){msgEl.textContent="Escolha de 1 a 5 estrelas.";msgEl.classList.add("err");return;}
+    var vals={},missing=[];
+    ASPECTS.forEach(function(a){
+      var v=eff(a.key);
+      if(v>=1&&v<=5){vals[a.key]=v;}else{missing.push(a.label);}
+    });
+    if(missing.length){msgEl.textContent="Avalie todos os itens: "+missing.join(", ")+".";msgEl.classList.add("err");return;}
     if(!myUid){msgEl.textContent="Aguarde um instante e tente de novo.";msgEl.classList.add("err");return;}
+    var ov=(vals.vel+vals.des+vals.fac+vals.con)/4;
+    if(!myVoteId)myVoteId=genVoteId();
+    if(!myCreated)myCreated=Date.now();
+    var rec={id:myVoteId,at:Date.now(),created:myCreated,vel:vals.vel,des:vals.des,fac:vals.fac,con:vals.con,v:Math.round(ov*10)/10};
     btnEl.disabled=true;btnEl.textContent="Enviando…";
-    firebase.database().ref("avaliacoes/"+myUid).set({at:Date.now(),v:v}).then(function(){
-      myRating=v;sel=0;paint();
+    firebase.database().ref("avaliacoes/"+myUid).set(rec).then(function(){
+      ASPECTS.forEach(function(a){my[a.key]=vals[a.key];sel[a.key]=0;});
+      myRating=rec.v;paint();
       btnEl.disabled=false;btnEl.textContent="Atualizar avaliação";
       msgEl.textContent="Obrigado! Sua avaliação foi registrada.";
       msgEl.classList.remove("err");
+      vidEl.innerHTML='ID da sua avaliação: <b>'+myVoteId+'</b>';
     }).catch(function(){
       btnEl.disabled=false;btnEl.textContent=myRating?"Atualizar avaliação":"Enviar avaliação";
       msgEl.textContent="Não foi possível enviar. Tente de novo.";
