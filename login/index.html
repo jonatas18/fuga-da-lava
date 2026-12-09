@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Teste de Velocidade">
+<meta name="theme-color" content="#080d14">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entrar — jonatasnapivosk.com.br</title>
+<meta name="description" content="Entrar na área privada do site.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://jonatasnapivosk.com.br/login/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-EIHwTiwyNM6Ht3O5K5LHie2ts8kbC1NKfz2Ayh84cF4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<style>
+:root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ok:#34d399;--edge2:#142030}
+*{box-sizing:border-box}
+body{background:radial-gradient(1000px 520px at 50% -12%,#14304f 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#1b1a3d 0%,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh;min-height:100dvh;padding:calc(20px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}
+main{width:100%;max-width:1100px;display:flex;flex-direction:column;gap:12px}
+a{color:var(--dl);text-decoration:none}
+a:hover{text-decoration:underline}
+.top h1{font-size:1.4rem;margin:8px 0 4px}
+.top .back{color:var(--muted);font-size:.85rem}
+.top .back:hover{color:var(--ink)}
+.panel{background:linear-gradient(180deg,#111c29,#0c141f) padding-box,linear-gradient(160deg,#243449,#18263a 50%,#1f3045) border-box;border:1px solid transparent;border-radius:18px;padding:14px;box-shadow:0 1px 0 #ffffff0d inset,0 14px 32px -16px #000d}
+.note{color:var(--muted);font-size:.75rem;line-height:1.4;margin:0;padding:0 4px}
+.loginbox{max-width:420px;margin:0 auto;width:100%}
+.loginbox label{display:block;color:var(--muted);font-size:.8rem;margin:12px 0 4px}
+.loginbox input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-size:1rem}
+.loginbox input:focus{outline:2px solid var(--dl);outline-offset:1px}
+.err{color:#fca5a5;font-size:.85rem;min-height:1.2em;margin:10px 0 0}
+.ok{color:var(--ok);font-size:.85rem;min-height:1.2em;margin:10px 0 0}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#0ea5e9,#6366f1);color:#fff;font:inherit;font-weight:600;font-size:1.05rem;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.linkrow{margin-top:12px;text-align:center}
+.linkrow a{font-size:.85rem}
+@media (max-width:599px){
+  body{padding-top:calc(10px + env(safe-area-inset-top,0px));padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+  .top h1{font-size:clamp(1.1rem,5.4vw,1.4rem);margin:4px 0}
+  .panel{padding:12px;border-radius:16px}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="back" href="/">← Teste de velocidade</a>
+    <h1>Entrar</h1>
+    <p class="note">Área privada, só para o dono do site.</p>
+  </div>
+  <section class="panel loginbox">
+    <form id="loginform">
+      <label for="email">Usuário ou e-mail</label>
+      <input id="email" type="text" autocomplete="username" placeholder="Digite seu usuário ou e-mail" autocapitalize="none" spellcheck="false" required>
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" autocomplete="current-password" required>
+      <p class="err" id="loginerr"></p>
+      <p class="ok" id="loginok"></p>
+      <button id="btn-entrar" type="submit">Entrar</button>
+    </form>
+    <p class="linkrow"><a href="#" id="esqueci">Esqueci a senha</a></p>
+  </section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  var OWNER="jonatasnapivoski17@gmail.com";
+  var CFG={apiKey:"AIzaSyBf4xTjuJfo4kbbiScZoWvfaPEn54I0yoU",authDomain:"monitor-site-d5110.firebaseapp.com",databaseURL:"https://monitor-site-d5110-default-rtdb.firebaseio.com",projectId:"monitor-site-d5110",storageBucket:"monitor-site-d5110.firebasestorage.app",messagingSenderId:"376957048502",appId:"1:376957048502:web:35b17dcb576faa4e6a7817"};
+  try{if(!firebase.apps.length)firebase.initializeApp(CFG);}catch(e){}
+  function nextUrl(){
+    try{
+      var q=new URLSearchParams(location.search);
+      var n=q.get("next")||"/maps/";
+      if(n.indexOf("/")!==0||n.indexOf("//")===0)return "/maps/";
+      return n;
+    }catch(e){return "/maps/";}
+  }
+  var NEXT=nextUrl();
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.get("denied")==="1"){$("loginerr").textContent="Esta conta não tem acesso a esta página. Entre com a conta do dono.";}
+  }catch(e){}
+  function mapEmail(em){
+    em=(em||"").trim();
+    if(em.indexOf("@")===-1){
+      if(em.toLowerCase()==="jonatasnapivosk")return OWNER;
+      return null;
+    }
+    return em;
+  }
+  function msgErro(code){
+    if(code==="auth/wrong-password"||code==="auth/user-not-found"||code==="auth/invalid-credential")return "Usuário/e-mail ou senha incorretos.";
+    if(code==="auth/invalid-email")return "E-mail inválido.";
+    if(code==="auth/too-many-requests")return "Muitas tentativas. Aguarde e tente de novo.";
+    return "Não consegui entrar. Tente de novo.";
+  }
+  $("loginform").addEventListener("submit",function(e){
+    e.preventDefault();
+    var em=mapEmail($("email").value);
+    var pw=$("senha").value;
+    if(em===null){$("loginerr").textContent="Usuário não encontrado.";$("loginok").textContent="";return;}
+    $("loginerr").textContent="";$("loginok").textContent="";$("btn-entrar").disabled=true;
+    firebase.auth().signInWithEmailAndPassword(em,pw).then(function(){
+      location.replace(NEXT);
+    }).catch(function(err){
+      $("btn-entrar").disabled=false;
+      $("loginerr").textContent=msgErro(err&&err.code||"");
+    });
+  });
+  $("esqueci").addEventListener("click",function(e){
+    e.preventDefault();
+    var em=mapEmail($("email").value);
+    if(em===null){$("loginerr").textContent="Digite o usuário ou e-mail acima para receber o link de redefinição.";$("loginok").textContent="";return;}
+    $("loginerr").textContent="";$("loginok").textContent="";
+    firebase.auth().sendPasswordResetEmail(em).then(function(){
+      $("loginok").textContent="Enviamos um link de redefinição para "+em+". Confira também a caixa de spam.";
+    }).catch(function(err){
+      $("loginerr").textContent=msgErro(err&&err.code||"");
+    });
+  });
+  firebase.auth().onAuthStateChanged(function(user){
+    if(user&&user.email===OWNER){location.replace(NEXT);}
+  });
+})();
+</script>
+<script src="/footer.js"></script>
+</body>
+</html>
