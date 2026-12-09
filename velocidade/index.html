@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-sBxZ5zcbhsWTSOFJnKYou2m63RORKN8G3jeW9x35bSI=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-fy+WbvqgHdQr85ursPCih8W6xazULmixiVtIItxdCXU=' 'sha256-qnurffUzPa3nnVcKN7jh18Fl6utncdmpec/4iY69/cg=' 'sha256-vJb/U/WVss75EkvLQao9uhF+yUIEO79r7e7I4y08cMU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 42 42 26' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='5' fill='%23fff'/%3E%3C/svg%3E">
 <title>Teste de velocidade da internet</title>
 <meta name="description" content="Teste de velocidade da internet grátis: meça ping, download e upload, veja a qualidade da conexão e o resumo do teste.">
@@ -871,8 +871,9 @@ function normHist(list){
   if(!Array.isArray(list))return[];
   return list.filter(r=>r&&isFinite(+r.d)&&isFinite(+r.u)&&isFinite(+r.p)).map(r=>({at:+r.at||0,d:+r.d,u:+r.u,p:+r.p,jit:isFinite(+r.jit)?+r.jit:0,srv:safeTxt(r.srv),cls:safeTxt(r.cls),cc:safeCC(r.cc)})).filter(r=>r.at>0).slice(0,30);
 }
-function loadHist(){try{return normHist(JSON.parse(localStorage.getItem("velocidade-hist")||"[]"))}catch(e){return[]}}
-let hist=loadHist(), fbReady=false;
+// os testes ficam so no banco de dados (Firebase); nada e guardado no navegador
+try{localStorage.removeItem("velocidade-hist")}catch(e){}
+let hist=[], fbReady=false;
 function pushGlobal(r){
   if(!fbReady)return;
   try{
@@ -889,7 +890,6 @@ function aplicarGlobal(v){
   var list=Object.keys(v).map(function(k){return v[k]});
   list.sort(function(a,b){return (b.at||0)-(a.at||0)});
   hist=normHist(list);
-  try{localStorage.setItem("velocidade-hist",JSON.stringify(hist))}catch(e){}
   renderHist();
 }
 var globalOk=false;
@@ -906,7 +906,6 @@ function saveHist(r){
   r.cc=myCC||"";
   hist.unshift({at:r.at,d:r.d,u:r.u,p:r.p,jit:(typeof r.jit==="number"&&isFinite(r.jit)?r.jit:0),srv:safeTxt(r.srv),cls:safeTxt(r.cls),cc:safeCC(r.cc)});
   hist=hist.slice(0,30);
-  try{localStorage.setItem("velocidade-hist",JSON.stringify(hist))}catch(e){}
   pushGlobal(r);
   renderHist();
 }
