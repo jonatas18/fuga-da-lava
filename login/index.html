@@ -15,7 +15,7 @@
 <meta name="description" content="Entrar na área privada do site.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/login/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-/s8W/a2pfGmsHZKTuH0kx0JP73M+YA+ffu66T8N+K9g='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-TUIBok6KFfP3dZy/IS7YJutT5+nF6jXsqoVx6wiTHF4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ok:#34d399}
 *{box-sizing:border-box}
@@ -40,7 +40,6 @@ a:hover{text-decoration:underline}
 button{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#0ea5e9,#6366f1);color:#fff;font:inherit;font-weight:600;font-size:1.05rem;cursor:pointer}
 button:disabled{opacity:.55;cursor:default}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-button.sec{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500;margin-top:10px}
 .linkrow{margin-top:12px;text-align:center}
 .linkrow a{font-size:.85rem}
 .tempo{text-align:center;color:var(--muted);font-size:.78rem;margin:14px 0 0;min-height:1.1em}
@@ -72,12 +71,8 @@ button.sec{background:transparent;border:1px solid var(--line);color:var(--ink);
       <p class="err" id="loginerr"></p>
       <p class="ok" id="loginok"></p>
       <button id="btn-entrar" type="submit">Entrar</button>
-      <button id="btn-link" type="button" class="sec" hidden>Enviar link de login</button>
-      <button id="btn-confirmar" type="button" hidden>Confirmar e entrar</button>
     </form>
     <p class="linkrow" id="linha-esqueci"><a href="#" id="esqueci">Esqueci a senha</a></p>
-    <p class="linkrow" id="linha-usar-link"><a href="#" id="usar-link">Entrar com link por e-mail</a></p>
-    <p class="linkrow" id="linha-voltar" hidden><a href="#" id="usar-senha">Voltar para entrar com senha</a></p>
     <p class="tempo" id="tempo"></p>
     <div id="expirado" hidden>
       <p class="err" style="text-align:center">Tempo de login esgotado.</p>
@@ -120,55 +115,8 @@ button.sec{background:transparent;border:1px solid var(--line);color:var(--ink);
     if(code==="auth/wrong-password"||code==="auth/user-not-found"||code==="auth/invalid-credential")return "Usuário/e-mail ou senha incorretos.";
     if(code==="auth/invalid-email")return "E-mail inválido.";
     if(code==="auth/too-many-requests")return "Muitas tentativas. Aguarde e tente de novo.";
-    if(code==="auth/operation-not-allowed")return "O login por link não está ativado no Firebase.";
-    if(code==="auth/unauthorized-continue-uri")return "O endereço do site não está liberado para o link no Firebase.";
-    if(code==="auth/expired-action-code"||code==="auth/invalid-action-code")return "Este link expirou ou já foi usado. Peça um novo link.";
     return "Não consegui entrar. Tente de novo.";
   }
-  var LINK_MIN = 5;
-  var LINK_MS = LINK_MIN * 60 * 1000;
-  var LINK_URL = "https://jonatasnapivosk.com.br/login/";
-  function setModoLink(on){
-    $("bloco-senha").style.display = on?"none":"";
-    $("btn-entrar").style.display = on?"none":"";
-    $("btn-link").hidden = !on;
-    $("btn-confirmar").hidden = true;
-    $("linha-esqueci").style.display = on?"none":"";
-    $("linha-usar-link").style.display = on?"none":"";
-    $("linha-voltar").hidden = !on;
-    $("loginerr").textContent="";$("loginok").textContent="";
-  }
-  $("usar-link").addEventListener("click",function(e){e.preventDefault();setModoLink(true);});
-  $("usar-senha").addEventListener("click",function(e){e.preventDefault();setModoLink(false);});
-  $("btn-link").addEventListener("click",function(){
-    var em=mapEmail($("email").value);
-    if(em===null){$("loginerr").textContent="Usuário não encontrado.";$("loginok").textContent="";return;}
-    $("loginerr").textContent="";$("loginok").textContent="";$("btn-link").disabled=true;
-    try{localStorage.setItem("linkLogin",JSON.stringify({email:em,sentAt:Date.now()}));}catch(e){}
-    firebase.auth().sendSignInLinkToEmail(em,{url:LINK_URL,handleCodeInApp:true}).then(function(){
-      $("btn-link").disabled=false;
-      $("loginok").textContent="Enviamos um link de login para "+em+". Ele expira em 5 minutos. Abra o e-mail e toque no link.";
-    }).catch(function(err){
-      $("btn-link").disabled=false;
-      $("loginerr").textContent=msgErro(err&&err.code||"");
-    });
-  });
-  function concluirLink(em){
-    $("loginerr").textContent="";$("loginok").textContent="Entrando...";
-    firebase.auth().signInWithEmailLink(em,location.href).then(function(){
-      try{localStorage.removeItem("linkLogin");}catch(e){}
-      clearTimeout(timerExpira);clearInterval(ivTempo);
-      location.replace(NEXT);
-    }).catch(function(err){
-      $("loginok").textContent="";
-      $("loginerr").textContent=msgErro(err&&err.code||"");
-    });
-  }
-  $("btn-confirmar").addEventListener("click",function(){
-    var em=mapEmail($("email").value);
-    if(em===null){$("loginerr").textContent="Usuário não encontrado.";return;}
-    concluirLink(em);
-  });
   $("loginform").addEventListener("submit",function(e){
     e.preventDefault();
     var em=mapEmail($("email").value);
@@ -216,10 +164,7 @@ button.sec{background:transparent;border:1px solid var(--line);color:var(--ink);
     clearInterval(ivTempo);
     try{
       $("email").disabled = true; $("senha").disabled = true; $("btn-entrar").disabled = true;
-      $("btn-link").disabled = true; $("btn-confirmar").disabled = true;
       $("esqueci").style.pointerEvents = "none"; $("esqueci").style.opacity = ".5";
-      $("usar-link").style.pointerEvents = "none"; $("usar-link").style.opacity = ".5";
-      $("usar-senha").style.pointerEvents = "none"; $("usar-senha").style.opacity = ".5";
       $("loginform").style.display = "none";
       tempoEl.textContent = "";
       $("expirado").hidden = false;
@@ -227,24 +172,6 @@ button.sec{background:transparent;border:1px solid var(--line);color:var(--ink);
   }
   var timerExpira = setTimeout(expirarLogin, LIMITE_MS);
   $("btn-recarregar").addEventListener("click", function(){ location.reload(); });
-  try{
-    if(firebase.auth().isSignInWithEmailLink(location.href)){
-      var dados=null;
-      try{dados=JSON.parse(localStorage.getItem("linkLogin")||"null");}catch(e){}
-      if(dados&&dados.sentAt&&Date.now()-dados.sentAt>LINK_MS){
-        try{localStorage.removeItem("linkLogin");}catch(e){}
-        setModoLink(true);
-        $("loginerr").textContent="Este link expirou. Peça um novo link de login.";
-      }else if(dados&&dados.email){
-        concluirLink(dados.email);
-      }else{
-        setModoLink(true);
-        $("btn-link").hidden = true;
-        $("btn-confirmar").hidden = false;
-        $("loginok").textContent="Digite o e-mail que recebeu o link e toque em Confirmar e entrar.";
-      }
-    }
-  }catch(e){}
   firebase.auth().onAuthStateChanged(function(user){
     if(user&&user.email===OWNER){clearTimeout(timerExpira);clearInterval(ivTempo);location.replace(NEXT);}
   });
