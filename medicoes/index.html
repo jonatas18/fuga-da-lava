@@ -67,6 +67,11 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
 .fgroup{display:flex;flex-direction:column;gap:2px;min-width:150px;text-align:left}
 .fgroup span{color:var(--ink);font-size:.75rem;font-weight:600;margin-bottom:2px}
 @media (max-width:599px){.foot{padding-top:12px}.foot nav{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;text-align:left}.fgroup{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}.fgroup span{display:block;margin-bottom:2px}.fgroup span::after{content:""}.fgroup a{display:block;padding:3px 0;white-space:nowrap}.fgroup:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}.fgroup:last-child span{grid-column:1/-1}.foot .copy{margin:10px 0 0}}
+.livetitle{display:inline-flex;align-items:center;gap:7px}
+.livedot{width:9px;height:9px;border-radius:50%;background:#ef4444;flex:0 0 auto;position:relative}
+.livedot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #ef4444;opacity:.6;animation:livepulse 1.6s ease-out infinite}
+@keyframes livepulse{0%{transform:scale(.6);opacity:.7}70%{transform:scale(1.15);opacity:0}100%{transform:scale(1.15);opacity:0}}
+@media (prefers-reduced-motion:reduce){.livedot::after{animation:none;opacity:0}}
 </style>
 </head>
 <body>
@@ -74,7 +79,7 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
   <div class="top">
     <a class="back" href="/">← Teste de velocidade</a>
     <h1>Medições</h1>
-    <p class="note">Todos os testes já feitos, atualizados em tempo real. Os resultados são de todos os visitantes, sem nome nem endereço IP.</p>
+    <p class="note"><span class="livetitle"><span class="livedot" aria-hidden="true"></span>Ao Vivo</span> · Todos os testes já feitos, atualizados em tempo real. Os resultados são de todos os visitantes, sem nome nem endereço IP.</p>
   </div>
   <section class="panel">
     <p class="title"><span>Todos os testes</span><span id="count"></span></p>

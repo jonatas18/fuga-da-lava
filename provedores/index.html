@@ -145,6 +145,11 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
 .fgroup{display:flex;flex-direction:column;gap:2px;min-width:150px;text-align:left}
 .fgroup span{color:var(--ink);font-size:.75rem;font-weight:600;margin-bottom:2px}
 @media (max-width:599px){.foot{padding-top:12px}.foot nav{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;text-align:left}.fgroup{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}.fgroup span{display:block;margin-bottom:2px}.fgroup span::after{content:""}.fgroup a{display:block;padding:3px 0;white-space:nowrap}.fgroup:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}.fgroup:last-child span{grid-column:1/-1}.foot .copy{margin:10px 0 0}}
+.livetitle{display:inline-flex;align-items:center;gap:7px}
+.livedot{width:9px;height:9px;border-radius:50%;background:#ef4444;flex:0 0 auto;position:relative}
+.livedot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #ef4444;opacity:.6;animation:livepulse 1.6s ease-out infinite}
+@keyframes livepulse{0%{transform:scale(.6);opacity:.7}70%{transform:scale(1.15);opacity:0}100%{transform:scale(1.15);opacity:0}}
+@media (prefers-reduced-motion:reduce){.livedot::after{animation:none;opacity:0}}
 </style>
 </head>
 <body>
@@ -154,7 +159,7 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
   </div>
   <header>
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f1722"/><path d="M12 42a20 20 0 0 1 40 0" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/><path d="M32 42 42 26" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="42" r="5" fill="#fff"/></svg>
-    <div><h1>Provedores</h1><p>Benchmark das operadoras de internet, medido pelos testes feitos no site</p></div>
+    <div><h1>Provedores</h1><p><span class="livetitle"><span class="livedot" aria-hidden="true"></span>Ao Vivo</span> · Benchmark das operadoras de internet, medido pelos testes feitos no site</p></div>
   </header>
 
   <div class="grid" id="stats"></div>
