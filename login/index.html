@@ -15,23 +15,26 @@
 <meta name="description" content="Entrar na área privada do site.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/login/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-QFONF8jOXDbcQx49UUbtWzQ9R/mzuhv9/gxfSld3Ak4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-MWVY9D1VHAY8EMNW5w52/fSO6lnkplBO9lUMEUW+MhQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
-:root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ok:#34d399;--edge2:#142030}
+:root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ok:#34d399}
 *{box-sizing:border-box}
-body{background:radial-gradient(1000px 520px at 50% -12%,#14304f 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#1b1a3d 0%,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh;min-height:100dvh;padding:calc(20px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}
-main{width:100%;max-width:1100px;display:flex;flex-direction:column;gap:12px}
+body{background:radial-gradient(1000px 520px at 50% -12%,#14304f 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#1b1a3d 0%,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh;min-height:100dvh;padding:calc(20px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center}
+main.auth{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px}
 a{color:var(--dl);text-decoration:none}
 a:hover{text-decoration:underline}
-.top h1{font-size:1.4rem;margin:8px 0 4px}
-.top .back{color:var(--muted);font-size:.85rem}
-.top .back:hover{color:var(--ink)}
-.panel{background:linear-gradient(180deg,#111c29,#0c141f) padding-box,linear-gradient(160deg,#243449,#18263a 50%,#1f3045) border-box;border:1px solid transparent;border-radius:18px;padding:14px;box-shadow:0 1px 0 #ffffff0d inset,0 14px 32px -16px #000d}
-.note{color:var(--muted);font-size:.75rem;line-height:1.4;margin:0;padding:0 4px}
-.loginbox{max-width:420px;margin:0 auto;width:100%}
-.loginbox label{display:block;color:var(--muted);font-size:.8rem;margin:12px 0 4px}
-.loginbox input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-size:1rem}
-.loginbox input:focus{outline:2px solid var(--dl);outline-offset:1px}
+.back{color:var(--muted);font-size:.85rem}
+.back:hover{color:var(--ink)}
+.panel{background:linear-gradient(180deg,#111c29,#0c141f) padding-box,linear-gradient(160deg,#243449,#18263a 50%,#1f3045) border-box;border:1px solid transparent;border-radius:18px;padding:28px 24px 22px;box-shadow:0 1px 0 #ffffff0d inset,0 14px 32px -16px #000d}
+.brand{text-align:center;margin-bottom:6px}
+.lock{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0ea5e9,#6366f1);box-shadow:0 0 24px #6366f166;color:#fff}
+.lock svg{width:26px;height:26px}
+.site{color:var(--muted);font-size:.8rem;margin:0 0 4px}
+.brand h1{font-size:1.35rem;margin:0 0 4px}
+.note{color:var(--muted);font-size:.8rem;line-height:1.4;margin:0}
+.authcard label{display:block;color:var(--muted);font-size:.8rem;margin:14px 0 4px}
+.authcard input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-size:1rem}
+.authcard input:focus{outline:2px solid var(--dl);outline-offset:1px}
 .err{color:#fca5a5;font-size:.85rem;min-height:1.2em;margin:10px 0 0}
 .ok{color:var(--ok);font-size:.85rem;min-height:1.2em;margin:10px 0 0}
 button{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#0ea5e9,#6366f1);color:#fff;font:inherit;font-weight:600;font-size:1.05rem;cursor:pointer}
@@ -39,21 +42,25 @@ button:disabled{opacity:.55;cursor:default}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .linkrow{margin-top:12px;text-align:center}
 .linkrow a{font-size:.85rem}
+.tempo{text-align:center;color:var(--muted);font-size:.78rem;margin:14px 0 0;min-height:1.1em}
+.tempo.urgente{color:#fca5a5;font-weight:600}
+.rodape{text-align:center;color:var(--muted);font-size:.72rem;margin:0}
 @media (max-width:599px){
-  body{padding-top:calc(10px + env(safe-area-inset-top,0px));padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
-  .top h1{font-size:clamp(1.1rem,5.4vw,1.4rem);margin:4px 0}
-  .panel{padding:12px;border-radius:16px}
+  body{padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+  .panel{padding:24px 18px 18px;border-radius:16px}
 }
 </style>
 </head>
 <body>
-<main>
-  <div class="top">
-    <a class="back" href="/">← Teste de velocidade</a>
-    <h1>Entrar</h1>
-    <p class="note">Área privada, só para o dono do site.</p>
-  </div>
-  <section class="panel loginbox">
+<main class="auth">
+  <a class="back" href="/">← Teste de velocidade</a>
+  <section class="panel authcard">
+    <div class="brand">
+      <div class="lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+      <p class="site">jonatasnapivosk.com.br</p>
+      <h1>Entrar</h1>
+      <p class="note">Área privada, só para o dono do site.</p>
+    </div>
     <form id="loginform">
       <label for="email">Usuário ou e-mail</label>
       <input id="email" type="text" autocomplete="username" placeholder="Digite seu usuário ou e-mail" autocapitalize="none" spellcheck="false" required>
@@ -64,12 +71,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       <button id="btn-entrar" type="submit">Entrar</button>
     </form>
     <p class="linkrow"><a href="#" id="esqueci">Esqueci a senha</a></p>
+    <p class="tempo" id="tempo"></p>
     <div id="expirado" hidden>
       <p class="err" style="text-align:center">Tempo de login esgotado.</p>
       <p class="note" style="text-align:center">Por segurança, recarregue a página para entrar.</p>
       <button id="btn-recarregar" type="button" style="margin-top:12px">Recarregar página</button>
     </div>
   </section>
+  <p class="rodape">Protegido por Firebase Authentication</p>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -133,19 +142,35 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   var LIMITE_MIN = 5;
   var LIMITE_MS = LIMITE_MIN * 60 * 1000;
   var expirado = false;
+  var tempoEl = $("tempo");
+  function fmtTempo(ms){
+    var s = Math.max(0, Math.ceil(ms/1000));
+    var m = Math.floor(s/60); var r = s%60;
+    return "Expira em " + m + ":" + (r<10?"0":"") + r;
+  }
+  var inicio = Date.now();
+  tempoEl.textContent = fmtTempo(LIMITE_MS);
+  var ivTempo = setInterval(function(){
+    var rest = LIMITE_MS - (Date.now()-inicio);
+    if(rest<=0){clearInterval(ivTempo);tempoEl.textContent="";return;}
+    tempoEl.textContent = fmtTempo(rest);
+    if(rest<=60000){tempoEl.classList.add("urgente");}
+  },1000);
   function expirarLogin(){
     if(expirado)return; expirado = true;
+    clearInterval(ivTempo);
     try{
       $("email").disabled = true; $("senha").disabled = true; $("btn-entrar").disabled = true;
       $("esqueci").style.pointerEvents = "none"; $("esqueci").style.opacity = ".5";
       $("loginform").style.display = "none";
+      tempoEl.textContent = "";
       $("expirado").hidden = false;
     }catch(e){}
   }
   var timerExpira = setTimeout(expirarLogin, LIMITE_MS);
   $("btn-recarregar").addEventListener("click", function(){ location.reload(); });
   firebase.auth().onAuthStateChanged(function(user){
-    if(user&&user.email===OWNER){clearTimeout(timerExpira);location.replace(NEXT);}
+    if(user&&user.email===OWNER){clearTimeout(timerExpira);clearInterval(ivTempo);location.replace(NEXT);}
   });
 })();
 </script>
