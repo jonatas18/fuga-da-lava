@@ -14,7 +14,7 @@
 <title>Estatísticas — jonatasnapivosk.com.br</title>
 <meta name="description" content="Estatísticas gerais da plataforma: total de medições, médias de download, upload e ping, operadoras, países e evolução diária, tudo com dados reais.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/estatisticas/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-dI7zfbcU7Yap8COkuViEW+oNIOrKweSZooXY0Vi/yK4=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-a66/9quGE3LR0Ew8FsZZmFoF+Qu8UhISIDJHhY9HIwE=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--c:var(--dl);box-sizing:border-box}
 *{box-sizing:border-box}
@@ -55,6 +55,9 @@ header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
 .val{position:absolute;left:8px;top:0;height:100%;display:flex;align-items:center;font-size:.8rem;font-weight:600;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000}
 .empty{color:var(--muted);font-size:.85rem;text-align:center;padding:18px 8px}
 .loading{color:var(--muted);font-size:.85rem;text-align:center;padding:18px 8px}
+.sk{display:block;border-radius:6px;background:linear-gradient(100deg,#1a2635 40%,#24344a 50%,#1a2635 60%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
 .evo{display:flex;gap:14px;align-items:flex-end;overflow-x:auto;padding:6px 2px 0;min-height:150px}
 .evo-day{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none}
 .evo-bars{display:flex;gap:4px;align-items:flex-end;height:110px}
@@ -197,14 +200,23 @@ function barRows(items,max,label){
     return `<div class="row"><div class="nm">${esc(it.name)}<small>${it.n.toLocaleString("pt-BR")} ${it.n===1?"teste":"testes"}</small></div><div class="track" style="--c:${it.c||"var(--dl)"}"><div class="fill" style="width:${w}%"></div><span class="val">${it.n.toLocaleString("pt-BR")}</span></div></div>`;
   }).join("");
 }
+function skelStats(){var s="";for(var i=0;i<9;i++){s+='<div class="stat"><span class="sk" style="width:58%;height:12px"></span><b class="sk" style="width:42%;height:22px;margin-top:8px"></b><i class="sk" style="width:48%;height:10px;margin-top:8px"></i></div>';}return s;}
+function skelEvo(){var h=[62,88,48,104,74,96,58,110,82,66,92,54,78,100],s="";for(var i=0;i<14;i++){s+='<div class="evo-day"><div class="evo-bars"><div class="sk" style="width:22px;height:'+h[i]+'px;border-radius:6px 6px 0 0"></div></div><span class="sk" style="width:30px;height:10px"></span></div>';}return s;}
+function skelRows(){var nw=[72,54,88,63,47],fw=[78,56,88,64,42],s="";for(var i=0;i<5;i++){s+='<div class="row"><div class="nm"><span class="sk" style="width:'+nw[i]+'%;height:12px"></span><span class="sk" style="width:40%;height:10px;margin-top:6px"></span></div><div class="track"><div class="sk" style="width:'+fw[i]+'%;height:100%;border-radius:12px"></div></div></div>';}return s;}
 function render(){
   if(!hist.length){
-    $("stats").innerHTML="";
     $("periodLine").textContent="";
-    var msg=histState==="loading"?"Carregando estatísticas…":histState==="erro"?"Não consegui carregar as estatísticas. Verifique sua conexão e recarregue a página.":"Nenhuma medição ainda.";
-    $("perDay").innerHTML='<p class="'+(histState==="loading"?"loading":"empty")+'">'+msg+'</p>';
     $("perDayHint").textContent="";
-    $("byIsp").innerHTML="";$("byCountry").innerHTML="";$("byDevice").innerHTML="";
+    if(histState==="loading"){
+      $("stats").innerHTML=skelStats();
+      $("perDay").innerHTML=skelEvo();
+      $("byIsp").innerHTML=skelRows();$("byCountry").innerHTML=skelRows();$("byBrowser").innerHTML=skelRows();$("byDevice").innerHTML=skelRows();
+      return;
+    }
+    $("stats").innerHTML="";
+    var msg=histState==="erro"?"Não consegui carregar as estatísticas. Verifique sua conexão e recarregue a página.":"Nenhuma medição ainda.";
+    $("perDay").innerHTML='<p class="empty">'+msg+'</p>';
+    $("byIsp").innerHTML="";$("byCountry").innerHTML="";$("byBrowser").innerHTML="";$("byDevice").innerHTML="";
     return;
   }
   var avg=function(k){return hist.reduce(function(s,r){return s+r[k]},0)/hist.length};
