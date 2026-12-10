@@ -16,7 +16,7 @@
 <meta name="description" content="Área privada: mapa e detalhes dos testes de velocidade.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/maps/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-yl+2VxBl5PSA3f3BPPesUCs/U46DYBfcRsKE/WFNsEo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-BPRurkIY/mdGDHk9/uQkNYILcGgeC+n2KzVJHRh8L/o='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--edge:#1c2a3a;--edge2:#142030}
 *{box-sizing:border-box}
@@ -284,11 +284,30 @@ $("pbtn").onclick=function(e){
 };
 document.addEventListener("click",function(e){if(!e.target.closest("#prof"))closeMenu();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("pmenu").hidden){closeMenu();$("pbtn").focus();}});
-$("lout").onclick=function(){closeMenu();firebase.auth().signOut();};
+function temSessao(){
+  try{
+    var ss=JSON.parse(localStorage.getItem("sessaoLogin")||"null");
+    return !!(ss&&ss.exp&&ss.exp>Date.now());
+  }catch(e){return false;}
+}
+function limparSessao(){try{localStorage.removeItem("sessaoLogin");}catch(e){}}
+var mapsIniciado=false;
+function entrarMaps(){
+  if(mapsIniciado)return;mapsIniciado=true;
+  setProfile({email:OWNER});
+  showDash();initMap();loadResearch();
+}
+$("lout").onclick=function(){
+  closeMenu();limparSessao();
+  try{firebase.auth().signOut();}catch(e){}
+  setTimeout(function(){location.replace("/login/?next="+encodeURIComponent("/maps/"));},300);
+};
+if(temSessao()){entrarMaps();}
 firebase.auth().onAuthStateChanged(function(user){
+  if(temSessao()){entrarMaps();return;}
   setProfile(user);
   if(user&&user.email===OWNER){
-    showDash();initMap();loadResearch();
+    entrarMaps();
   }else if(user&&!user.isAnonymous){
     showLogin("Esta conta não tem acesso a esta página.");
   }else{

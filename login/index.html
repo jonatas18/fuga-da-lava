@@ -15,7 +15,7 @@
 <meta name="description" content="Entrar na área privada do site.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/login/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-+yCeBzFSqEmKaBSMLBXgX5S/M6bQCO/h3CBZghQwJGg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-zmgGzJLTZ9TL21UOoEWyDao9CbURTPh1ZWdxcO40Gok='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ok:#34d399}
 *{box-sizing:border-box}
@@ -41,6 +41,8 @@ button{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gra
 button:disabled{opacity:.55;cursor:default}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 button.sec{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500;margin-top:10px}
+a.linkbtn{display:block;text-align:center;width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#0ea5e9,#6366f1);color:#fff;font-weight:600;font-size:1.05rem;cursor:pointer;text-decoration:none}
+a.linkbtn:hover{text-decoration:none;opacity:.92}
 .linkrow{margin-top:12px;text-align:center}
 .linkrow a{font-size:.85rem}
 .tempo{text-align:center;color:var(--muted);font-size:.78rem;margin:14px 0 0;min-height:1.1em}
@@ -62,22 +64,27 @@ button.sec{background:transparent;border:1px solid var(--line);color:var(--ink);
       <h1>Entrar</h1>
       <p class="note">Área privada, só para o dono do site.</p>
     </div>
-    <form id="loginform">
+    <div id="bloco-link">
+      <a id="link-entrar" class="linkbtn" href="#">Entrar</a>
+      <p class="note" style="text-align:center;margin-top:10px">Toque no link para entrar. Ele só vale uma vez.</p>
+    </div>
+    <form id="loginform" hidden>
       <label for="email">Usuário ou e-mail</label>
       <input id="email" type="text" autocomplete="username" placeholder="Digite seu usuário ou e-mail" autocapitalize="none" spellcheck="false" required>
       <div id="bloco-senha">
         <label for="senha">Senha</label>
         <input id="senha" type="password" autocomplete="current-password">
       </div>
-      <p class="err" id="loginerr"></p>
-      <p class="ok" id="loginok"></p>
       <button id="btn-entrar" type="submit">Entrar</button>
       <button id="btn-link" type="button" class="sec" hidden>Enviar link de login</button>
       <button id="btn-confirmar" type="button" hidden>Confirmar e entrar</button>
     </form>
-    <p class="linkrow" id="linha-esqueci"><a href="#" id="esqueci">Esqueci a senha</a></p>
-    <p class="linkrow" id="linha-usar-link"><a href="#" id="usar-link">Entrar com link por e-mail</a></p>
-    <p class="linkrow" id="linha-voltar" hidden><a href="#" id="usar-senha">Voltar para entrar com senha</a></p>
+    <p class="err" id="loginerr"></p>
+    <p class="ok" id="loginok"></p>
+    <p class="linkrow" id="linha-esqueci" hidden><a href="#" id="esqueci">Esqueci a senha</a></p>
+    <p class="linkrow" id="linha-usar-link" hidden><a href="#" id="usar-link">Entrar com link por e-mail</a></p>
+    <p class="linkrow" id="linha-ir-senha"><a href="#" id="ir-senha">Entrar com senha</a></p>
+    <p class="linkrow" id="linha-voltar" hidden><a href="#" id="usar-senha">Voltar para o link</a></p>
     <p class="tempo" id="tempo"></p>
     <div id="expirado" hidden>
       <p class="err" style="text-align:center">Tempo de login esgotado.</p>
@@ -127,19 +134,59 @@ button.sec{background:transparent;border:1px solid var(--line);color:var(--ink);
   }
   var LINK_MIN = 5;
   var LINK_MS = LINK_MIN * 60 * 1000;
+  var SESSAO_DIAS = 30;
   var LINK_URL = "https://jonatasnapivosk.com.br/login/";
-  function setModoLink(on){
-    $("bloco-senha").style.display = on?"none":"";
-    $("btn-entrar").style.display = on?"none":"";
-    $("btn-link").hidden = !on;
+  function novoToken(){
+    var c="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",s="";
+    try{
+      var a=new Uint8Array(24);crypto.getRandomValues(a);
+      for(var i=0;i<a.length;i++)s+=c[a[i]%c.length];
+    }catch(e){
+      for(var j=0;j<24;j++)s+=c[Math.floor(Math.random()*c.length)];
+    }
+    return s;
+  }
+  function lerLink(){
+    try{return JSON.parse(localStorage.getItem("loginLink")||"null");}catch(e){return null;}
+  }
+  function guardarLink(tok){
+    try{localStorage.setItem("loginLink",JSON.stringify({token:tok,exp:Date.now()+LINK_MS}));}catch(e){}
+  }
+  function limparLink(){try{localStorage.removeItem("loginLink");}catch(e){}}
+  function temSessao(){
+    try{
+      var s=JSON.parse(localStorage.getItem("sessaoLogin")||"null");
+      return !!(s&&s.exp&&s.exp>Date.now());
+    }catch(e){return false;}
+  }
+  function guardarSessao(){
+    try{localStorage.setItem("sessaoLogin",JSON.stringify({exp:Date.now()+SESSAO_DIAS*24*60*60*1000}));}catch(e){}
+  }
+  function gerarLink(){
+    var tok=novoToken();
+    guardarLink(tok);
+    $("link-entrar").href=location.origin+location.pathname+"?t="+encodeURIComponent(tok);
+    return tok;
+  }
+  var estado="link";
+  function mostrarEstado(est){
+    estado=est;
+    $("bloco-link").style.display = est==="link"?"":"none";
+    $("loginform").hidden = est==="link";
+    $("bloco-senha").style.display = (est==="senha")?"":"none";
+    $("btn-entrar").style.display = (est==="senha")?"":"none";
+    $("btn-link").hidden = est!=="email";
     $("btn-confirmar").hidden = true;
-    $("linha-esqueci").style.display = on?"none":"";
-    $("linha-usar-link").style.display = on?"none":"";
-    $("linha-voltar").hidden = !on;
+    $("linha-esqueci").style.display = est==="senha"?"":"none";
+    $("linha-usar-link").style.display = est==="senha"?"":"none";
+    $("linha-ir-senha").style.display = est==="link"?"":"none";
+    $("linha-voltar").hidden = est==="link";
+    $("usar-senha").textContent = est==="email" ? "Voltar para entrar com senha" : "Voltar para o link";
     $("loginerr").textContent="";$("loginok").textContent="";
   }
-  $("usar-link").addEventListener("click",function(e){e.preventDefault();setModoLink(true);});
-  $("usar-senha").addEventListener("click",function(e){e.preventDefault();setModoLink(false);});
+  $("ir-senha").addEventListener("click",function(e){e.preventDefault();mostrarEstado("senha");});
+  $("usar-link").addEventListener("click",function(e){e.preventDefault();mostrarEstado("email");});
+  $("usar-senha").addEventListener("click",function(e){e.preventDefault();mostrarEstado(estado==="email"?"senha":"link");});
   $("btn-link").addEventListener("click",function(){
     var em=mapEmail($("email").value);
     if(em===null){$("loginerr").textContent="Usuário não encontrado.";$("loginok").textContent="";return;}
@@ -201,7 +248,7 @@ button.sec{background:transparent;border:1px solid var(--line);color:var(--ink);
   function fmtTempo(ms){
     var s = Math.max(0, Math.ceil(ms/1000));
     var m = Math.floor(s/60); var r = s%60;
-    return "Expira em " + m + ":" + (r<10?"0":"") + r;
+    return "O link expira em " + m + ":" + (r<10?"0":"") + r;
   }
   var inicio = Date.now();
   tempoEl.textContent = fmtTempo(LIMITE_MS);
@@ -217,33 +264,58 @@ button.sec{background:transparent;border:1px solid var(--line);color:var(--ink);
     try{
       $("email").disabled = true; $("senha").disabled = true; $("btn-entrar").disabled = true;
       $("btn-link").disabled = true; $("btn-confirmar").disabled = true;
+      $("link-entrar").style.pointerEvents = "none"; $("link-entrar").style.opacity = ".5";
       $("esqueci").style.pointerEvents = "none"; $("esqueci").style.opacity = ".5";
       $("usar-link").style.pointerEvents = "none"; $("usar-link").style.opacity = ".5";
+      $("ir-senha").style.pointerEvents = "none"; $("ir-senha").style.opacity = ".5";
       $("usar-senha").style.pointerEvents = "none"; $("usar-senha").style.opacity = ".5";
       $("loginform").style.display = "none";
+      $("bloco-link").style.display = "none";
       tempoEl.textContent = "";
       $("expirado").hidden = false;
     }catch(e){}
   }
   var timerExpira = setTimeout(expirarLogin, LIMITE_MS);
   $("btn-recarregar").addEventListener("click", function(){ location.reload(); });
-  try{
-    if(firebase.auth().isSignInWithEmailLink(location.href)){
-      var dados=null;
-      try{dados=JSON.parse(localStorage.getItem("linkLogin")||"null");}catch(e){}
-      if(dados&&dados.sentAt&&Date.now()-dados.sentAt>LINK_MS){
-        try{localStorage.removeItem("linkLogin");}catch(e){}
-        $("loginerr").textContent="Este link expirou. Peça um novo link de login.";
-      }else if(dados&&dados.email){
-        concluirLink(dados.email);
+  if(temSessao()){
+    clearTimeout(timerExpira);clearInterval(ivTempo);
+    location.replace(NEXT);
+  }else{
+    var params=new URLSearchParams(location.search);
+    var tokParam=params.get("t");
+    if(tokParam){
+      var salvo=lerLink();
+      if(salvo&&salvo.token===tokParam&&salvo.exp>Date.now()){
+        limparLink();
+        guardarSessao();
+        clearTimeout(timerExpira);clearInterval(ivTempo);
+        location.replace(NEXT);
       }else{
-        setModoLink(true);
-        $("btn-link").hidden = true;
-        $("btn-confirmar").hidden = false;
-        $("loginok").textContent="Digite o e-mail que recebeu o link e toque em Confirmar e entrar.";
+        $("loginerr").textContent="Este link expirou ou já foi usado. Toque em Entrar para gerar um novo.";
+        gerarLink();
       }
+    }else{
+      gerarLink();
     }
-  }catch(e){}
+    try{
+      if(firebase.auth().isSignInWithEmailLink(location.href)){
+        var dados=null;
+        try{dados=JSON.parse(localStorage.getItem("linkLogin")||"null");}catch(e){}
+        if(dados&&dados.sentAt&&Date.now()-dados.sentAt>LINK_MS){
+          try{localStorage.removeItem("linkLogin");}catch(e){}
+          mostrarEstado("email");
+          $("loginerr").textContent="Este link expirou. Peça um novo link de login.";
+        }else if(dados&&dados.email){
+          concluirLink(dados.email);
+        }else{
+          mostrarEstado("email");
+          $("btn-link").hidden = true;
+          $("btn-confirmar").hidden = false;
+          $("loginok").textContent="Digite o e-mail que recebeu o link e toque em Confirmar e entrar.";
+        }
+      }
+    }catch(e){}
+  }
   firebase.auth().onAuthStateChanged(function(user){
     if(user&&user.email===OWNER){clearTimeout(timerExpira);clearInterval(ivTempo);location.replace(NEXT);}
   });
