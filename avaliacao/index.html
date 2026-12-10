@@ -131,8 +131,8 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
 
 html{background:var(--bg)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1000px 520px at 50% -12%,#0d1b2a 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#111028 0%,transparent 60%),var(--bg)}
-header{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--edge2);border-radius:18px;background:linear-gradient(180deg,#121d2b,#0d1520);box-shadow:0 1px 0 #ffffff0d inset,0 10px 30px -12px #000c}.logo{width:44px;height:44px;flex:none}
-header+.panel>p{margin:0;color:var(--muted);font-size:.78rem}
+header{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--edge2);border-radius:18px;background:linear-gradient(180deg,#121d2b,#0d1520);box-shadow:0 1px 0 #ffffff0d inset,0 10px 30px -12px #000c}.logo{width:44px;height:44px;flex:none}
+header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
 </style>
 </head>
 <body>
@@ -140,11 +140,8 @@ header+.panel>p{margin:0;color:var(--muted);font-size:.78rem}
   <div class="top"><a class="back" href="/">← Teste de velocidade</a></div>
   <header>
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f1722"/><path d="M12 42a20 20 0 0 1 40 0" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/><path d="M32 42 42 26" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="42" r="5" fill="#fff"/></svg>
-    <h1>Avalie o site</h1>
+    <div><h1>Avalie o site</h1><p><span class="livetitle"><span class="livedot" aria-hidden="true"></span>Ao Vivo</span> · Conte o que achou do teste de velocidade. Avalie os 4 itens abaixo, de 1 a 5 estrelas. Sua avaliação é anônima e entra na soma total abaixo. Cada voto tem um ID único para pesquisa.</p></div>
   </header>
-  <div class="panel">
-    <p><span class="livetitle"><span class="livedot" aria-hidden="true"></span>Ao Vivo</span> · Conte o que achou do teste de velocidade. Avalie os 4 itens abaixo, de 1 a 5 estrelas. Sua avaliação é anônima e entra na soma total abaixo. Cada voto tem um ID único para pesquisa.</p>
-  </div>
 
   <section class="panel">
     <h2>Sua avaliação</h2>
