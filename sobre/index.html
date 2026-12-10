@@ -15,7 +15,7 @@
 <title>Sobre — jonatasnapivosk.com.br</title>
 <meta name="description" content="Sobre o jonatasnapivosk.com.br: uma plataforma independente de medição de velocidade de internet, comparação de provedores e pesquisa de redes.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/sobre/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU=' 'sha256-VVoYhTcCiJuDzluYqcqL2lxVEDw6h9ESOCydNhIk2h4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--c:var(--dl);box-sizing:border-box}
 *{box-sizing:border-box}
@@ -165,7 +165,21 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
   <section class="panel">
     <h2>O que é</h2>
-    <p>Este é um projeto pessoal e independente de medição de velocidade de internet. Ele foi criado para que qualquer pessoa consiga medir a sua conexão e comparar a qualidade das operadoras com base em medições reais, feitas por quem usa o site.</p>
+    <p>O Teste de Velocidade é uma plataforma independente de medição e pesquisa de redes. Ela foi criada para que qualquer pessoa consiga medir a sua conexão e comparar a qualidade das operadoras com base em medições reais, feitas por quem usa o site.</p>
+  </section>
+
+  <section class="panel">
+    <h2>A plataforma em números</h2>
+    <p class="sub">Dados ao vivo das medições realizadas no site</p>
+    <div class="grid">
+      <div class="stat"><span>Medições acumuladas</span><b id="n-total">–</b><i id="n-total-d">Carregando…</i></div>
+      <div class="stat"><span>Países alcançados</span><b id="n-paises">–</b><i>Países com ao menos uma medição</i></div>
+      <div class="stat"><span>Última atualização</span><b id="n-ultima">–</b><i>Data do teste mais recente</i></div>
+      <div class="stat"><span>Confiabilidade estatística</span><b id="n-conf">–</b><i>Conclusões por grupo precisam de ao menos 5 amostras. A amostra ainda não representa o país.</i></div>
+    </div>
+    <p class="sub" style="margin-top:14px">Amostras por operadora</p>
+    <div id="n-ops"><p class="note">Carregando…</p></div>
+    <p class="note"><a href="/provedores/">Ver todas as operadoras →</a></p>
   </section>
 
   <section class="panel">
@@ -201,6 +215,99 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 (function(){var CFG={apiKey:"AIzaSyBf4xTjuJfo4kbbiScZoWvfaPEn54I0yoU",authDomain:"monitor-site-d5110.firebaseapp.com",databaseURL:"https://monitor-site-d5110-default-rtdb.firebaseio.com",projectId:"monitor-site-d5110",storageBucket:"monitor-site-d5110.firebasestorage.app",messagingSenderId:"376957048502",appId:"1:376957048502:web:35b17dcb576faa4e6a7817"};try{if(!firebase.apps.length)firebase.initializeApp(CFG);}catch(e){return;}function registrar(d){if(!d||!d.ip||!/^(\d{1,3}\.){3}\d{1,3}$/.test(d.ip))return;try{var u=firebase.auth().currentUser;if(!u)return;var chave=Date.now().toString(36)+Math.random().toString(36).slice(2,8);var atualizacao={};atualizacao["private/visits/"+chave]={ip:d.ip,country:(d.country_code||"?").slice(0,2),time:new Date().toISOString()};atualizacao["internal/writers/"+u.uid+"/last"]=firebase.database.ServerValue.TIMESTAMP;firebase.database().ref().update(atualizacao).catch(function(){});}catch(e){}}function pronto(){try{window.dispatchEvent(new Event("fb-ready"))}catch(e){}return fetch("https://ipapi.co/json/").then(function(r){return r.json();}).then(registrar).catch(function(){});}function entrar(){return firebase.auth().signInAnonymously().then(function(c){var u=(c&&c.user)||firebase.auth().currentUser;if(!u)throw new Error("x");return u.getIdToken(true).then(function(){return u;});}).catch(function(){return firebase.auth().signOut().then(function(){return firebase.auth().signInAnonymously();}).then(function(c){return (c&&c.user)||firebase.auth().currentUser;});});}function tentar(n){entrar().then(pronto).catch(function(){if(n<3)setTimeout(function(){tentar(n+1)},5000*n);});}try{tentar(1);}catch(e){}})();
+</script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var fmtInt=function(v){return Number(v).toLocaleString("pt-BR");};
+  var esc=function(s){return String(s).replace(/[&<>\"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
+  var safeTxt=function(s){return String(s||"").replace(/[^A-Za-z0-9 .\-à-úÀ-Ú]/g,"").slice(0,40);};
+  var safeCC=function(s){return String(s||"").replace(/[^A-Z]/g,"").slice(0,2);};
+  function friendlyISP(o){
+    if(!o)return o;
+    var u=String(o).toUpperCase();
+    if(u.indexOf("TELEF")>=0||u.indexOf("VIVO")>=0)return"Vivo";
+    if(u.indexOf("BRISANET")>=0)return"Brisanet";
+    if(u.indexOf("UNIFIQUE")>=0)return"Unifique";
+    if(u.indexOf("COPEL")>=0)return"Copel";
+    if(u.indexOf("DESKTOP")>=0)return"Desktop";
+    if(u.indexOf("VERO")>=0)return"Vero";
+    if(u.indexOf("SKY")>=0)return"Sky";
+    if(u.indexOf("SURF")>=0)return"Surf";
+    if(u.indexOf("DATORA")>=0)return"Datora";
+    if(u.indexOf("AMERICANET")>=0)return"Americanet";
+    if(u.indexOf("MHNET")>=0)return"Mhnet";
+    if(u.indexOf("ALGAR")>=0)return"Algar";
+    if(u.indexOf("CLARO")>=0||u.indexOf("NEXTEL")>=0||u.indexOf("EMBRATEL")>=0||u.indexOf("NET SERV")>=0)return"Claro";
+    if(u.indexOf("TIM")>=0)return"TIM";
+    if(u.indexOf("OI S.A")>=0||u.indexOf("OI MOVEL")>=0||u.indexOf("OI MÓVEL")>=0||u.indexOf("BRASIL TELECOM")>=0||u.indexOf("TELEMAR")>=0)return"Oi";
+    if(u.indexOf("CLOUDFLARE")>=0)return"Cloudflare";
+    return o;
+  }
+  function shortName(name){
+    if(!name)return name;
+    var n=name.replace(/\s*\b(LTDA\.?|ME|EPP|S\.?A\.?|TECNOLOGIA|TELECOM|TELECOMUNICACOES|TELECOMUNICAÇÕES|SERVICOS|SERVIÇOS|INTERNET)\b/gi,"").replace(/\s+/g," ").trim();
+    if(!n)n=name;
+    if(n===n.toUpperCase())n=n.toLowerCase().replace(/\b\w/g,function(c){return c.toUpperCase();});
+    return n;
+  }
+  var loaded=false,fbReady=false,restTimer=null;
+  function render(list){
+    loaded=true;
+    var total=list.length;
+    $("n-total").textContent=fmtInt(total);
+    $("n-total-d").textContent="Testes registrados no histórico público";
+    var paises={},maxAt=0,ops={};
+    list.forEach(function(r){
+      if(r.cc)paises[r.cc]=1;
+      if(r.at&&r.at>maxAt)maxAt=r.at;
+      var name=shortName(friendlyISP(r.isp||""))||"Não identificado";
+      var key=name.toUpperCase();
+      if(!ops[key])ops[key]={name:name,n:0};
+      ops[key].n++;
+    });
+    $("n-paises").textContent=fmtInt(Object.keys(paises).length);
+    $("n-ultima").textContent=maxAt?new Date(maxAt).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}):"–";
+    $("n-conf").textContent=total<100?"Amostra inicial":total<1000?"Amostra em crescimento":"Amostra robusta";
+    var top=Object.keys(ops).map(function(k){return ops[k];}).sort(function(a,b){return b.n-a.n;}).slice(0,5);
+    var max=top.length?top[0].n:0;
+    $("n-ops").innerHTML=top.length?top.map(function(o){
+      var pct=max?Math.round(o.n/max*100):0;
+      var share=total?Math.round(o.n/total*100):0;
+      return '<div class="row"><div class="nm">'+esc(o.name)+'<small>'+share+'% das medições</small></div><div class="track"><div class="fill" style="width:'+pct+'%"></div><span class="val">'+fmtInt(o.n)+'</span></div></div>';
+    }).join(""):'<p class="note">Ainda não há medições registradas.</p>';
+  }
+  function aplicar(v){
+    if(!v){render([]);return;}
+    var list=Object.keys(v).map(function(k){return v[k];});
+    list.sort(function(a,b){return (b.at||0)-(a.at||0);});
+    render(list.filter(function(r){return r&&isFinite(+r.d)&&isFinite(+r.u)&&isFinite(+r.p)&&r.at>0;}).map(function(r){return {at:+r.at||0,cc:safeCC(r.cc),isp:safeTxt(r.isp)};}).slice(0,1000));
+  }
+  function loadRest(){
+    fetch("https://monitor-site-d5110-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=1000")
+      .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})
+      .then(function(v){aplicar(v);})
+      .catch(function(){if(!loaded)$("n-total-d").textContent="Não foi possível carregar os números. Recarregue a página.";});
+  }
+  function startRestPoll(){if(restTimer)return;restTimer=setInterval(function(){if(!fbReady)loadRest();},10000);}
+  function stopRestPoll(){if(restTimer){clearInterval(restTimer);restTimer=null;}}
+  var globalOk=false;
+  function loadGlobal(){
+    if(globalOk)return;globalOk=true;
+    try{
+      var ref=firebase.database().ref("public/history").orderByChild("at").limitToLast(1000);
+      ref.once("value").then(function(snap){aplicar(snap.val());}).catch(function(){});
+      ref.on("value",function(snap){aplicar(snap.val());});
+    }catch(e){}
+  }
+  function boot(){if(fbReady)return;fbReady=true;stopRestPoll();loadGlobal();}
+  window.addEventListener("fb-ready",boot);
+  try{
+    if(firebase.auth&&firebase.auth().currentUser)boot();
+    else if(firebase.auth)firebase.auth().onAuthStateChanged(function(u){if(u)boot();});
+  }catch(e){}
+  setTimeout(function(){if(!loaded){loadRest();startRestPoll();}},10000);
+})();
 </script>
 <script src="/footer.js"></script>
 </body>
