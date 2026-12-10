@@ -14,7 +14,7 @@
 <title>Medições — jonatasnapivosk.com.br</title>
 <meta name="description" content="Histórico de medições de velocidade já feitas no site, em tempo real.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/medicoes/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-PFLqZcD96tn5bDtengGGnHGbOIzHlGVj8mecTdz6kMQ=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-3NcPbFB6DcmNrtPUZld2BDGc6BYgaMWjUvGrNNOYmnA=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--edge:#1c2a3a;--edge2:#142030}
 *{box-sizing:border-box}
@@ -77,6 +77,12 @@ html{background:var(--bg)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1000px 520px at 50% -12%,#0d1b2a 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#111028 0%,transparent 60%),var(--bg)}
 header{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--edge2);border-radius:18px;background:linear-gradient(180deg,#121d2b,#0d1520);box-shadow:0 1px 0 #ffffff0d inset,0 10px 30px -12px #000c}.logo{width:44px;height:44px;flex:none}
 header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
+.sk{display:block;border-radius:6px;background:linear-gradient(100deg,#1a2635 40%,#24344a 50%,#1a2635 60%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.hist li.skrow span{display:block}
+.hist li.skrow span::before{display:none}
+@media (max-width:599px){.hist li.skrow{grid-template-columns:1fr 1fr;gap:6px 14px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}}
 </style>
 </head>
 <body>
@@ -154,11 +160,18 @@ function loadGlobal(){
     setInterval(function(){ref.once("value").then(function(snap){aplicarGlobal(snap.val());}).catch(function(){});},5000);
   }catch(e){}
 }
+function skelHist(){
+  var w=[78,58,58,46,38,72,62,58],s="";
+  for(var i=0;i<3;i++){
+    s+='<li class="skrow" aria-hidden="true">'+w.map(function(x){return '<span class="sk" style="width:'+x+'%;height:13px"></span>'}).join("")+"</li>";
+  }
+  return s;
+}
 function renderHist(){
   const el=$("hist");
   const ct=$("count");if(ct)ct.textContent=hist.length?hist.length+" testes":"";
   if(!hist.length){
-    if(histState==="loading"){el.innerHTML='<li class="empty" style="display:block">Carregando histórico…</li>';}
+    if(histState==="loading"){el.innerHTML=skelHist();}
     else if(histState==="erro"){el.innerHTML='<li class="empty" style="display:block">Não consegui carregar o histórico. <button id="histretry" type="button">Tentar novamente</button></li>';const b=$("histretry");if(b)b.onclick=function(){histState="loading";renderHist();loadHistRest();};}
     else{el.innerHTML='<li class="empty" style="display:block">Nenhum teste ainda.</li>';}
     return;

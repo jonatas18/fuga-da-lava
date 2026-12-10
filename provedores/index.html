@@ -14,7 +14,7 @@
 <title>Provedores — jonatasnapivosk.com.br</title>
 <meta name="description" content="Comparativo de provedores de internet com base nas medições reais feitas no site: download, upload, ping, jitter e ranking transparente.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/provedores/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-+5iTOeAqN7QB9YdZONzGgirSOPT8TkBP0YLdqsCYMsw=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-CYnPZ89VhttXYT9cmMDYtPehFuLFhsNqPyfuf98wPbM=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--c:var(--dl);box-sizing:border-box}
 *{box-sizing:border-box}
@@ -152,6 +152,12 @@ html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
 
 html{background:var(--bg)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1000px 520px at 50% -12%,#0d1b2a 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#111028 0%,transparent 60%),var(--bg)}
+.sk{display:block;border-radius:6px;background:linear-gradient(100deg,#1a2635 40%,#24344a 50%,#1a2635 60%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.hist li.skrow span{display:block}
+.hist li.skrow span::before{display:none}
+@media (max-width:599px){.hist li.skrow{grid-template-columns:1fr 1fr;gap:6px 14px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}}
 </style>
 </head>
 <body>
@@ -367,6 +373,12 @@ const f=(v,m)=>m==="p"?Math.round(v):(v>=10?Math.round(v):v.toFixed(1)).toString
 const dtFmt=t=>new Date(t).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
 const dFmt=t=>new Date(t).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"});
 function stat(lbl,val,unit,sub,c){return `<div class="stat" style="--c:${c}"><span>${lbl}</span><b>${val} <small>${unit}</small></b><i>${sub}</i></div>`}
+function skelStat(){return '<div class="stat"><span class="sk" style="width:58%;height:12px"></span><b class="sk" style="width:42%;height:22px;margin-top:8px"></b><i class="sk" style="width:48%;height:10px;margin-top:8px"></i></div>';}
+function skelStats(n){var s="";for(var i=0;i<n;i++)s+=skelStat();return s;}
+function skelRows(){var nw=[72,54,88,63,47],fw=[78,56,88,64,42],s="";for(var i=0;i<5;i++){s+='<div class="row"><div class="nm"><span class="sk" style="width:'+nw[i]+'%;height:12px"></span><span class="sk" style="width:40%;height:10px;margin-top:6px"></span></div><div class="track"><div class="sk" style="width:'+fw[i]+'%;height:100%;border-radius:12px"></div></div></div>';}return s;}
+function skelEvo(){var h=[62,88,48,104,74,96,58,110,82,66,92,54,78,100],s="";for(var i=0;i<14;i++){s+='<div class="evo-day"><div class="evo-bars"><div class="sk" style="width:22px;height:'+h[i]+'px;border-radius:6px 6px 0 0"></div><div class="sk" style="width:22px;height:'+Math.round(h[i]*0.6)+'px;border-radius:6px 6px 0 0"></div></div><span class="sk" style="width:30px;height:10px"></span></div>';}return s;}
+function skelTableRows(){var w=[60,85,45,70,70,55,55,40],s="";for(var i=0;i<5;i++){s+='<tr>'+w.map(function(x){return '<td><span class="sk" style="width:'+x+'%;height:13px"></span></td>'}).join("")+"</tr>";}return s;}
+function skelHistRows(){var w=[78,58,58,46,38,62,58],s="";for(var i=0;i<3;i++){s+='<li class="skrow" aria-hidden="true">'+w.map(function(x){return '<span class="sk" style="width:'+x+'%;height:13px"></span>'}).join("")+"</li>";}return s;}
 function periodFiltered(){
   if(!periodDays)return hist;
   var cut=Date.now()-periodDays*86400000;
@@ -386,7 +398,10 @@ function bestOf(key,hi){
   return rel.reduce(function(a,r){return (hi?r[key]>a[key]:r[key]<a[key])?r:a});
 }
 function renderIndicators(fh){
-  if(!DATA.length){$("stats").innerHTML="";$("periodLine").textContent="";return;}
+  if(!DATA.length){
+    if(histState==="loading"){$("stats").innerHTML=skelStats(6);$("periodLine").textContent="";return;}
+    $("stats").innerHTML="";$("periodLine").textContent="";return;
+  }
   var tot=fh.length;
   var avg=function(k){return fh.reduce(function(s,r){return s+r[k]},0)/fh.length};
   var last=Math.max.apply(null,fh.map(function(r){return r.at}));
@@ -421,8 +436,11 @@ function renderTable(){
   var bD=bestOf("avgD",true),bU=bestOf("avgU",true),bP=bestOf("avgP",false),bJ=bestOf("avgJ",false);
   var lead=DATA.filter(function(r){return r.reliable}).sort(function(a,b){return b.q-a.q})[0];
   if(!DATA.length){
-    $("tb").innerHTML="";
-    $("tableState").innerHTML='<p class="'+(histState==="loading"?"loading":"empty")+'">'+(histState==="loading"?"Carregando testes…":histState==="erro"?"Não consegui carregar os testes. Verifique sua conexão e recarregue a página.":(search.trim()?"Nenhuma operadora encontrada para “"+esc(search)+"”. Tente outro nome ou limpe os filtros.":"Nenhum teste neste período."))+'</p>';
+    if(histState==="loading"){$("tb").innerHTML=skelTableRows();$("tableState").innerHTML="";}
+    else{
+      $("tb").innerHTML="";
+      $("tableState").innerHTML='<p class="empty">'+(histState==="erro"?"Não consegui carregar os testes. Verifique sua conexão e recarregue a página.":(search.trim()?"Nenhuma operadora encontrada para “"+esc(search)+"”. Tente outro nome ou limpe os filtros.":"Nenhum teste neste período."))+'</p>';
+    }
   }else{
     $("tableState").innerHTML="";
     $("tb").innerHTML=slice.map(function(r){
@@ -446,7 +464,11 @@ function renderTable(){
 }
 function renderChart(){
   if(!DATA.length){
-    $("ct").textContent=histState==="loading"?"Carregando testes…":histState==="erro"?"Não consegui carregar os testes.":"Nenhum teste ainda.";
+    if(histState==="loading"){
+      $("ct").innerHTML='<span class="sk" style="width:55%;height:18px"></span>';
+      $("cs").textContent="";$("bars").innerHTML=skelRows();$("hint").textContent="";return;
+    }
+    $("ct").textContent=histState==="erro"?"Não consegui carregar os testes.":"Nenhum teste ainda.";
     $("cs").textContent="";$("bars").innerHTML="";$("hint").textContent="";return;
   }
   const m=M[cur],key=cur==="d"?"avgD":cur==="u"?"avgU":cur==="p"?"avgP":"avgJ";
@@ -473,6 +495,7 @@ function renderEvolution(fh){
   });
   var ks=Object.keys(days).sort();
   if(ks.length<2){
+    if(!DATA.length&&histState==="loading"){$("evo").innerHTML=skelEvo();$("evoHint").textContent="";return;}
     $("evo").innerHTML="";
     $("evoHint").textContent=ks.length===1?"Ainda há medições em apenas 1 dia. A evolução aparece quando houver medições em pelo menos 2 dias diferentes.":"Sem dados suficientes para mostrar a evolução.";
     return;
@@ -488,6 +511,15 @@ function renderEvolution(fh){
 }
 function renderDetail(focus){
   if(!DATA.length){
+    if(histState==="loading"){
+      $("dt").innerHTML='<span class="sk" style="width:45%;height:18px"></span>';
+      $("chips").innerHTML='<span class="sk" style="width:84px;height:36px;border-radius:99px"></span><span class="sk" style="width:110px;height:36px;border-radius:99px"></span><span class="sk" style="width:70px;height:36px;border-radius:99px"></span><span class="sk" style="width:96px;height:36px;border-radius:99px"></span>';
+      $("dstats").innerHTML=skelStats(6);
+      $("rng").innerHTML='<h3><span class="sk" style="width:60%;height:14px"></span></h3><div class="sk" style="width:100%;height:18px;border-radius:12px;margin-top:10px"></div>';
+      $("uses").innerHTML='<span class="sk" style="width:120px;height:30px;border-radius:99px"></span><span class="sk" style="width:140px;height:30px;border-radius:99px"></span><span class="sk" style="width:110px;height:30px;border-radius:99px"></span>';
+      $("optests").innerHTML=skelHistRows();
+      return;
+    }
     $("dt").textContent="";$("chips").innerHTML="";$("dstats").innerHTML="";$("rng").innerHTML="";$("uses").innerHTML="";$("optests").innerHTML="";return;
   }
   if(!sel||!DATA.some(function(r){return r.name===sel}))sel=DATA[0].name;
