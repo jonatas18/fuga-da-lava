@@ -22,10 +22,10 @@ body{background:transparent;color:var(--ink);font-family:"Segoe UI",system-ui,-a
 main{width:100%;max-width:860px;display:flex;flex-direction:column;gap:12px}
 a{color:var(--dl);text-decoration:none}
 a:hover{text-decoration:underline}
-header{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--edge2);border-radius:18px;background:linear-gradient(180deg,#121d2b,#0d1520);box-shadow:0 1px 0 #ffffff0d inset,0 10px 30px -12px #000c}
+header{display:block;padding:12px 14px;border:1px solid var(--edge2);border-radius:18px;background:linear-gradient(180deg,#121d2b,#0d1520);box-shadow:0 1px 0 #ffffff0d inset,0 10px 30px -12px #000c}.head-row{display:flex;align-items:flex-start;gap:12px}
 .logo{width:44px;height:44px;flex:none}
-h1{font-size:1.25rem;margin:0;letter-spacing:-.01em}
-header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
+h1{font-size:1.25rem;margin:0 0 8px;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted);font-size:.78rem}
 .top .back{color:var(--muted);font-size:.85rem}
 .top .back:hover{color:var(--ink)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;background:linear-gradient(180deg,#111c29,#0c141f) padding-box,linear-gradient(160deg,#243449,#18263a 50%,#1f3045) border-box;box-shadow:0 1px 0 #ffffff0d inset,0 14px 32px -16px #000d}
@@ -161,8 +161,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <a class="back" href="/">← Teste de velocidade</a>
   </div>
   <header>
-    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f1722"/><path d="M12 42a20 20 0 0 1 40 0" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/><path d="M32 42 42 26" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="42" r="5" fill="#fff"/></svg>
-    <div><h1>Provedores</h1><p><span class="livetitle"><span class="livedot" aria-hidden="true"></span>Ao Vivo</span> · Benchmark das operadoras de internet, medido pelos testes feitos no site</p></div>
+    <h1>Provedores</h1>
+    <div class="head-row">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f1722"/><path d="M12 42a20 20 0 0 1 40 0" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/><path d="M32 42 42 26" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="42" r="5" fill="#fff"/></svg>
+      <p><span class="livetitle"><span class="livedot" aria-hidden="true"></span>Ao Vivo</span> · Benchmark das operadoras de internet, medido pelos testes feitos no site</p>
+    </div>
   </header>
 
   <div class="grid" id="stats"></div>
