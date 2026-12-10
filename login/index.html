@@ -15,7 +15,7 @@
 <meta name="description" content="Entrar na área privada do site.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/login/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-pGYFFK3CEP8WQGmktnzgbagtCI8fKUhjxCAKIPuHWRQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-QFONF8jOXDbcQx49UUbtWzQ9R/mzuhv9/gxfSld3Ak4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ok:#34d399;--edge2:#142030}
 *{box-sizing:border-box}
@@ -130,7 +130,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       $("loginerr").textContent=msgErro(err&&err.code||"");
     });
   });
-  var LIMITE_MIN = 10;
+  var LIMITE_MIN = 5;
   var LIMITE_MS = LIMITE_MIN * 60 * 1000;
   var expirado = false;
   function expirarLogin(){
