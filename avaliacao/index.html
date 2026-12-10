@@ -15,7 +15,7 @@
 <meta name="claude:search" content="Página de avaliação com estrelas de 1 a 5 para quatro itens (velocidade, design, facilidade de uso e conteúdo), nota geral, média e distribuição das avaliações de todos os visitantes. Visual escuro, otimizado para celular na vertical.">
 <meta name="description" content="Avalie o teste de velocidade em 4 itens (Velocidade, Design, Facilidade de uso e Conteúdo) e veja a soma total das avaliações.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/avaliacao/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU=' 'sha256-/UIkWTTnnF5WlhfM9+GaykuD1VmlXnv9ecTRikJVeoc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU=' 'sha256-jLxQrRg8Wlsbf1xNH0eFhRrelPU3Jna5KjlRbF6vuFg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--edge:#1c2a3a;--edge2:#142030}
 *{box-sizing:border-box}
@@ -136,6 +136,16 @@ header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
 .sk{display:block;border-radius:6px;background:linear-gradient(100deg,#1a2635 40%,#24344a 50%,#1a2635 60%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
 @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.modal-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,8,14,.72);opacity:1;transition:opacity .2s ease}
+.modal-overlay[hidden]{display:none}
+.modal-card{width:100%;max-width:360px;text-align:center;background:linear-gradient(180deg,#111c29,#0c141f) padding-box,linear-gradient(160deg,#243449,#18263a 50%,#1f3045) border-box;border:1px solid transparent;border-radius:18px;padding:22px 18px;box-shadow:0 1px 0 #ffffff0d inset,0 14px 32px -16px #000d;transform:translateY(0);transition:transform .2s ease}
+.modal-icon{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:rgba(34,197,94,.15);color:#4ade80;font-size:2rem;font-weight:700;line-height:64px}
+.modal-card h2{font-size:1.2rem;margin:0 0 8px}
+.modal-card p{color:var(--muted);font-size:.92rem;line-height:1.55;margin:0 0 8px}
+.modal-card .modal-vid{font-size:.8rem;word-break:break-all}
+.modal-card .modal-vid b{color:var(--ink);font-weight:600}
+.modal-card .btn{margin-top:8px;min-width:140px}
+@media (prefers-reduced-motion:reduce){.modal-overlay,.modal-card{transition:none}}
 </style>
 </head>
 <body>
@@ -198,6 +208,15 @@ header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
     </nav>
     <p class="copy">© 2026 • Todos os direitos reservados.</p>
   </footer>
+  <div class="modal-overlay" id="thanksModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="thanksTitle">
+      <div class="modal-icon" aria-hidden="true">✓</div>
+      <h2 id="thanksTitle">Obrigado pela sua avaliação!</h2>
+      <p>Sua avaliação foi registrada e já entra na soma total.</p>
+      <p class="modal-vid" id="thanksVid"></p>
+      <button class="btn" id="thanksClose" type="button">Fechar</button>
+    </div>
+  </div>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -219,6 +238,9 @@ header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
   var msgEl=document.getElementById("amsg");
   var btnEl=document.getElementById("abtn");
   var vidEl=document.getElementById("vid");
+  var thanksModal=document.getElementById("thanksModal");
+  var thanksVid=document.getElementById("thanksVid");
+  var thanksClose=document.getElementById("thanksClose");
   // captcha simples (conta de matematica) para evitar votos de robos
   var capQ=document.getElementById("capq"),capIn=document.getElementById("capin"),capOkEl=document.getElementById("capok");
   var capAns=0,capOk=false;
@@ -357,6 +379,20 @@ header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
       vidEl.innerHTML='ID da sua avaliação: <b>'+myVoteId+'</b>';
     }).catch(function(){});
   }
+  function showThanks(){
+    thanksVid.innerHTML='ID da sua avaliação: <b>'+myVoteId+'</b>';
+    thanksModal.hidden=false;
+    document.body.style.overflow="hidden";
+    thanksClose.focus();
+  }
+  function closeThanks(){
+    thanksModal.hidden=true;
+    document.body.style.overflow="";
+    btnEl.focus();
+  }
+  thanksClose.addEventListener("click",closeThanks);
+  thanksModal.addEventListener("click",function(e){if(e.target===thanksModal)closeThanks();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!thanksModal.hidden)closeThanks();});
   btnEl.addEventListener("click",function(){
     var vals={},missing=[];
     ASPECTS.forEach(function(a){
@@ -381,6 +417,7 @@ header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
       msgEl.classList.remove("err");
       vidEl.innerHTML='ID da sua avaliação: <b>'+myVoteId+'</b>';
       newCaptcha();
+      showThanks();
     }
     function failVote(){
       if(done)return;done=true;
