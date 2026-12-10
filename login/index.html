@@ -15,7 +15,7 @@
 <meta name="description" content="Entrar na área privada do site.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/login/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-EIHwTiwyNM6Ht3O5K5LHie2ts8kbC1NKfz2Ayh84cF4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-pGYFFK3CEP8WQGmktnzgbagtCI8fKUhjxCAKIPuHWRQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ok:#34d399;--edge2:#142030}
 *{box-sizing:border-box}
@@ -64,6 +64,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       <button id="btn-entrar" type="submit">Entrar</button>
     </form>
     <p class="linkrow"><a href="#" id="esqueci">Esqueci a senha</a></p>
+    <div id="expirado" hidden>
+      <p class="err" style="text-align:center">Tempo de login esgotado.</p>
+      <p class="note" style="text-align:center">Por segurança, recarregue a página para entrar.</p>
+      <button id="btn-recarregar" type="button" style="margin-top:12px">Recarregar página</button>
+    </div>
   </section>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -125,8 +130,22 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       $("loginerr").textContent=msgErro(err&&err.code||"");
     });
   });
+  var LIMITE_MIN = 10;
+  var LIMITE_MS = LIMITE_MIN * 60 * 1000;
+  var expirado = false;
+  function expirarLogin(){
+    if(expirado)return; expirado = true;
+    try{
+      $("email").disabled = true; $("senha").disabled = true; $("btn-entrar").disabled = true;
+      $("esqueci").style.pointerEvents = "none"; $("esqueci").style.opacity = ".5";
+      $("loginform").style.display = "none";
+      $("expirado").hidden = false;
+    }catch(e){}
+  }
+  var timerExpira = setTimeout(expirarLogin, LIMITE_MS);
+  $("btn-recarregar").addEventListener("click", function(){ location.reload(); });
   firebase.auth().onAuthStateChanged(function(user){
-    if(user&&user.email===OWNER){location.replace(NEXT);}
+    if(user&&user.email===OWNER){clearTimeout(timerExpira);location.replace(NEXT);}
   });
 })();
 </script>
