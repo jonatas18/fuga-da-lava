@@ -211,16 +211,16 @@ header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
     </nav>
     <p class="copy">© 2026 • Todos os direitos reservados.</p>
   </footer>
-  <div class="modal-overlay" id="thanksModal" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="thanksTitle">
-      <div class="modal-icon" aria-hidden="true">✓</div>
-      <h2 id="thanksTitle">Obrigado pela sua avaliação!</h2>
-      <p>Sua avaliação foi registrada e já entra na soma total.</p>
-      <p class="modal-vid" id="thanksVid"></p>
-      <button class="btn" id="thanksClose" type="button">Fechar</button>
-    </div>
-  </div>
 </main>
+<div class="modal-overlay" id="thanksModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="thanksTitle">
+    <div class="modal-icon" aria-hidden="true">✓</div>
+    <h2 id="thanksTitle">Obrigado pela sua avaliação!</h2>
+    <p>Sua avaliação foi registrada e já entra na soma total.</p>
+    <p class="modal-vid" id="thanksVid"></p>
+    <button class="btn" id="thanksClose" type="button">Fechar</button>
+  </div>
+</div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>

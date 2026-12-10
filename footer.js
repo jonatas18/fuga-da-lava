@@ -56,6 +56,16 @@
       if(!el||el.__faded)return;
       el.__faded=true;
       el.classList.add("fade-load");
+      // O fill "both" da animação deixa o transform:translateY(0) aplicado
+      // para sempre; qualquer transform (mesmo 0) faz o elemento virar o
+      // bloco de contenção dos descendentes position:fixed, o que quebra a
+      // centralização de modais dentro dele. Remove a classe quando a
+      // animação termina: o estado natural (opacidade 1, sem transform) é
+      // idêntico ao estado final da animação, então nada muda no visual.
+      el.addEventListener("animationend",function h(){
+        el.removeEventListener("animationend",h);
+        el.classList.remove("fade-load");
+      });
     }
     function fadeMain(){
       var m=document.querySelector("main");
