@@ -16,7 +16,7 @@
 <title>Estatísticas — jonatasnapivosk.com.br</title>
 <meta name="description" content="Estatísticas gerais da plataforma: total de medições, médias de download, upload e ping, operadoras, países e evolução diária, tudo com dados reais.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/estatisticas/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-kWJ/rLOvYcQbNkpQbVTH9J57vJwlu8TyYDEibdjR9Js=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-W5tBHkIlolxYCgmXSEwJOkdAkuF0d72oG9FdW8DhPgA=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="stylesheet" href="/loading.css">
 <script src="/loading.js"></script>
 <style>
@@ -116,10 +116,15 @@ details.method p,details.method li{color:var(--muted);font-size:.8rem;line-heigh
 details.method ul{margin:4px 0;padding-left:18px}
 .steps{display:flex;gap:5px;padding:5px;border:1px solid var(--edge);border-radius:14px;background:#0b121b}
 .step{flex:1;min-height:44px;padding:8px 6px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font:inherit;font-size:.85rem;text-align:center;cursor:pointer;transition:.2s}
+.btn{transition:transform .12s ease}
+.btn:active,.step:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){.btn,.step{transition:none}.btn:active,.step:active{transform:none}}
 .step[aria-pressed=true]{color:var(--ink);border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
 .step:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums;min-width:560px}
+#mapa-tabEstados tr.extra{display:none}
+#mapa-tabEstados.expandido tr.extra{display:revert}
 th,td{text-align:right;padding:7px 6px;border-top:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
 th{color:var(--muted);font-size:.72rem;font-weight:400;border-top:0}
@@ -322,6 +327,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
         <tbody id="mapa-tbEstados"></tbody>
       </table>
     </div>
+    <button class="btn" id="mapa-verTodos" type="button" style="margin-top:12px" hidden>Ver todos os 27 estados</button>
     <div id="mapa-tabState"></div>
   </section>
 
@@ -737,6 +743,8 @@ function mapaRenderDetalhe(){
 }
 function mapaRenderTabela(){
   if(!hist.length){
+    $("mapa-verTodos").hidden=true;
+    $("mapa-tabEstados").classList.remove("expandido");
     if(histState==="loading"){
       $("mapa-tbEstados").innerHTML='<tr><td colspan="7"><span class="sk" style="width:70%;height:13px"></span></td></tr><tr><td colspan="7"><span class="sk" style="width:55%;height:13px"></span></td></tr><tr><td colspan="7"><span class="sk" style="width:62%;height:13px"></span></td></tr>';
       $("mapa-tabState").innerHTML="";return;
@@ -756,10 +764,13 @@ function mapaRenderTabela(){
     if((b.g?b.g.n:0)===0)return -1;
     return b.g.avgD-a.g.avgD;
   });
+  var comDados=rows.filter(function(r){return r.g&&r.g.n>0});
+  var semDados=rows.length-comDados.length;
   $("mapa-tbEstados").innerHTML=rows.map(function(r){
     var g=r.g;
+    var extra=(g&&g.n>0)?"":' class="extra"';
     var status=!g?'<span class="badge">sem dados</span>':(g.n>=MIN_ESTADO?'<span class="badge lead">confiável</span>':'<span class="badge warn">amostra insuficiente</span>');
-    return '<tr data-uf="'+r.uf+'" style="cursor:pointer">'+
+    return '<tr data-uf="'+r.uf+'"'+extra+' style="cursor:pointer">'+
       '<td data-label="Estado">'+esc(r.nome)+' ('+r.uf+')</td>'+
       '<td data-label="Testes">'+(g?g.n.toLocaleString("pt-BR"):"0")+'</td>'+
       '<td data-label="Download">'+(g?f(g.avgD,"d")+" Mbps":"–")+'</td>'+
@@ -768,6 +779,14 @@ function mapaRenderTabela(){
       '<td data-label="Jitter">'+(g&&g.avgJ?f(g.avgJ,"p")+" ms":"–")+'</td>'+
       '<td data-label="Status">'+status+'</td></tr>';
   }).join("");
+  var bt=$("mapa-verTodos");
+  if(semDados>0){
+    bt.hidden=false;
+  }else{
+    bt.hidden=true;
+    $("mapa-tabEstados").classList.remove("expandido");
+    bt.textContent="Ver todos os 27 estados";
+  }
 }
 function mapaRefresh(fh){
   mapaBYUF={};mapaBYREG={};
@@ -803,6 +822,11 @@ function refresh(){
 $("period").addEventListener("change",function(){periodDays=+this.value;refresh();});
 $("clearFilters").addEventListener("click",function(){$("period").value="0";periodDays=0;refresh();});
 document.querySelectorAll("#mapaSteps .step").forEach(b=>b.onclick=()=>{mapaCur=b.dataset.m;mapaRenderMapa();});
+$("mapa-verTodos").addEventListener("click",function(){
+  var t=$("mapa-tabEstados");
+  var exp=t.classList.toggle("expandido");
+  this.textContent=exp?"Mostrar menos":"Ver todos os 27 estados";
+});
 document.querySelectorAll("#obsOpsSteps .step").forEach(b=>b.onclick=()=>{obsOpsCur=b.dataset.m;obsRenderOperadoras(periodFiltered());});
 document.querySelector(".brmap").addEventListener("click",function(e){
   var p=e.target.closest("path");if(!p)return;
