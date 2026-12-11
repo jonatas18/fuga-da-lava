@@ -16,7 +16,7 @@
 <title>Medições — jonatasnapivosk.com.br</title>
 <meta name="description" content="Histórico de medições de velocidade já feitas no site, em tempo real.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/medicoes/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-i9U5Q8tPwvs8OMXTHUzDO/4U9s6dZs284Fxh9JoUwms=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-YwcABqFTzfxZFEC8SXETM2B7SdGiFC60yRHlWmTGo5o=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="stylesheet" href="/loading.css">
 <script src="/loading.js"></script>
 <style>
@@ -226,7 +226,7 @@ function loadHistRest(){
 var restTimer=null;
 function startRestPoll(){if(restTimer)return;restTimer=setInterval(function(){if(!fbReady)loadHistRest();},10000);}
 function stopRestPoll(){if(restTimer){clearInterval(restTimer);restTimer=null;}}
-setTimeout(function(){if(!hist.length&&histState==="loading"){loadHistRest();startRestPoll();}},10000);
+setTimeout(function(){if(!hist.length&&histState==="loading"){loadHistRest();startRestPoll();}},3000);
 var globalOk=false;
 function loadGlobal(){
   if(globalOk)return;globalOk=true;

@@ -17,7 +17,7 @@
 <meta name="claude:search" content="Página de avaliação com estrelas de 1 a 5 para quatro itens (velocidade, design, facilidade de uso e conteúdo), nota geral, média e distribuição das avaliações de todos os visitantes. Visual escuro, otimizado para celular na vertical.">
 <meta name="description" content="Avalie o teste de velocidade em 4 itens (Velocidade, Design, Facilidade de uso e Conteúdo) e veja a soma total das avaliações.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/avaliacao/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU=' 'sha256-PvL7A5NvJ7uBt9CmL2vsnLfMo6mlJ12JVM4tHHf6DN8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU=' 'sha256-4WZfMuJK3scph5LtgDRD23Dh9SnQBQ9slWHgG1LS+4A='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="stylesheet" href="/loading.css">
 <script src="/loading.js"></script>
 <style>
@@ -353,7 +353,7 @@ input::placeholder{color:var(--muted);opacity:1}
       var v=snap.val()||{},list=Object.keys(v).map(function(k){return v[k];});
       renderAggList(list);
     });
-    setTimeout(function(){ if(!aggLoaded) restAgg(); },10000);
+    setTimeout(function(){ if(!aggLoaded) restAgg(); },3000);
   }
   function genVoteId(){
     var c="abcdefghijklmnopqrstuvwxyz0123456789",s="";
