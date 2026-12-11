@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-z+R5YsFf2I1f32Nsxd9Eex4bWXZ9JIhnpA0G3yEIahs='; style-src 'sha256-qVM16J7d5KlvqnGxAFgiNT9ZI9EjD+ib3bsWah+qAM8='; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'sha256-BfkAWyccgJaBvNtUe2mxBGuO2XP2hJYP4rnNx2M3D80='; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Em manutenção — Teste de velocidade</title>
 <meta name="claude:search" content="Página de manutenção no mesmo estilo do teste de velocidade: site em manutenção.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -19,16 +19,8 @@ body{min-height:100vh;min-height:100dvh;margin:0;display:flex;align-items:center
 .code.long{font-size:clamp(44px,13vw,80px);letter-spacing:-.01em}
 h1{margin:6px 0 8px;font-size:clamp(22px,5.5vw,28px);letter-spacing:-.01em}
 p{margin:0 auto 24px;max-width:34ch;color:var(--muted);font-size:.95rem;line-height:1.5}
-.actions{display:flex;flex-direction:column;gap:10px}
-.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;font-size:1rem;border-radius:14px;padding:12px;cursor:pointer;text-decoration:none;border:0;transition:transform .12s,box-shadow .2s,filter .2s}
-.btn.main{background:linear-gradient(90deg,#0369a1,#4338ca);color:#fff;box-shadow:0 1px 0 #ffffff26 inset,0 10px 26px -12px #4338ca99}
-.btn.alt{background:transparent;border:1px solid var(--line);color:var(--ink)}
-.btn:hover:not(:disabled){filter:brightness(1.12)}
-.btn:active{transform:translateY(0)}
-.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
-@media (min-width:700px){.box{max-width:560px}.actions{flex-direction:row}.btn{flex:1}}
+@media (min-width:700px){.box{max-width:560px}}
 @media (orientation:landscape) and (max-height:520px){body{padding-top:12px;padding-bottom:12px}.box{max-width:640px;padding:20px 26px}.code{font-size:clamp(72px,22vh,110px)}.code.long{font-size:clamp(40px,12vh,64px)}p{margin-bottom:16px}}
-@media (prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -38,12 +30,6 @@ p{margin:0 auto 24px;max-width:34ch;color:var(--muted);font-size:.95rem;line-hei
   <div class="code long" role="img" aria-label="Manutenção">Manutenção</div>
   <h1>Voltamos em instantes</h1>
   <p>Estamos fazendo melhorias no site. Volte em instantes.</p>
-  <div class="actions">
-    <button class="btn main" type="button" id="retry">Tentar de novo</button>
-  </div>
 </main>
-<script>
-document.getElementById('retry').addEventListener('click',function(){location.reload();});
-</script>
 </body>
 </html>
