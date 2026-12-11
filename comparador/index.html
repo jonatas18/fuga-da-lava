@@ -16,7 +16,7 @@
 <title>Comparador de operadoras — jonatasnapivosk.com.br</title>
 <meta name="description" content="Compare lado a lado o desempenho médio das operadoras de internet com base nas medições reais feitas no site: download, upload, ping e jitter.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/comparador/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-xlSCouIf0APdUmTuZ082+EVTFT0SSFPhbYC1k7eRPLU=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-3CNa3Kwu5Lz2okRZZTaMwoVvx89FJtQF+Y+jjXoeOCM=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="stylesheet" href="/loading.css">
 <script src="/loading.js"></script>
 <style>
@@ -51,12 +51,21 @@ header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
 .btn:hover{border-color:var(--dl)}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .btn:disabled{opacity:.4;cursor:default}
-.row{display:grid;grid-template-columns:minmax(84px,.9fr) 3fr;gap:10px;align-items:center;padding:6px 0}
-.row .nm{font-size:.85rem;line-height:1.2}
-.row .nm small{display:block;color:var(--muted);font-size:.7rem}
-.track{position:relative;height:26px;background:var(--panel2);border-radius:12px;overflow:hidden}
-.fill{height:100%;border-radius:12px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,#0f1722),var(--c));transition:width .45s ease}
-.val{position:absolute;left:8px;top:0;height:100%;display:flex;align-items:center;font-size:.8rem;font-weight:600;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000}
+.donut-wrap{position:relative;width:220px;height:220px;margin:6px auto 4px}
+.donut{width:100%;height:100%;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:26}
+.donut .slice{transition:stroke-dasharray .45s ease,stroke-dashoffset .45s ease}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:0 34px}
+.donut-center b{font-size:1.5rem;font-variant-numeric:tabular-nums}
+.donut-center span{color:var(--muted);font-size:.75rem}
+.donut-center small{color:var(--muted);font-size:.7rem}
+.legend{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.leg-row{display:flex;align-items:center;gap:8px;font-size:.85rem}
+.leg-dot{width:12px;height:12px;border-radius:4px;flex:none}
+.leg-row .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leg-row .vl{font-weight:600;font-variant-numeric:tabular-nums}
+.leg-row .vl.best{color:var(--ok)}
+.leg-row small{color:var(--muted);font-size:.72rem;white-space:nowrap}
 .hint{color:var(--muted);font-size:.72rem;margin:8px 0 0}
 .tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums}
@@ -89,8 +98,6 @@ details.method p,details.method li{color:var(--muted);font-size:.8rem;line-heigh
 details.method ul{margin:4px 0;padding-left:18px}
 @media (min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}h1{font-size:1.5rem}header h1{font-size:1.5rem;margin:0;letter-spacing:-.01em}}
 @media (max-width:599px){
-  .row{grid-template-columns:minmax(70px,.8fr) 3fr;gap:8px}
-  .row .nm{font-size:.8rem}
   #cmpTable thead{display:none}
   #cmpTable,#cmpTable tbody,#cmpTable tr,#cmpTable td{display:block;width:100%}
   #cmpTable tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 10px}
@@ -107,7 +114,7 @@ details.method ul{margin:4px 0;padding-left:18px}
   #cmpTable{min-width:560px}
 }
 @media (pointer:coarse){body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}}
-@media (prefers-reduced-motion:reduce){.fill,.step{transition:none}}
+@media (prefers-reduced-motion:reduce){.donut .slice,.step{transition:none}}
 /* barra de rolagem: ver /loading.css (compartilhado) */
 .foot nav{align-items:flex-start}
 .fgroup{display:flex;flex-direction:column;gap:2px;min-width:150px;text-align:left}
@@ -177,7 +184,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <section class="panel ch" aria-live="polite">
     <h2 id="ct"></h2>
     <p id="cs"></p>
-    <div id="bars"></div>
+    <div class="donut-wrap" id="donutWrap"><svg class="donut" id="donut" viewBox="0 0 200 200" role="img" aria-label="Gráfico de rosca"></svg><div class="donut-center" id="donutCenter"></div></div>
+    <div class="legend" id="donutLegend"></div>
     <p class="hint" id="hint"></p>
   </section>
 
@@ -379,28 +387,38 @@ function renderTable(){
     }).join("")+"</tr>";
   }).join("");
 }
-function renderBars(){
+const PALETTE=["#38bdf8","#818cf8","#34d399","#f59e0b"];
+function renderDonut(){
   var s=selecionadas();
   if(!s.length){
     if(histState==="loading"){
       $("ct").innerHTML='<span class="sk" style="width:55%;height:18px"></span>';
-      $("cs").textContent="";$("bars").innerHTML='<div class="row"><div class="nm"><span class="sk" style="width:70%;height:12px"></span></div><div class="track"><div class="sk" style="width:60%;height:100%;border-radius:12px"></div></div></div><div class="row"><div class="nm"><span class="sk" style="width:60%;height:12px"></span></div><div class="track"><div class="sk" style="width:45%;height:100%;border-radius:12px"></div></div></div>';$("hint").textContent="";return;
+      $("cs").textContent="";$("donut").innerHTML="";$("donutCenter").innerHTML='<span class="sk" style="width:90px;height:90px;border-radius:50%"></span>';$("donutLegend").innerHTML='<div class="leg-row"><span class="sk" style="width:60%;height:12px"></span></div><div class="leg-row"><span class="sk" style="width:50%;height:12px"></span></div>';$("hint").textContent="";return;
     }
     $("ct").textContent=histState==="erro"?"Não consegui carregar os testes.":"Nenhuma operadora selecionada.";
-    $("cs").textContent="";$("bars").innerHTML="";$("hint").textContent="";return;
+    $("cs").textContent="";$("donut").innerHTML="";$("donutCenter").innerHTML="";$("donutLegend").innerHTML="";$("hint").textContent="";return;
   }
   const m=M[cur],key=cur==="d"?"avgD":cur==="u"?"avgU":cur==="p"?"avgP":"avgJ";
-  const rows=[...s].sort((a,b)=>m.hi?b[key]-a[key]:a[key]-b[key]);
-  const max=Math.max.apply(null,s.map(r=>r[key]))||1;
+  const tot=s.reduce(function(a,r){return a+r[key]},0)||1;
+  const best=m.hi?Math.max.apply(null,s.map(function(r){return r[key]})):Math.min.apply(null,s.map(function(r){return r[key]}));
+  const bestOp=s.filter(function(r){return r[key]===best})[0]||s[0];
+  const R=80,C=2*Math.PI*R;
+  let acc=0;
   $("ct").textContent=m.t+" das operadoras selecionadas";
   $("cs").textContent=m.s+" · em "+m.u;
-  $("bars").innerHTML=rows.map(r=>{
-    const w=Math.max(3,r[key]/max*100);
-    const pos=w<15?` style="left:calc(${w}% + 8px)"`:"";
-    const tip=esc(r.name)+": "+f(r[key],cur)+" "+m.u+" · "+r.n+" testes";
-    return `<div class="row"><div class="nm">${esc(r.name)}<small>${r.n.toLocaleString("pt-BR")} ${r.n===1?"teste":"testes"}</small></div><div class="track" style="--c:${m.c}" title="${tip}"><div class="fill" style="width:${w}%"></div><span class="val"${pos}>${f(r[key],cur)} ${m.u}</span></div></div>`;
+  $("donut").innerHTML=s.map(function(r,i){
+    const frac=r[key]/tot;
+    const len=Math.max(0,frac*C-2);
+    const el=`<circle class="slice" cx="100" cy="100" r="${R}" stroke="${PALETTE[i%PALETTE.length]}" stroke-dasharray="${len.toFixed(1)} ${(C-len).toFixed(1)}" stroke-dashoffset="${(-acc).toFixed(1)}"><title>${esc(r.name)}: ${f(r[key],cur)} ${m.u} · ${r.n} testes</title></circle>`;
+    acc+=frac*C;
+    return el;
   }).join("");
-  $("hint").textContent=m.hi?"Ordenado do mais rápido ao mais lento.":"Ordenado da menor para a maior latência.";
+  $("donutCenter").innerHTML="<b>"+f(best,cur)+" "+m.u+"</b><span>"+(m.hi?"maior":"menor")+" "+m.t.toLowerCase()+"</span><small>"+esc(bestOp.name)+"</small>";
+  $("donutLegend").innerHTML=s.map(function(r,i){
+    const isBest=r[key]===best;
+    return '<div class="leg-row"><span class="leg-dot" style="background:'+PALETTE[i%PALETTE.length]+'"></span><span class="nm">'+esc(r.name)+'</span><span class="vl'+(isBest?" best":"")+'">'+f(r[key],cur)+" "+m.u+'</span><small>'+r.n.toLocaleString("pt-BR")+" "+(r.n===1?"teste":"testes")+"</small></div>";
+  }).join("");
+  $("hint").textContent="Cada fatia é a parte da operadora no total da métrica entre as selecionadas. O valor em verde é o melhor.";
   document.querySelectorAll(".step").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===cur));
 }
 function refresh(){
@@ -414,9 +432,9 @@ function refresh(){
   renderStats(fh);
   renderChips();
   renderTable();
-  renderBars();
+  renderDonut();
 }
-document.querySelectorAll(".step").forEach(b=>b.onclick=()=>{cur=b.dataset.m;renderBars()});
+document.querySelectorAll(".step").forEach(b=>b.onclick=()=>{cur=b.dataset.m;renderDonut()});
 $("chips").addEventListener("click",function(e){
   const b=e.target.closest(".chip");if(!b||b.disabled)return;
   var n=b.dataset.k;
@@ -425,7 +443,7 @@ $("chips").addEventListener("click",function(e){
     if(sel.length>=MAX_SEL){$("selHint").textContent="Escolha no máximo "+MAX_SEL+" operadoras para comparar. Desmarque uma para trocar.";return;}
     sel.push(n);
   }
-  renderChips();renderTable();renderBars();
+  renderChips();renderTable();renderDonut();
 });
 $("period").addEventListener("change",function(){periodDays=+this.value;refresh();});
 $("clearFilters").addEventListener("click",function(){$("period").value="0";periodDays=0;refresh();});
