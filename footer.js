@@ -109,15 +109,34 @@
 // sozinho quando a aba fecha ou a conexão cai (onDisconnect).
 // Reage a reconexões via .info/connected, então a contagem volta
 // sozinha se a rede cair e voltar.
+// Batimento (heartbeat) a cada 60 s renova o horário do registro, e o
+// Admin só conta registros recentes — assim, mesmo que a limpeza por
+// desconexão atrase, um registro parado não infla a contagem.
+// O campo "estado" diz se o visitante está fazendo o teste ("testando")
+// ou só navegando ("navegando"); a página principal avisa por meio do
+// evento "teste-estado".
 (function(){
   try{
     var iniciado=false;
+    var presencaRef=null;
+    var estadoAtual="navegando";
     function marcar(){
       try{
         if(!window.firebase||!firebase.database||!firebase.auth||!firebase.auth().currentUser)return;
-        var ref=firebase.database().ref("private/presence").push();
-        ref.onDisconnect().remove();
-        ref.set({at:new Date().toISOString()});
+        presencaRef=firebase.database().ref("private/presence").push();
+        presencaRef.onDisconnect().remove();
+        presencaRef.set({at:new Date().toISOString(), estado:estadoAtual});
+      }catch(e){}
+    }
+    function batimento(){
+      try{
+        if(presencaRef) presencaRef.update({at:new Date().toISOString()});
+      }catch(e){}
+    }
+    function atualizarEstado(estado){
+      estadoAtual=estado;
+      try{
+        if(presencaRef) presencaRef.update({estado:estado});
       }catch(e){}
     }
     function observar(){
@@ -127,6 +146,11 @@
         firebase.database().ref(".info/connected").on("value",function(snap){
           if(snap.val()===true)marcar();
         });
+        window.addEventListener("teste-estado",function(ev){
+          var e=ev&&ev.detail;
+          if(e==="testando"||e==="navegando")atualizarEstado(e);
+        });
+        setInterval(batimento,60000);
       }catch(e){}
     }
     if(window.firebase&&firebase.auth&&firebase.auth().currentUser){observar();}
