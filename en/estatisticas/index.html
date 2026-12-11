@@ -21,7 +21,7 @@
 <link rel="alternate" hreflang="en" href="https://jonatasnapivosk.com.br/en/estatisticas/">
 <link rel="alternate" hreflang="pt-BR" href="https://jonatasnapivosk.com.br/estatisticas/">
 <link rel="alternate" hreflang="en" href="https://jonatasnapivosk.com.br/en/estatisticas/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU=' 'sha256-j87Fho+Futp6gFmgKGRWIMyvS3faHBQpywNqiuvjR74='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU=' 'sha256-NLNkzKnCecl3JvUeg8fFJrhVbKsmpAaRLX5SW3nqWqI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="stylesheet" href="/loading.css">
 <script src="/loading.js"></script>
 <style>
@@ -212,7 +212,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div><h1>Statistics</h1><p><span class="livetitle"><span class="livedot" aria-hidden="true"></span>Live</span> · Overall platform statistics, based on real measurement data</p></div>
   </header>
 
-  <div class="aviso"><b>What this dashboard represents.</b> The numbers below are the measurements taken by people who used the speed test on this site. They describe the tests collected here — they are not a representative sample of Brazil or of any provider’s full customer base.</div>
+  <div class="aviso" id="avisoPais"><b>What this dashboard represents.</b> The numbers below are the measurements taken by people who used the speed test on this site. They describe the tests collected here — they are not a representative sample of Brazil or of any provider’s full customer base.</div>
 
   <div class="grid" id="stats"></div>
   <p class="note" id="periodLine"></p>
@@ -226,7 +226,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       </select>
       <button class="btn" id="clearFilters" type="button">Clear filters</button>
     </div>
-    <p class="hint">The filters update every indicator on this page.</p>
+    <p class="hint">The filters update every indicator on this page. The country is chosen with the Brazil / United States selector above the map and applies to the whole page.</p>
   </section>
 
   <nav class="panel indice" aria-label="On this page">
@@ -241,7 +241,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <!-- Observatório da Internet (mesclado do Observatório) -->
 <section class="panel" id="overview" aria-live="polite">
     <h2>Speed and latency</h2>
-    <p class="sub">National averages and download percentiles for the period</p>
+    <p class="sub">Averages for the selected country and download percentiles for the period</p>
     <div class="grid" id="obs-desempenho"></div>
   </section>
 
@@ -261,7 +261,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 <section class="panel" aria-live="polite">
     <h2>Performance over time</h2>
-    <p class="sub">Daily average download and upload across all measurements in the period</p>
+    <p class="sub">Daily average download and upload across the selected country's measurements in the period</p>
     <div class="evo" id="obs-evo"></div>
     <div class="evo-leg"><span><i style="background:var(--dl)"></i>Download</span><span><i style="background:var(--ul)"></i>Upload</span></div>
     <p class="hint" id="obs-evoHint"></p>
@@ -269,10 +269,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 
   <!-- Mapa por estado: Brasil ou Estados Unidos -->
-  <div class="steps" id="mapaPaisSteps" role="group" aria-label="Map country">
+  <div class="steps" id="mapaPaisSteps" role="group" aria-label="Country">
     <button class="step" data-c="BR" aria-pressed="true">Brazil</button>
     <button class="step" data-c="US" aria-pressed="false">United States</button>
   </div>
+  <p class="hint" style="margin:0 4px">The selected country applies to the whole page: every indicator shows only tests from that country.</p>
 
 <div id="mapaBR">
   <!-- Mapa de qualidade (mesclado do Mapa) -->
@@ -597,9 +598,9 @@ const $=id=>document.getElementById(id);
 const fmt=v=>v<10?v.toFixed(1):String(Math.round(v));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeTxt=s=>String(s||"").replace(/[^A-Za-z0-9 .\-à-úÀ-Ú]/g,"").slice(0,40);
-const safeCC=s=>String(s||"").replace(/[^A-Z]/g,"").slice(0,2);
+const safeCC=s=>String(s||"").toUpperCase().replace(/[^A-Z]/g,"").slice(0,2);
 const dispVal=v=>({"Excelente":"Excellent","Boa":"Good","Regular":"Fair","Ruim":"Poor","Outro":"Other"}[v]||v); /* display-only translation of values stored in Portuguese */
-const safeUF=s=>String(s||"").replace(/[^A-Z]/g,"").slice(0,2);
+const safeUF=s=>String(s||"").toUpperCase().replace(/[^A-Z]/g,"").slice(0,2);
 function friendlyISP(o){
   if(!o)return o;
   var u=String(o).toUpperCase();
@@ -633,7 +634,11 @@ function normHist(list){
   return list.filter(r=>r&&isFinite(+r.d)&&isFinite(+r.u)&&isFinite(+r.p)).map(r=>({at:+r.at||0,d:+r.d,u:+r.u,p:+r.p,jit:isFinite(+r.jit)?+r.jit:0,cc:safeCC(r.cc),brw:safeTxt(r.brw),isp:safeTxt(r.isp),dev:safeTxt(r.dev),uf:safeUF(r.uf),us:safeUF(r.us)})).filter(r=>r.at>0).slice(0,200);
 }
 let hist=[], fbReady=false, histState="loading";
-let periodDays=0;
+let periodDays=0, paisSel="BR";
+const PAIS_NOME={BR:"Brazil",US:"United States"};
+function paisNome(){return PAIS_NOME[paisSel];}
+function semTestesPais(){return "No measurements from "+paisNome()+" in this period.";}
+function atualizarAvisoPais(){var a=$("avisoPais");if(a)a.innerHTML="<b>What this dashboard represents.</b> The numbers below are the measurements taken by people who used the speed test on this site, for the selected country only ("+paisNome()+"). They describe the tests collected here — they are not a representative sample of "+paisNome()+" or of any provider’s full customer base.";}
 const MIN_SAMPLES=5, MIN_REGIAO=10, MIN_ESTADO=10;
 const REGIOES={"North":["AC","AP","AM","PA","RO","RR","TO"],"Northeast":["AL","BA","CE","MA","PB","PE","PI","RN","SE"],"Central-West":["DF","GO","MT","MS"],"Southeast":["ES","MG","RJ","SP"],"South":["PR","RS","SC"]};
 const ESTADOS={"AC":"Acre","AL":"Alagoas","AP":"Amapá","AM":"Amazonas","BA":"Bahia","CE":"Ceará","DF":"Distrito Federal","ES":"Espírito Santo","GO":"Goiás","MA":"Maranhão","MT":"Mato Grosso","MS":"Mato Grosso do Sul","MG":"Minas Gerais","PA":"Pará","PB":"Paraíba","PR":"Paraná","PE":"Pernambuco","PI":"Piauí","RJ":"Rio de Janeiro","RN":"Rio Grande do Norte","RS":"Rio Grande do Sul","RO":"Rondônia","RR":"Roraima","SC":"Santa Catarina","SP":"São Paulo","SE":"Sergipe","TO":"Tocantins"};
@@ -657,9 +662,8 @@ function skelStats(){var s="";for(var i=0;i<9;i++){s+='<div class="stat"><span c
 function skelEvo(){var h=[62,88,48,104,74,96,58,110,82,66,92,54,78,100],s="";for(var i=0;i<14;i++){s+='<div class="evo-day"><div class="evo-bars"><div class="sk" style="width:22px;height:'+h[i]+'px;border-radius:6px 6px 0 0"></div></div><span class="sk" style="width:30px;height:10px"></span></div>';}return s;}
 function skelRows(){var nw=[72,54,88,63,47],fw=[78,56,88,64,42],s="";for(var i=0;i<5;i++){s+='<div class="row"><div class="nm"><span class="sk" style="width:'+nw[i]+'%;height:12px"></span><span class="sk" style="width:40%;height:10px;margin-top:6px"></span></div><div class="track"><div class="sk" style="width:'+fw[i]+'%;height:100%;border-radius:12px"></div></div></div>';}return s;}
 function periodFiltered(){
-  if(!periodDays)return hist;
-  var cut=Date.now()-periodDays*86400000;
-  return hist.filter(function(r){return r.at>=cut});
+  var cut=periodDays?Date.now()-periodDays*86400000:0;
+  return hist.filter(function(r){return r.cc===paisSel&&r.at>=cut});
 }
 function aggr(tests){
   if(!tests.length)return null;
@@ -672,14 +676,22 @@ function aggr(tests){
 }
 function render(fh){
   if(!fh.length){
-    $("periodLine").textContent="";
     $("perDayHint").textContent="";
     if(histState==="loading"){
+      $("periodLine").textContent="";
       $("stats").innerHTML=skelStats();
       $("perDay").innerHTML=skelEvo();
       $("byCountry").innerHTML=skelRows();$("byBrowser").innerHTML=skelRows();$("byDevice").innerHTML=skelRows();
       return;
     }
+    if(histState!=="erro"){
+      $("stats").innerHTML=stat("Measurements","0","","in the period","var(--dl)")+stat("Providers","0","","identified","var(--dl)")+stat("Countries","0","","with measurements","var(--dl)")+stat("Average download","–","Mbps","no data","var(--dl)")+stat("Average upload","–","Mbps","no data","var(--ul)")+stat("Average ping","–","ms","no data","var(--png)")+stat("Average jitter","–","ms","no data","var(--ok)")+stat("Last updated","–","","no measurements","var(--ok)")+stat("Highest download","–","Mbps","no data","var(--dl)");
+      $("periodLine").textContent=semTestesPais();
+      $("perDay").innerHTML='<p class="empty">'+semTestesPais()+'</p>';
+      $("byCountry").innerHTML=barRows([],1);$("byBrowser").innerHTML=barRows([],1);$("byDevice").innerHTML=barRows([],1);
+      return;
+    }
+    $("periodLine").textContent="";
     $("stats").innerHTML="";
     var msg=histState==="erro"?"Could not load the statistics. Check your connection and reload the page.":"No measurements yet.";
     $("perDay").innerHTML='<p class="empty">'+msg+'</p>';
@@ -707,7 +719,7 @@ function render(fh){
     stat("Average jitter",avgJ?f(avgJ,"p"):"–","ms","overall","var(--ok)")+
     stat("Last updated",dtFmt(last),"","latest measurement","var(--ok)")+
     stat("Highest download",f(Math.max.apply(null,fh.map(function(r){return r.d})),"d"),"Mbps","in a single test","var(--dl)");
-  $("periodLine").textContent="Period analyzed: "+dFmt(first)+" to "+dFmt(last)+" · "+fh.length.toLocaleString("en-US")+" measurements · "+fh.filter(function(r){return r.uf||r.us}).length.toLocaleString("en-US")+" with a recorded state.";
+  $("periodLine").textContent=paisNome()+" · Period analyzed: "+dFmt(first)+" to "+dFmt(last)+" · "+fh.length.toLocaleString("en-US")+" measurements · "+fh.filter(function(r){return paisSel==="US"?r.us:r.uf}).length.toLocaleString("en-US")+" with a recorded state.";
   var days={};
   fh.forEach(function(r){
     var d=new Date(r.at);
@@ -724,7 +736,7 @@ function render(fh){
   }).join("");
   $("perDayHint").textContent="Hover over a bar to see how many tests were taken that day.";
   var maxCc=Math.max.apply(null,ccList.map(function(x){return x.n}))||1;
-  $("byCountry").innerHTML=barRows(ccList.map(function(x){return {name:x.name,n:x.n,c:"var(--png)"};}),maxCc);
+  $("byCountry").innerHTML=barRows(ccList.map(function(x){return {name:PAIS_NOME[x.name]||x.name,n:x.n,c:"var(--png)"};}),maxCc);
   var brws={},devs={};
   fh.forEach(function(r){
     var b=r.brw||"–";brws[b]=(brws[b]||0)+1;
@@ -740,7 +752,7 @@ function render(fh){
 function obsRenderDesempenho(fh){
   if(!fh.length){
     if(histState==="loading"){$("obs-desempenho").innerHTML=Array.from({length:6},function(){return '<div class="stat"><span class="sk" style="width:58%;height:12px"></span><b class="sk" style="width:42%;height:22px;margin-top:8px"></b><i class="sk" style="width:48%;height:10px;margin-top:8px"></i></div>'}).join("");return;}
-    $("obs-desempenho").innerHTML="";return;
+    $("obs-desempenho").innerHTML=stat("Download P50","–","Mbps","no data","var(--dl)")+stat("Download P90","–","Mbps","no data","var(--dl)")+stat("Download P95","–","Mbps","no data","var(--dl)")+stat("Maximum download","–","Mbps","no data","var(--dl)")+stat("Minimum ping","–","ms","no data","var(--png)")+stat("Maximum ping","–","ms","no data","var(--png)");return;
   }
   var g=aggr(fh);
   $("obs-desempenho").innerHTML=
@@ -763,7 +775,7 @@ function obsRenderOperadoras(fh){
       $("obs-opsTitle").innerHTML='<span class="sk" style="width:55%;height:18px"></span>';
       $("obs-opsSub").textContent="";$("obs-donut").innerHTML="";$("obs-donutCenter").innerHTML='<span class="sk" style="width:90px;height:90px;border-radius:50%"></span>';$("obs-donutLegend").innerHTML='<div class="leg-row"><span class="sk" style="width:60%;height:12px"></span></div><div class="leg-row"><span class="sk" style="width:50%;height:12px"></span></div>';$("obs-opsHint").textContent="";return;
     }
-    $("obs-opsTitle").textContent=histState==="erro"?"Could not load the tests.":"No tests in this period.";
+    $("obs-opsTitle").textContent=histState==="erro"?"Could not load the tests.":semTestesPais();
     $("obs-opsSub").textContent="";$("obs-donut").innerHTML="";$("obs-donutCenter").innerHTML="";$("obs-donutLegend").innerHTML="";$("obs-opsHint").textContent="";return;
   }
   var groups={};
@@ -848,7 +860,7 @@ function obsRenderEvolucao(fh){
 function obsRenderRegioes(fh){
   if(!fh.length){
     if(histState==="loading"){$("obs-regioes").innerHTML=Array.from({length:5},function(){return '<div class="stat"><span class="sk" style="width:58%;height:12px"></span><b class="sk" style="width:42%;height:22px;margin-top:8px"></b><i class="sk" style="width:48%;height:10px;margin-top:8px"></i></div>'}).join("");return;}
-    $("obs-regioes").innerHTML="";return;
+    /* sem testes: os cartões abaixo mostram "sem dados" */
   }
   $("obs-regioes").innerHTML=Object.keys(REGIOES).map(function(reg){
     var tests=[];
@@ -865,7 +877,7 @@ function corLatencia(v){if(v<20)return"#22c55e";if(v<50)return"#84cc16";if(v<100
 function mapaRenderStats(fh){
   if(!fh.length){
     if(histState==="loading"){$("mapa-stats").innerHTML=Array.from({length:3},function(){return '<div class="stat"><span class="sk" style="width:58%;height:12px"></span><b class="sk" style="width:42%;height:22px;margin-top:8px"></b><i class="sk" style="width:48%;height:10px;margin-top:8px"></i></div>'}).join("");return;}
-    $("mapa-stats").innerHTML="";return;
+    $("mapa-stats").innerHTML=stat("States with data","0","","of 27 states","var(--dl)")+stat("Tests with a state (UF)","0","","of 0 in the period","var(--dl)")+stat("Last updated","–","","no measurements","var(--ok)");return;
   }
   var comUF=fh.filter(function(r){return r.uf});
   var ufs=Object.keys(mapaBYUF).length;
@@ -879,7 +891,7 @@ function mapaRenderStats(fh){
 }
 function mapaRenderMapa(){
   var aviso=$("mapa-aviso");
-  var comUF=hist.filter(function(r){return r.uf}).length;
+  var comUF=periodFiltered().filter(function(r){return r.uf}).length;
   if(histState==="loading"){
     aviso.innerHTML='<p class="empty"><span class="sk" style="width:70%;height:13px"></span></p>';return;
   }
@@ -887,7 +899,7 @@ function mapaRenderMapa(){
     aviso.innerHTML='<p class="empty">Could not load the tests. Check your connection and reload the page.</p>';return;
   }
   if(!comUF){
-    aviso.innerHTML='<p class="empty"><b>No data yet.</b> No tests with a recorded state so far — new tests will start feeding the map. Check back in a few days.</p>';
+    aviso.innerHTML='<p class="empty"><b>No data yet.</b> No tests from Brazil with a recorded state in this period — new tests will start feeding the map. Check back in a few days.</p>';
   }else{
     aviso.innerHTML="";
   }
@@ -1006,7 +1018,7 @@ function mapaRefresh(fh){
 function usRenderStats(fh){
   if(!fh.length){
     if(histState==="loading"){$("us-stats").innerHTML=Array.from({length:3},function(){return '<div class="stat"><span class="sk" style="width:58%;height:12px"></span><b class="sk" style="width:42%;height:22px;margin-top:8px"></b><i class="sk" style="width:48%;height:10px;margin-top:8px"></i></div>'}).join("");return;}
-    $("us-stats").innerHTML="";return;
+    $("us-stats").innerHTML=stat("States with data","0","","of 51 states","var(--dl)")+stat("Tests with a state","0","","of 0 in the period","var(--dl)")+stat("Last updated","–","","no measurements","var(--ok)");return;
   }
   var comUS=fh.filter(function(r){return r.us});
   var ufs=Object.keys(usBYUF).length;
@@ -1018,7 +1030,7 @@ function usRenderStats(fh){
 }
 function usRenderMapa(){
   var aviso=$("us-aviso");
-  var comUS=hist.filter(function(r){return r.us}).length;
+  var comUS=periodFiltered().filter(function(r){return r.us}).length;
   if(histState==="loading"){
     aviso.innerHTML='<p class="empty"><span class="sk" style="width:70%;height:13px"></span></p>';return;
   }
@@ -1026,7 +1038,7 @@ function usRenderMapa(){
     aviso.innerHTML='<p class="empty">Could not load the tests. Check your connection and reload the page.</p>';return;
   }
   if(!comUS){
-    aviso.innerHTML='<p class="empty"><b>No data yet.</b> No United States tests with a recorded state so far — new tests will start feeding the map. Check back in a few days.</p>';
+    aviso.innerHTML='<p class="empty"><b>No data yet.</b> No United States tests with a recorded state in this period — new tests will start feeding the map. Check back in a few days.</p>';
   }else{
     aviso.innerHTML="";
   }
@@ -1122,7 +1134,7 @@ function usRenderTabela(){
 function usRenderRegioes(fh){
   if(!fh.length){
     if(histState==="loading"){$("us-regioes").innerHTML=Array.from({length:4},function(){return '<div class="stat"><span class="sk" style="width:58%;height:12px"></span><b class="sk" style="width:42%;height:22px;margin-top:8px"></b><i class="sk" style="width:48%;height:10px;margin-top:8px"></i></div>'}).join("");return;}
-    $("us-regioes").innerHTML="";return;
+    /* sem testes: os cartões abaixo mostram "sem dados" */
   }
   $("us-regioes").innerHTML=Object.keys(REGIOES_US).map(function(reg){
     var tests=[];
@@ -1148,7 +1160,13 @@ function usRefresh(fh){
   usRenderTabela();
   usRenderRegioes(fh);
 }
+function aplicarPais(c){
+  paisSel=c;
+  $("mapaBR").hidden=c==="US";$("mapaUS").hidden=c!=="US";
+  document.querySelectorAll("#mapaPaisSteps .step").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===c));
+}
 function refresh(){
+  atualizarAvisoPais();
   var fh=periodFiltered();
   render(fh);
   obsRenderDesempenho(fh);
@@ -1159,7 +1177,7 @@ function refresh(){
   usRefresh(fh);
 }
 $("period").addEventListener("change",function(){periodDays=+this.value;refresh();});
-$("clearFilters").addEventListener("click",function(){$("period").value="0";periodDays=0;refresh();});
+$("clearFilters").addEventListener("click",function(){$("period").value="0";periodDays=0;aplicarPais("BR");refresh();});
 document.querySelectorAll("#mapaSteps .step").forEach(b=>b.onclick=()=>{mapaCur=b.dataset.m;mapaRenderMapa();});
 $("mapa-verTodos").addEventListener("click",function(){
   var t=$("mapa-tabEstados");
@@ -1180,9 +1198,8 @@ $("mapa-tbEstados").addEventListener("click",function(e){
   var det=$("mapa-detTitulo");if(det)det.scrollIntoView({behavior:"smooth",block:"nearest"});
 });
 document.querySelectorAll("#mapaPaisSteps .step").forEach(b=>b.onclick=()=>{
-  var us=b.dataset.c==="US";
-  $("mapaBR").hidden=us;$("mapaUS").hidden=!us;
-  document.querySelectorAll("#mapaPaisSteps .step").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  aplicarPais(b.dataset.c);
+  refresh();
 });
 document.querySelectorAll("#usSteps .step").forEach(b=>b.onclick=()=>{usCur=b.dataset.m;usRenderMapa();});
 $("us-verTodos").addEventListener("click",function(){
