@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sobre — jonatasnapivosk.com.br</title>
-<meta name="description" content="Sobre o jonatasnapivosk.com.br: uma plataforma independente de medição de velocidade de internet, comparação de provedores e pesquisa de redes.">
+<meta name="description" content="Sobre o jonatasnapivosk.com.br: uma plataforma independente de medição e análise estatística da qualidade da internet.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/sobre/">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU=' 'sha256-VVoYhTcCiJuDzluYqcqL2lxVEDw6h9ESOCydNhIk2h4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
@@ -31,6 +31,10 @@ header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;background:linear-gradient(180deg,#111c29,#0c141f) padding-box,linear-gradient(160deg,#243449,#18263a 50%,#1f3045) border-box;box-shadow:0 1px 0 #ffffff0d inset,0 14px 32px -16px #000d}
 .panel h2{font-size:.95rem;margin:0 0 2px}
 .panel .sub{margin:0 0 12px;color:var(--muted);font-size:.78rem}
+.livetitle{display:inline-flex;align-items:center;gap:7px}
+.livedot{width:9px;height:9px;border-radius:50%;background:#ef4444;flex:0 0 auto;position:relative}
+.livedot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #ef4444;opacity:.6;animation:livepulse 1.6s ease-out infinite}
+@keyframes livepulse{0%{transform:scale(.6);opacity:.7}70%{transform:scale(1.15);opacity:0}100%{transform:scale(1.15);opacity:0}}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{padding:12px;border:1px solid var(--edge2);border-left:2px solid var(--c);border-radius:14px;background:linear-gradient(180deg,#121d2b,#0e1722);box-shadow:0 1px 0 #ffffff0a inset,0 8px 20px -14px #000}
 .stat span{color:var(--muted);font-size:.78rem}
@@ -134,7 +138,7 @@ details.method code{color:var(--ink);font-size:.78rem}
 }
 @media (max-width:599px){.hist .h{display:none}.hist li{grid-template-columns:1fr 1fr;gap:6px 14px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}.hist li span{display:block}.hist li span::before{content:attr(data-label);display:block;color:var(--muted);font-size:.72rem}}
 @media (pointer:coarse){body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}}
-@media (prefers-reduced-motion:reduce){.fill,.step{transition:none}}
+@media (prefers-reduced-motion:reduce){.fill,.step{transition:none}.livedot::after{animation:none;opacity:0}}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track{background:#0f1722}
 ::-webkit-scrollbar-thumb{background:#1f2d3d;border-radius:8px;border:2px solid #0f1722}
@@ -160,17 +164,17 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </div>
   <header>
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f1722"/><path d="M12 42a20 20 0 0 1 40 0" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/><path d="M32 42 42 26" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="42" r="5" fill="#fff"/></svg>
-    <div><h1>Sobre o site</h1><p>Uma plataforma independente de medição e pesquisa de redes</p></div>
+    <div><h1>Sobre o site</h1><p>Uma plataforma independente de medição e análise estatística da qualidade da internet</p></div>
   </header>
 
   <section class="panel">
     <h2>O que é</h2>
-    <p>O Teste de Velocidade é uma plataforma independente de medição e pesquisa de redes. Ela foi criada para que qualquer pessoa consiga medir a sua conexão e comparar a qualidade das operadoras com base em medições reais, feitas por quem usa o site.</p>
+    <p>O Teste de Velocidade é uma plataforma independente de medição e análise estatística da qualidade da internet. Ela foi criada para que qualquer pessoa consiga medir a sua conexão e comparar a qualidade das operadoras com base em medições reais, feitas por quem usa o site.</p>
   </section>
 
   <section class="panel">
     <h2>A plataforma em números</h2>
-    <p class="sub">Dados ao vivo das medições realizadas no site</p>
+    <p class="sub"><span class="livetitle"><span class="livedot" aria-hidden="true"></span>Ao Vivo</span> · Dados ao vivo das medições realizadas no site</p>
     <div class="grid">
       <div class="stat"><span>Medições acumuladas</span><b id="n-total">–</b><i id="n-total-d">Carregando…</i></div>
       <div class="stat"><span>Países alcançados</span><b id="n-paises">–</b><i>Países com ao menos uma medição</i></div>
@@ -200,7 +204,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
   <section class="panel">
     <h2>Privacidade</h2>
-    <p>Nenhum dado pessoal é exibido no site. São usadas apenas estatísticas agregadas, e nenhum endereço IP é mostrado. Os detalhes estão na <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
+    <p><b>O que é coletado:</b> ping, download, upload, jitter, servidor usado, classificação, país, operadora, navegador, dispositivo e data e hora do teste.</p>
+    <p><b>O que é público:</b> apenas estatísticas agregadas (totais, médias e resultados por operadora, navegador, dispositivo e país). Nenhum dado individual identificável e nenhum endereço IP é exibido.</p>
+    <p><b>O que fica privado:</b> o endereço IP e a localização precisa (cidade e coordenadas) ficam só no painel privado do Admin, nunca são exibidos publicamente pelo site. A cidade é registrada apenas para a pesquisa privada.</p>
+    <p>Exceção: quando o servidor escolhido é o Measurement Lab, ele publica os resultados de forma aberta, incluindo o endereço IP.</p>
+    <p>Os detalhes estão na <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
   </section>
 
   <section class="panel">
