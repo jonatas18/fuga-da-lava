@@ -16,7 +16,7 @@
 <title>Provedores — jonatasnapivosk.com.br</title>
 <meta name="description" content="Comparativo de provedores de internet com base nas medições reais feitas no site: download, upload, ping, jitter e ranking transparente.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/provedores/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-FLt+RHuCfUVbv/nIJ9QhPYQJ0CcNIeah0PI+7dSjcgA=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-2iV70DAZBFg3lHSME5x6oNRsboTAiph9n0b/JkQHZ4s=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="stylesheet" href="/loading.css">
 <script src="/loading.js"></script>
 <style>
@@ -667,7 +667,7 @@ function renderCmpTable(){
   }).join("");
 }
 function renderCmpDonut(){
-  var s=selecionadas();
+  var s=cmpSelecionadas();
   if(!s.length){
     if(histState==="loading"){
       $("cmp-ct").innerHTML='<span class="sk" style="width:55%;height:18px"></span>';
