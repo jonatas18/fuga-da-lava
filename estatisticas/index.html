@@ -124,7 +124,8 @@ details.method ul{margin:4px 0;padding-left:18px}
 .tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums;min-width:560px}
 #mapa-tabEstados tr.extra{display:none}
-#mapa-tabEstados.expandido tr.extra{display:revert}
+@media (max-width:599px){#mapa-tabEstados.expandido tr.extra{display:block}}
+@media (min-width:600px){#mapa-tabEstados.expandido tr.extra{display:table-row}}
 th,td{text-align:right;padding:7px 6px;border-top:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
 th{color:var(--muted);font-size:.72rem;font-weight:400;border-top:0}
