@@ -18,7 +18,10 @@
 <link rel="canonical" href="https://jonatasnapivosk.com.br/medicoes/">
 <link rel="alternate" hreflang="pt-BR" href="https://jonatasnapivosk.com.br/medicoes/">
 <link rel="alternate" hreflang="en" href="https://jonatasnapivosk.com.br/en/medicoes/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-YwcABqFTzfxZFEC8SXETM2B7SdGiFC60yRHlWmTGo5o=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OI16uaJO9R8e1tkI7vRrcOUXs2d7yof1mKbYLNml32E=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-DpY9yS0BKeUgsKdtiRUoRYQgevBzHxZur7cAAblmcuI=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="preconnect" href="https://monitor-site-d5110-default-rtdb.firebaseio.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com">
+<script>window.__dadosRapidos=fetch("https://monitor-site-d5110-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=30").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();}).catch(function(){return {__erro:true};});</script>
 <link rel="stylesheet" href="/loading.css">
 <script src="/loading.js"></script>
 <style>
@@ -210,24 +213,27 @@ function applyFilters(){
   });
   renderHist();
 }
+var histAssinatura=null;
 function aplicarGlobal(v){
-  if(!v){histState="empty";renderHist();return;}
+  if(!v){if(histAssinatura==="null"&&histState==="empty")return;histAssinatura="null";histState="empty";hist=[];renderHist();return;}
   var list=Object.keys(v).map(function(k){return v[k]});
   list.sort(function(a,b){return (b.at||0)-(a.at||0)});
-  hist=normHist(list);
+  var novaHist=normHist(list);var assinatura=JSON.stringify(novaHist);if(assinatura===histAssinatura&&histState!=="loading")return;histAssinatura=assinatura;hist=novaHist;
   histState=hist.length?"ok":"empty";
   buildFilterOptions();
   applyFilters();
 }
-function loadHistRest(){
-  fetch("https://monitor-site-d5110-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=30")
-    .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})
-    .then(function(v){aplicarGlobal(v);})
-    .catch(function(){if(!hist.length){histState="erro";renderHist();}});
+function loadHistRest(primeira){
+  var busca;
+  if(primeira&&window.__dadosRapidos){busca=window.__dadosRapidos;window.__dadosRapidos=null;}
+  else busca=fetch("https://monitor-site-d5110-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=30").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();});
+  busca.then(function(v){if(v&&v.__erro)throw new Error("sem dados");aplicarGlobal(v);})
+    .catch(function(){if(!primeira&&!hist.length){histState="erro";renderHist();}});
 }
 var restTimer=null;
 function startRestPoll(){if(restTimer)return;restTimer=setInterval(function(){if(!fbReady)loadHistRest();},10000);}
 function stopRestPoll(){if(restTimer){clearInterval(restTimer);restTimer=null;}}
+loadHistRest(true);
 setTimeout(function(){if(!hist.length&&histState==="loading"){loadHistRest();startRestPoll();}},3000);
 var globalOk=false;
 function loadGlobal(){
