@@ -16,7 +16,7 @@
 <title>Provedores — jonatasnapivosk.com.br</title>
 <meta name="description" content="Comparativo de provedores de internet com base nas medições reais feitas no site: download, upload, ping, jitter e ranking transparente.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/provedores/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-CYnPZ89VhttXYT9cmMDYtPehFuLFhsNqPyfuf98wPbM=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-zsKb+CCJbqBkHhMyoAiqA6PWPCPjN9GCVvYLB3n2RcA=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="stylesheet" href="/loading.css">
 <script src="/loading.js"></script>
 <style>
@@ -137,7 +137,38 @@ details.method code{color:var(--ink);font-size:.78rem}
 }
 @media (max-width:599px){.hist .h{display:none}.hist li{grid-template-columns:1fr 1fr;gap:6px 14px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}.hist li span{display:block}.hist li span::before{content:attr(data-label);display:block;color:var(--muted);font-size:.72rem}}
 @media (pointer:coarse){body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}}
-@media (prefers-reduced-motion:reduce){.fill,.step{transition:none}}
+@media (prefers-reduced-motion:reduce){.fill,.step,.donut .slice{transition:none}}
+.donut-wrap{position:relative;width:220px;height:220px;margin:6px auto 4px}
+.donut{width:100%;height:100%;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:26}
+.donut .slice{transition:stroke-dasharray .45s ease,stroke-dashoffset .45s ease}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:0 34px}
+.donut-center b{font-size:1.5rem;font-variant-numeric:tabular-nums}
+.donut-center span{color:var(--muted);font-size:.75rem}
+.donut-center small{color:var(--muted);font-size:.7rem}
+.legend{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.leg-row{display:flex;align-items:center;gap:8px;font-size:.85rem}
+.leg-dot{width:12px;height:12px;border-radius:4px;flex:none}
+.leg-row .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leg-row .vl{font-weight:600;font-variant-numeric:tabular-nums}
+.leg-row .vl.best{color:var(--ok)}
+.leg-row small{color:var(--muted);font-size:.72rem;white-space:nowrap}
+/* tabela de comparacao (mesclada do comparador) */
+@media (max-width:599px){
+  #cmpTable thead{display:none}
+  #cmpTable,#cmpTable tbody,#cmpTable tr,#cmpTable td{display:block;width:100%}
+  #cmpTable tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 10px}
+  #cmpTable td{display:flex;justify-content:space-between;align-items:center;text-align:right;border-top:0;padding:4px 0}
+  #cmpTable td::before{content:attr(data-label);color:var(--muted);font-size:.75rem;text-align:left}
+  #cmpTable td[data-label="Métrica"]{font-weight:600;text-align:left}
+  #cmpTable td[data-label="Métrica"]::before{display:none}
+}
+/* tablet (768-1024px): alvos de toque maiores; a tabela de comparacao rola dentro do painel */
+@media (min-width:600px) and (max-width:1024px){
+  .chip{min-height:44px;padding:10px 16px}
+  #cmpSteps .step{min-height:48px}
+  #cmpTable{min-width:560px}
+}
 /* barra de rolagem: ver /loading.css (compartilhado) */
 .foot nav{align-items:flex-start}
 .fgroup{display:flex;flex-direction:column;gap:2px;min-width:150px;text-align:left}
@@ -209,7 +240,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p class="hint">Operadoras com menos de 5 testes são marcadas como “amostra insuficiente” e não são consideradas líderes confiáveis, mesmo com nota alta. O melhor valor de cada coluna, entre as operadoras com amostra suficiente, aparece em destaque.</p>
   </section>
 
-  <div class="steps" role="group" aria-label="Métrica do gráfico">
+  <div class="steps" id="provSteps" role="group" aria-label="Métrica do gráfico">
     <button class="step" data-m="d" aria-pressed="true">Download</button>
     <button class="step" data-m="u" aria-pressed="false">Upload</button>
     <button class="step" data-m="p" aria-pressed="false">Ping</button>
@@ -229,6 +260,42 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div class="evo" id="evo"></div>
     <div class="evo-leg"><span><i style="background:var(--dl)"></i>Download</span><span><i style="background:var(--ul)"></i>Upload</span></div>
     <p class="hint" id="evoHint"></p>
+  </section>
+
+  <!-- Comparador de operadoras (mesclado do Comparador) -->
+  <section class="panel" aria-live="polite">
+    <h2>Escolha as operadoras</h2>
+    <p class="sub">Selecione de 2 a 4 operadoras para comparar. Operadoras com menos de 5 testes aparecem como “amostra insuficiente” e não entram na comparação.</p>
+    <div class="chips" id="cmp-chips" role="group" aria-label="Escolher operadoras para comparar"></div>
+    <p class="hint" id="cmp-selHint"></p>
+  </section>
+
+  <section class="panel" aria-live="polite">
+    <h2>Comparação lado a lado</h2>
+    <p class="sub">O melhor valor de cada linha, entre as operadoras selecionadas, aparece em destaque.</p>
+    <div class="tw">
+      <table id="cmpTable">
+        <thead><tr id="cmpHead"></tr></thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+    <div id="cmpState"></div>
+    <p class="hint">Percentis do download: metade dos testes ficou abaixo do P50; 90% ficaram abaixo do P90; 95% ficaram abaixo do P95.</p>
+  </section>
+
+  <div class="steps" id="cmpSteps" role="group" aria-label="Métrica do gráfico">
+    <button class="step" data-m="d" aria-pressed="true">Download</button>
+    <button class="step" data-m="u" aria-pressed="false">Upload</button>
+    <button class="step" data-m="p" aria-pressed="false">Ping</button>
+    <button class="step" data-m="j" aria-pressed="false">Jitter</button>
+  </div>
+
+  <section class="panel ch" aria-live="polite">
+    <h2 id="cmp-ct"></h2>
+    <p id="cmp-cs"></p>
+    <div class="donut-wrap" id="cmp-donutWrap"><svg class="donut" id="cmp-donut" viewBox="0 0 200 200" role="img" aria-label="Gráfico de rosca"></svg><div class="donut-center" id="cmp-donutCenter"></div></div>
+    <div class="legend" id="cmp-donutLegend"></div>
+    <p class="hint" id="cmp-hint"></p>
   </section>
 
   <section class="panel det">
@@ -275,12 +342,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
   <p class="note">Valores são médias por operadora. Testes antigos, feitos antes de o site passar a registrar a operadora, aparecem em “Não identificado”.</p>
   <p class="note"><a href="/medicoes/">Ver o histórico completo →</a></p>
-  <p class="note"><a href="/comparador/">Comparar operadoras lado a lado →</a></p>
   <p class="note"><a href="/">← Voltar ao teste de velocidade</a></p>
   <footer class="foot">
     <nav aria-label="Navegação do site">
       <div class="fgroup"><span>Principal</span><a href="/">Teste de velocidade</a><a href="/provedores/">Provedores</a><a href="/medicoes/">Medições</a></div>
-      <div class="fgroup"><span>Pesquisa</span><a href="/estatisticas/">Estatísticas</a><a href="/metodologia/">Metodologia</a><a href="/servidores/">Servidores</a></div>
+      <div class="fgroup"><span>Pesquisa</span><a href="/estatisticas/">Estatísticas</a><a href="/servidores/">Servidores</a></div>
       <div class="fgroup"><span>Institucional</span><a href="/sobre/">Sobre</a><a href="/suporte/">Suporte</a><a href="/avaliacao/">Avalie o site</a><a href="/termos-de-uso/">Termos de Uso</a><a href="/politica-de-privacidade/">Política de Privacidade</a><a href="/politica-de-cookies/">Política de Cookies</a></div>
     </nav>
     <p class="copy">© 2026 • Todos os direitos reservados.</p>
@@ -299,7 +365,7 @@ const fmtMs=v=>v<100?v.toFixed(1):String(Math.round(v));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeTxt=s=>String(s||"").replace(/[^A-Za-z0-9 .\-à-úÀ-Ú]/g,"").slice(0,40);
 const safeCC=s=>String(s||"").replace(/[^A-Z]/g,"").slice(0,2);
-const MIN_SAMPLES=5, PER_PAGE=10;
+const MIN_SAMPLES=5, PER_PAGE=10, MAX_SEL=4;
 function normHist(list){
   if(!Array.isArray(list))return[];
   return list.filter(r=>r&&isFinite(+r.d)&&isFinite(+r.u)&&isFinite(+r.p)).map(r=>({at:+r.at||0,d:+r.d,u:+r.u,p:+r.p,jit:isFinite(+r.jit)?+r.jit:0,srv:safeTxt(r.srv),cls:safeTxt(r.cls),cc:safeCC(r.cc),brw:safeTxt(r.brw),isp:safeTxt(r.isp),dev:safeTxt(r.dev)})).filter(r=>r.at>0).slice(0,200);
@@ -332,6 +398,8 @@ function shortName(name){
   if(n === n.toUpperCase()) n = n.toLowerCase().replace(/\b\w/g, function(c){ return c.toUpperCase(); });
   return n;
 }
+/* VPN/relay (Cloudflare) e "Não identificado" não são operadoras e não entram na comparação. */
+function comparavel(name){return name&&name!=="Cloudflare"&&name!=="Não identificado";}
 function groupByISP(hist){
   var groups={};
   hist.forEach(function(r){
@@ -350,7 +418,7 @@ function groupByISP(hist){
     var aD=avg("d"),aU=avg("u"),aP=avg("p");
     var score=Math.round(Math.min(Math.sqrt(aD/300),1)*40+Math.min(Math.sqrt(aU/150),1)*20+Math.max(0,(100-aP)/100)*20+Math.max(0,(50-avgJ)/50)*10+Math.min(g.tests.length/MIN_SAMPLES,1)*10);
     var last=Math.max.apply(null,g.tests.map(function(r){return r.at}));
-    return {name:g.name,tests:g.tests,n:g.tests.length,avgD:aD,avgU:aU,avgP:aP,avgJ:avgJ,dmin:ds[0]||0,dmax:ds[ds.length-1]||0,d1:pct(0.25),d3:pct(0.75),q:score,last:last,reliable:g.tests.length>=MIN_SAMPLES};
+    return {name:g.name,tests:g.tests,n:g.tests.length,avgD:aD,avgU:aU,avgP:aP,avgJ:avgJ,dmin:ds[0]||0,dmax:ds[ds.length-1]||0,d1:pct(0.25),d3:pct(0.75),p50:pct(0.5),p90:pct(0.9),p95:pct(0.95),q:score,last:last,reliable:g.tests.length>=MIN_SAMPLES};
   });
   arr.sort(function(a,b){return b.q-a.q});
   arr.forEach(function(r,i){r.rank=i+1;});
@@ -358,6 +426,7 @@ function groupByISP(hist){
 }
 let hist=[], fbReady=false, histState="loading";
 let DATA=[], cur="d", sel=null;
+let cmpSel=[], cmpCur="d";
 let search="", periodDays=0, sortKey="q", sortDir="desc", page=1;
 const cls=q=>q>=85?["Excelente","var(--ok)"]:q>=70?["Boa","var(--dl)"]:q>=55?["Regular","var(--ul)"]:["Fraca","#f87171"];
 const M={
@@ -480,7 +549,7 @@ function renderChart(){
     return `<div class="row"><div class="nm">${esc(r.name)}<small>${r.n.toLocaleString("pt-BR")} ${r.n===1?"teste":"testes"}</small></div><div class="track" style="--c:${m.c}" title="${tip}"><div class="fill" style="width:${w}%"></div><span class="val"${pos}>${f(r[key],cur)} ${m.u}</span></div></div>`;
   }).join("");
   $("hint").textContent=m.hi?"Ordenado do mais rápido ao mais lento.":"Ordenado da menor para a maior latência.";
-  document.querySelectorAll(".step").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===cur));
+  document.querySelectorAll("#provSteps .step").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===cur));
 }
 function renderEvolution(fh){
   var days={};
@@ -540,16 +609,113 @@ function renderDetail(focus){
   }).join("");
   $("optests").innerHTML='<li class="h"><span>Quando</span><span>Download</span><span>Upload</span><span>Ping</span><span>País</span><span>Navegador</span><span>Dispositivo</span></li>'+rows;
 }
+const PALETTE=["#38bdf8","#818cf8","#34d399","#f59e0b"];
+function cmpSelecionadas(){
+  return DATA.filter(function(r){return cmpSel.indexOf(r.name)>=0&&comparavel(r.name)&&r.reliable});
+}
+function renderCmpChips(){
+  if(!DATA.length){
+    if(histState==="loading"){
+      $("cmp-chips").innerHTML='<span class="sk" style="width:84px;height:36px;border-radius:99px"></span><span class="sk" style="width:110px;height:36px;border-radius:99px"></span><span class="sk" style="width:70px;height:36px;border-radius:99px"></span>';
+      $("cmp-selHint").textContent="";return;
+    }
+    $("cmp-chips").innerHTML="";$("cmp-selHint").textContent="";return;
+  }
+  var comp=DATA.filter(function(r){return comparavel(r.name)});
+  $("cmp-chips").innerHTML=comp.map(function(r){
+    var on=cmpSel.indexOf(r.name)>=0;
+    var dis=!r.reliable;
+    var badge=dis?' <span class="badge warn">amostra insuficiente</span>':"";
+    return '<button class="chip" type="button" aria-pressed="'+on+'" data-k="'+esc(r.name)+'"'+(dis?' disabled title="Menos de '+MIN_SAMPLES+' testes: a operadora não entra na comparação"':"")+'>'+esc(r.name)+' ('+r.n+')'+badge+'</button>';
+  }).join("");
+  var s=cmpSelecionadas();
+  $("cmp-selHint").textContent=s.length<2?"Selecione pelo menos 2 operadoras para comparar.":"Comparando "+s.map(function(r){return r.name}).join(", ")+".";
+}
+function renderCmpTable(){
+  var s=cmpSelecionadas();
+  if(!s.length){
+    if(histState==="loading"){
+      $("cmpHead").innerHTML="";$("cmpBody").innerHTML='<tr><td colspan="5"><span class="sk" style="width:70%;height:13px"></span></td></tr><tr><td colspan="5"><span class="sk" style="width:55%;height:13px"></span></td></tr>';
+      $("cmpState").innerHTML="";return;
+    }
+    $("cmpHead").innerHTML="";$("cmpBody").innerHTML="";
+    $("cmpState").innerHTML='<p class="empty">'+(histState==="erro"?"Não consegui carregar os testes. Verifique sua conexão e recarregue a página.":(DATA.filter(function(r){return comparavel(r.name)&&r.reliable}).length<2?"Ainda não há 2 operadoras com amostra suficiente neste período.":"Selecione 2 operadoras para comparar."))+'</p>';
+    return;
+  }
+  $("cmpState").innerHTML="";
+  $("cmpHead").innerHTML="<th>Métrica</th>"+s.map(function(r){return "<th>"+esc(r.name)+"</th>"}).join("");
+  var linhas=[
+    {l:"Download médio",k:"avgD",u:"Mbps",hi:true,f:function(v){return f(v,"d")+" Mbps"}},
+    {l:"Upload médio",k:"avgU",u:"Mbps",hi:true,f:function(v){return f(v,"u")+" Mbps"}},
+    {l:"Ping médio",k:"avgP",u:"ms",hi:false,f:function(v){return f(v,"p")+" ms"}},
+    {l:"Jitter médio",k:"avgJ",u:"ms",hi:false,f:function(v){return v?f(v,"p")+" ms":"–"}},
+    {l:"Download P50",k:"p50",u:"Mbps",hi:true,f:function(v){return f(v,"d")+" Mbps"}},
+    {l:"Download P90",k:"p90",u:"Mbps",hi:true,f:function(v){return f(v,"d")+" Mbps"}},
+    {l:"Download P95",k:"p95",u:"Mbps",hi:true,f:function(v){return f(v,"d")+" Mbps"}},
+    {l:"Testes",k:"n",u:"",hi:true,f:function(v){return v.toLocaleString("pt-BR")}},
+    {l:"Nota geral",k:"q",u:"/100",hi:true,f:function(v){return v+" /100"}}
+  ];
+  $("cmpBody").innerHTML=linhas.map(function(L){
+    var vals=s.map(function(r){return r[L.k]});
+    var best=L.hi?Math.max.apply(null,vals):Math.min.apply(null,vals);
+    return "<tr><td data-label=\"Métrica\">"+L.l+"</td>"+s.map(function(r){
+      var v=r[L.k];
+      var isBest=v===best&&s.length>1;
+      return '<td data-label="'+esc(r.name)+'"'+(isBest?' class="best" title="Melhor entre as selecionadas"':"")+'>'+L.f(v)+'</td>';
+    }).join("")+"</tr>";
+  }).join("");
+}
+function renderCmpDonut(){
+  var s=selecionadas();
+  if(!s.length){
+    if(histState==="loading"){
+      $("cmp-ct").innerHTML='<span class="sk" style="width:55%;height:18px"></span>';
+      $("cmp-cs").textContent="";$("cmp-donut").innerHTML="";$("cmp-donutCenter").innerHTML='<span class="sk" style="width:90px;height:90px;border-radius:50%"></span>';$("cmp-donutLegend").innerHTML='<div class="leg-row"><span class="sk" style="width:60%;height:12px"></span></div><div class="leg-row"><span class="sk" style="width:50%;height:12px"></span></div>';$("cmp-hint").textContent="";return;
+    }
+    $("cmp-ct").textContent=histState==="erro"?"Não consegui carregar os testes.":"Nenhuma operadora selecionada.";
+    $("cmp-cs").textContent="";$("cmp-donut").innerHTML="";$("cmp-donutCenter").innerHTML="";$("cmp-donutLegend").innerHTML="";$("cmp-hint").textContent="";return;
+  }
+  const m=M[cmpCur],key=cmpCur==="d"?"avgD":cmpCur==="u"?"avgU":cmpCur==="p"?"avgP":"avgJ";
+  const tot=s.reduce(function(a,r){return a+r[key]},0)||1;
+  const best=m.hi?Math.max.apply(null,s.map(function(r){return r[key]})):Math.min.apply(null,s.map(function(r){return r[key]}));
+  const bestOp=s.filter(function(r){return r[key]===best})[0]||s[0];
+  const R=80,C=2*Math.PI*R;
+  let acc=0;
+  $("cmp-ct").textContent=m.t+" das operadoras selecionadas";
+  $("cmp-cs").textContent=m.s+" · em "+m.u;
+  $("cmp-donut").innerHTML=s.map(function(r,i){
+    const frac=r[key]/tot;
+    const len=Math.max(0,frac*C-2);
+    const el=`<circle class="slice" cx="100" cy="100" r="${R}" stroke="${PALETTE[i%PALETTE.length]}" stroke-dasharray="${len.toFixed(1)} ${(C-len).toFixed(1)}" stroke-dashoffset="${(-acc).toFixed(1)}"><title>${esc(r.name)}: ${f(r[key],cmpCur)} ${m.u} · ${r.n} testes</title></circle>`;
+    acc+=frac*C;
+    return el;
+  }).join("");
+  $("cmp-donutCenter").innerHTML="<b>"+f(best,cmpCur)+" "+m.u+"</b><span>"+(m.hi?"maior":"menor")+" "+m.t.toLowerCase()+"</span><small>"+esc(bestOp.name)+"</small>";
+  $("cmp-donutLegend").innerHTML=s.map(function(r,i){
+    const isBest=r[key]===best;
+    return '<div class="leg-row"><span class="leg-dot" style="background:'+PALETTE[i%PALETTE.length]+'"></span><span class="nm">'+esc(r.name)+'</span><span class="vl'+(isBest?" best":"")+'">'+f(r[key],cmpCur)+" "+m.u+'</span><small>'+r.n.toLocaleString("pt-BR")+" "+(r.n===1?"teste":"testes")+"</small></div>";
+  }).join("");
+  $("cmp-hint").textContent="Cada fatia é a parte da operadora no total da métrica entre as selecionadas. O valor em verde é o melhor.";
+  document.querySelectorAll("#cmpSteps .step").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===cmpCur));
+}
 function refresh(){
   var fh=searchFiltered(periodFiltered());
   DATA=groupByISP(fh);
+  /* mantém a seleção do comparador quando as operadoras continuam disponíveis; senão, volta às 2 melhores */
+  var relCmp=DATA.filter(function(r){return comparavel(r.name)&&r.reliable});
+  cmpSel=cmpSel.filter(function(n){return relCmp.some(function(r){return r.name===n})});
+  if(cmpSel.length<2)cmpSel=relCmp.slice(0,2).map(function(r){return r.name});
+  if(cmpSel.length>MAX_SEL)cmpSel=cmpSel.slice(0,MAX_SEL);
   renderIndicators(fh);
   renderTable();
   renderChart();
   renderEvolution(fh);
   renderDetail(false);
+  renderCmpChips();
+  renderCmpTable();
+  renderCmpDonut();
 }
-document.querySelectorAll(".step").forEach(b=>b.onclick=()=>{cur=b.dataset.m;renderChart()});
+document.querySelectorAll("#provSteps .step").forEach(b=>b.onclick=()=>{cur=b.dataset.m;renderChart()});
 $("chips").addEventListener("click",function(e){const b=e.target.closest(".chip");if(b){sel=b.dataset.k;renderDetail(true)}});
 document.querySelectorAll(".thb").forEach(function(b){
   b.addEventListener("click",function(){
@@ -563,6 +729,17 @@ $("period").addEventListener("change",function(){periodDays=+this.value;page=1;r
 $("clearFilters").addEventListener("click",function(){$("q").value="";search="";$("period").value="0";periodDays=0;sortKey="q";sortDir="desc";page=1;refresh();});
 $("prevPg").addEventListener("click",function(){if(page>1){page--;renderTable();}});
 $("nextPg").addEventListener("click",function(){page++;renderTable();});
+$("cmp-chips").addEventListener("click",function(e){
+  const b=e.target.closest(".chip");if(!b||b.disabled)return;
+  var n=b.dataset.k;
+  if(cmpSel.indexOf(n)>=0){cmpSel=cmpSel.filter(function(x){return x!==n});}
+  else{
+    if(cmpSel.length>=MAX_SEL){$("cmp-selHint").textContent="Escolha no máximo "+MAX_SEL+" operadoras para comparar. Desmarque uma para trocar.";return;}
+    cmpSel.push(n);
+  }
+  renderCmpChips();renderCmpTable();renderCmpDonut();
+});
+document.querySelectorAll("#cmpSteps .step").forEach(b=>b.onclick=()=>{cmpCur=b.dataset.m;renderCmpDonut()});
 function aplicarGlobal(v){
   if(!v){histState="empty";hist=[];refresh();return;}
   var list=Object.keys(v).map(function(k){return v[k]});

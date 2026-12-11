@@ -144,6 +144,11 @@ details.method code{color:var(--ink);font-size:.78rem}
 @media (prefers-reduced-motion:reduce){.fill,.step{transition:none}.livedot::after{animation:none;opacity:0}}
 /* barra de rolagem: ver /loading.css (compartilhado) */
 
+.msec h3{font-size:.85rem;margin:16px 0 4px}
+.msec p{color:var(--muted);font-size:.85rem;line-height:1.6;margin:8px 0 0}
+.msec ul{margin:8px 0 0;padding-left:18px}
+.msec li{color:var(--muted);font-size:.85rem;line-height:1.6}
+.msec li b{color:var(--ink)}
 .foot nav{align-items:flex-start}
 .fgroup{display:flex;flex-direction:column;gap:2px;min-width:150px;text-align:left}
 .fgroup span{color:var(--ink);font-size:.75rem;font-weight:600;margin-bottom:2px}
@@ -191,8 +196,44 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <li>Comparação de provedores com ranking transparente.</li>
       <li>Histórico de medições em tempo real.</li>
       <li>Estatísticas gerais da plataforma.</li>
-      <li>Metodologia aberta de medição.</li>
+      <li><a href="#metodologia">Metodologia aberta de medição</a>.</li>
     </ul>
+  </section>
+
+  <section class="panel msec" id="metodologia">
+    <h2>Metodologia de medição</h2>
+    <h3>Como funciona o teste</h3>
+    <p>O teste de velocidade usa servidores da Cloudflare e do Measurement Lab (M-Lab). Antes de começar, ele escolhe automaticamente o servidor com o menor ping e prefere servidores no país do visitante quando estão disponíveis.</p>
+    <p>Cada fase de velocidade — download e upload — dura 8 segundos, e o teste completo leva cerca de 20 segundos. Além da velocidade, o teste mede também a latência (ping), o jitter, a perda de pacotes e o bufferbloat.</p>
+    <h3>Como são calculadas as médias</h3>
+    <p>Cada valor é a média aritmética simples de todos os testes válidos daquela operadora no período. Não há ponderação nem estimativa: só entram testes que realmente foram feitos e gravados.</p>
+    <h3>O que significa cada medida</h3>
+    <ul>
+      <li><b>Download:</b> velocidade de recebimento de dados, em Mbps. Quanto maior, melhor.</li>
+      <li><b>Upload:</b> velocidade de envio de dados, em Mbps. Quanto maior, melhor.</li>
+      <li><b>Ping:</b> tempo de resposta da conexão, em milissegundos. Quanto menor, melhor.</li>
+      <li><b>Jitter:</b> variação do ping durante o teste, em milissegundos. Quanto menor, mais estável a conexão.</li>
+    </ul>
+    <h3>Como funciona o ranking</h3>
+    <p>A nota geral vai de 0 a 100 e é a soma de cinco partes:</p>
+    <ul>
+      <li>Download: até 40 pontos, pela raiz quadrada da média sobre 300 Mbps.</li>
+      <li>Upload: até 20 pontos, pela raiz quadrada da média sobre 150 Mbps.</li>
+      <li>Ping: até 20 pontos, caindo de 100 ms para zero.</li>
+      <li>Jitter: até 10 pontos, caindo de 50 ms para zero.</li>
+      <li>Amostras: até 10 pontos, com o total a partir de 5 testes.</li>
+    </ul>
+    <p>A raiz quadrada evita que uma única conexão muito rápida domine a nota. A posição no ranking é definida pela nota, do maior para o menor.</p>
+    <h3>Quantidade mínima de amostras</h3>
+    <p>Uma operadora só é considerada confiável para liderar quando tem pelo menos 5 testes no período. Com menos que isso, ela aparece como “amostra insuficiente”: a nota é mostrada, mas ela não entra no destaque de melhor resultado nem é tratada como líder.</p>
+    <h3>Como são tratadas medições inválidas</h3>
+    <p>Os registros passam por validação no banco de dados: os valores de download, upload e ping precisam estar dentro de faixas aceitáveis e a data precisa ser válida. Registros fora dessas faixas são recusados na gravação e não entram nas contas.</p>
+    <p>Medições duplicadas são limitadas a uma por dispositivo a cada 20 segundos. Testes antigos, feitos antes de o site passar a registrar a operadora, aparecem em “Não identificado” — não é uma operadora, é a categoria dos testes sem operadora registrada.</p>
+    <h3>O que os dados representam</h3>
+    <p>Os resultados representam as medições coletadas por esta plataforma, feitas por quem usou o teste de velocidade do site. Eles não representam necessariamente toda a base de clientes de cada operadora, nem todas as regiões do país.</p>
+    <h3>Limitações dos dados</h3>
+    <p>Os registros públicos das medições trazem apenas o país, sem estado ou município, e não registram tipo de conexão nem tecnologia. Por isso não há filtros por estado, município, tipo de conexão ou tecnologia no benchmark.</p>
+    <p>Nenhum dado pessoal é exibido: só estatísticas agregadas, sem IP, sem identificadores e sem informações que permitam identificar quem fez cada teste.</p>
   </section>
 
   <section class="panel">
@@ -214,7 +255,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p>Dúvidas, problemas ou pedidos de remoção de resultado podem ser enviados pela <a href="/suporte/">página de suporte</a>.</p>
   </section>
 
-  <footer class="foot"><nav aria-label="Navegação do site"><div class="fgroup"><span>Principal</span><a href="/">Teste de velocidade</a><a href="/provedores/">Provedores</a><a href="/medicoes/">Medições</a></div><div class="fgroup"><span>Pesquisa</span><a href="/estatisticas/">Estatísticas</a><a href="/metodologia/">Metodologia</a><a href="/servidores/">Servidores</a></div><div class="fgroup"><span>Institucional</span><a href="/sobre/">Sobre</a><a href="/suporte/">Suporte</a><a href="/avaliacao/">Avalie o site</a><a href="/termos-de-uso/">Termos de Uso</a><a href="/politica-de-privacidade/">Política de Privacidade</a><a href="/politica-de-cookies/">Política de Cookies</a></div></nav><p class="copy">© 2026 • Todos os direitos reservados.</p></footer>
+  <footer class="foot"><nav aria-label="Navegação do site"><div class="fgroup"><span>Principal</span><a href="/">Teste de velocidade</a><a href="/provedores/">Provedores</a><a href="/medicoes/">Medições</a></div><div class="fgroup"><span>Pesquisa</span><a href="/estatisticas/">Estatísticas</a><a href="/servidores/">Servidores</a></div><div class="fgroup"><span>Institucional</span><a href="/sobre/">Sobre</a><a href="/suporte/">Suporte</a><a href="/avaliacao/">Avalie o site</a><a href="/termos-de-uso/">Termos de Uso</a><a href="/politica-de-privacidade/">Política de Privacidade</a><a href="/politica-de-cookies/">Política de Cookies</a></div></nav><p class="copy">© 2026 • Todos os direitos reservados.</p></footer>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
