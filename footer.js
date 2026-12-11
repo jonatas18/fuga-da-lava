@@ -103,3 +103,33 @@
   }catch(e){}
 })();
 
+
+// Presença em tempo real: marca esta aba como online no Admin.
+// Cada aba cria um registro em private/presence que o servidor apaga
+// sozinho quando a aba fecha ou a conexão cai (onDisconnect).
+// Reage a reconexões via .info/connected, então a contagem volta
+// sozinha se a rede cair e voltar.
+(function(){
+  try{
+    var iniciado=false;
+    function marcar(){
+      try{
+        if(!window.firebase||!firebase.database||!firebase.auth||!firebase.auth().currentUser)return;
+        var ref=firebase.database().ref("private/presence").push();
+        ref.onDisconnect().remove();
+        ref.set({at:new Date().toISOString()});
+      }catch(e){}
+    }
+    function observar(){
+      if(iniciado)return; iniciado=true;
+      try{
+        if(!window.firebase||!firebase.database)return;
+        firebase.database().ref(".info/connected").on("value",function(snap){
+          if(snap.val()===true)marcar();
+        });
+      }catch(e){}
+    }
+    if(window.firebase&&firebase.auth&&firebase.auth().currentUser){observar();}
+    else{window.addEventListener("fb-ready",observar);}
+  }catch(e){}
+})();
