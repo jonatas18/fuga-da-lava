@@ -17,7 +17,9 @@
 <meta name="claude:search" content="Página de avaliação com estrelas de 1 a 5 para quatro itens (velocidade, design, facilidade de uso e conteúdo), nota geral, média e distribuição das avaliações de todos os visitantes. Visual escuro, otimizado para celular na vertical.">
 <meta name="description" content="Avalie o teste de velocidade em 4 itens (Velocidade, Design, Facilidade de uso e Conteúdo) e veja a soma total das avaliações.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/avaliacao/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU=' 'sha256-jOVd7vgfsN0q3teKB+I080kRTvQnCJ1C6+IaEEUaks0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU=' 'sha256-PvL7A5NvJ7uBt9CmL2vsnLfMo6mlJ12JVM4tHHf6DN8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="stylesheet" href="/loading.css">
+<script src="/loading.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--edge:#1c2a3a;--edge2:#142030}
 *{box-sizing:border-box}
@@ -137,9 +139,6 @@ html{background:var(--bg)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1000px 520px at 50% -12%,#0d1b2a 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#111028 0%,transparent 60%),var(--bg)}
 header{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--edge2);border-radius:18px;background:linear-gradient(180deg,#121d2b,#0d1520);box-shadow:0 1px 0 #ffffff0d inset,0 10px 30px -12px #000c}.logo{width:44px;height:44px;flex:none}
 header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
-.sk{display:block;border-radius:6px;background:linear-gradient(100deg,#1a2635 40%,#24344a 50%,#1a2635 60%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
-@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-@media (prefers-reduced-motion:reduce){.sk{animation:none}}
 .modal-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,8,14,.72);opacity:1;transition:opacity .2s ease}
 .modal-overlay[hidden]{display:none}
 .modal-card{width:100%;max-width:360px;text-align:center;background:linear-gradient(180deg,#111c29,#0c141f) padding-box,linear-gradient(160deg,#243449,#18263a 50%,#1f3045) border-box;border:1px solid transparent;border-radius:18px;padding:22px 18px;box-shadow:0 1px 0 #ffffff0d inset,0 14px 32px -16px #000d;transform:translateY(0);transition:transform .2s ease}
@@ -411,13 +410,13 @@ input::placeholder{color:var(--muted);opacity:1}
     if(!myVoteId)myVoteId=genVoteId();
     if(!myCreated)myCreated=Date.now();
     var rec={id:myVoteId,at:Date.now(),created:myCreated,vel:vals.vel,des:vals.des,fac:vals.fac,con:vals.con,v:Math.round(ov*10)/10};
-    btnEl.disabled=true;btnEl.textContent="Enviando…";
+    if(window.Loading)Loading.dotOn(btnEl,"Enviando");else{btnEl.disabled=true;btnEl.textContent="Enviando…";}
     var done=false;
     function okVote(){
       if(done)return;done=true;
       ASPECTS.forEach(function(a){my[a.key]=vals[a.key];sel[a.key]=0;});
       myRating=rec.v;paint();
-      btnEl.disabled=false;btnEl.textContent="Atualizar avaliação";
+      if(window.Loading)Loading.dotOff(btnEl,"Atualizar avaliação");else{btnEl.disabled=false;btnEl.textContent="Atualizar avaliação";}
       msgEl.textContent="Obrigado! Sua avaliação foi registrada.";
       msgEl.classList.remove("err");
       vidEl.innerHTML='ID da sua avaliação: <b>'+myVoteId+'</b>';
@@ -426,7 +425,7 @@ input::placeholder{color:var(--muted);opacity:1}
     }
     function failVote(){
       if(done)return;done=true;
-      btnEl.disabled=false;btnEl.textContent=myRating?"Atualizar avaliação":"Enviar avaliação";
+      if(window.Loading)Loading.dotOff(btnEl,myRating?"Atualizar avaliação":"Enviar avaliação");else{btnEl.disabled=false;btnEl.textContent=myRating?"Atualizar avaliação":"Enviar avaliação";}
       msgEl.textContent="Não foi possível enviar. Tente de novo.";
       msgEl.classList.add("err");
     }

@@ -17,6 +17,8 @@
 <meta name="description" content="Estatísticas gerais da plataforma: total de medições, médias de download, upload e ping, operadoras, países e evolução diária, tudo com dados reais.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/estatisticas/">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-a66/9quGE3LR0Ew8FsZZmFoF+Qu8UhISIDJHhY9HIwE=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="stylesheet" href="/loading.css">
+<script src="/loading.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--c:var(--dl);box-sizing:border-box}
 *{box-sizing:border-box}
@@ -57,9 +59,6 @@ header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
 .val{position:absolute;left:8px;top:0;height:100%;display:flex;align-items:center;font-size:.8rem;font-weight:600;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000}
 .empty{color:var(--muted);font-size:.85rem;text-align:center;padding:18px 8px}
 .loading{color:var(--muted);font-size:.85rem;text-align:center;padding:18px 8px}
-.sk{display:block;border-radius:6px;background:linear-gradient(100deg,#1a2635 40%,#24344a 50%,#1a2635 60%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
-@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-@media (prefers-reduced-motion:reduce){.sk{animation:none}}
 .evo{display:flex;gap:14px;align-items:flex-end;overflow-x:auto;padding:6px 2px 0;min-height:150px}
 .evo-day{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none}
 .evo-bars{display:flex;gap:4px;align-items:flex-end;height:110px}

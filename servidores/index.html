@@ -16,7 +16,9 @@
 <title>Servidores — jonatasnapivosk.com.br</title>
 <meta name="description" content="Os servidores que medem a sua conexão: Cloudflare e Measurement Lab (M-Lab), como o servidor é escolhido e o que cada um mede.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/servidores/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU=' 'sha256-CpQSsDFx/bgSjGlOqAT8bwNL7z6gjZkE1QNkvPRFl2I='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co https://speed.cloudflare.com https://locate.measurementlab.net; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU=' 'sha256-JY9AiKjNo7TuUWu7NrT2CeRCKfgY6NLGuDOHczJXr2s='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co https://speed.cloudflare.com https://locate.measurementlab.net; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="stylesheet" href="/loading.css">
+<script src="/loading.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--c:var(--dl);box-sizing:border-box}
 *{box-sizing:border-box}
@@ -222,7 +224,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   }
   function probeCf(){
     var t0=performance.now();
-    fetch(CF_META,{cache:"no-store"}).then(function(r){
+    return fetch(CF_META,{cache:"no-store"}).then(function(r){
       if(!r.ok)throw new Error("http "+r.status);
       return r.json();
     }).then(function(m){
@@ -239,7 +241,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   }
   function probeMl(){
     var t0=performance.now();
-    fetch(ML_LOCATE,{cache:"no-store"}).then(function(r){
+    return fetch(ML_LOCATE,{cache:"no-store"}).then(function(r){
       if(!r.ok)throw new Error("http "+r.status);
       return r.json();
     }).then(function(j){
@@ -254,8 +256,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       setCard("ml",false,null,null,lastMl);
     });
   }
-  function verificar(){probeCf();probeMl();}
-  $("srv-check").onclick=verificar;
+  function verificar(){return Promise.allSettled([probeCf(),probeMl()]);}
+  $("srv-check").onclick=function(){
+    var b=$("srv-check");
+    function fim(){if(window.Loading)Loading.dotOff(b,"Verificar agora");else{b.disabled=false;b.textContent="Verificar agora";}}
+    if(window.Loading)Loading.dotOn(b,"Verificando");else{b.disabled=true;b.textContent="Verificando…";}
+    try{var p=verificar();if(p&&p.then)p.then(fim,fim);else fim();}catch(e){fim();}
+  };
   verificar();
 })();
 </script>

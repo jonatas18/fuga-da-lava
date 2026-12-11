@@ -17,6 +17,8 @@
 <meta name="description" content="Sobre o jonatasnapivosk.com.br: uma plataforma independente de medição e análise estatística da qualidade da internet.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/sobre/">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU=' 'sha256-VVoYhTcCiJuDzluYqcqL2lxVEDw6h9ESOCydNhIk2h4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="stylesheet" href="/loading.css">
+<script src="/loading.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--c:var(--dl);box-sizing:border-box}
 *{box-sizing:border-box}
@@ -177,13 +179,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <h2>A plataforma em números</h2>
     <p class="sub"><span class="livetitle"><span class="livedot" aria-hidden="true"></span>Ao Vivo</span> · Dados ao vivo das medições realizadas no site</p>
     <div class="grid">
-      <div class="stat"><span>Medições acumuladas</span><b id="n-total">–</b><i id="n-total-d">Carregando…</i></div>
-      <div class="stat"><span>Países alcançados</span><b id="n-paises">–</b><i>Países com ao menos uma medição</i></div>
-      <div class="stat"><span>Última atualização</span><b id="n-ultima">–</b><i>Data do teste mais recente</i></div>
-      <div class="stat"><span>Confiabilidade estatística</span><b id="n-conf">–</b><i>Conclusões por grupo precisam de ao menos 5 amostras. A amostra ainda não representa o país.</i></div>
+      <div class="stat"><span>Medições acumuladas</span><b id="n-total"><span class="sk" style="width:88px;height:24px"></span></b><i id="n-total-d"><span class="sk" style="width:200px;height:12px"></span></i></div>
+      <div class="stat"><span>Países alcançados</span><b id="n-paises"><span class="sk" style="width:48px;height:24px"></span></b><i>Países com ao menos uma medição</i></div>
+      <div class="stat"><span>Última atualização</span><b id="n-ultima"><span class="sk" style="width:130px;height:24px"></span></b><i>Data do teste mais recente</i></div>
+      <div class="stat"><span>Confiabilidade estatística</span><b id="n-conf"><span class="sk" style="width:110px;height:24px"></span></b><i>Conclusões por grupo precisam de ao menos 5 amostras. A amostra ainda não representa o país.</i></div>
     </div>
     <p class="sub" style="margin-top:14px">Amostras por operadora</p>
-    <div id="n-ops"><p class="note">Carregando…</p></div>
+    <div id="n-ops"><span class="sk" style="height:13px;width:72%;margin-bottom:8px"></span><span class="sk" style="height:13px;width:58%;margin-bottom:8px"></span><span class="sk" style="height:13px;width:44%"></span></div>
     <p class="note"><a href="/provedores/">Ver todas as operadoras →</a></p>
   </section>
 
