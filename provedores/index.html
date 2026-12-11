@@ -16,7 +16,7 @@
 <title>Provedores — jonatasnapivosk.com.br</title>
 <meta name="description" content="Comparativo de provedores de internet com base nas medições reais feitas no site: download, upload, ping, jitter e ranking transparente.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/provedores/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-2iV70DAZBFg3lHSME5x6oNRsboTAiph9n0b/JkQHZ4s=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-tXQ/RtwOxngkFc30FVx9wL3l9tu2WLh21PM33ReG3sY=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="stylesheet" href="/loading.css">
 <script src="/loading.js"></script>
 <style>
@@ -59,21 +59,14 @@ header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
 .track{position:relative;height:26px;background:var(--panel2);border-radius:12px;overflow:hidden}
 .fill{height:100%;border-radius:12px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,#0f1722),var(--c));transition:width .45s ease}
 .val{position:absolute;left:8px;top:0;height:100%;display:flex;align-items:center;font-size:.8rem;font-weight:600;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000}
+.val.best{color:var(--ok)}
+.cmp-metric{margin-bottom:14px}
+.cmp-metric:last-child{margin-bottom:0}
+.cmp-metric h3{font-size:.85rem;margin:0 0 6px;font-weight:600}
 .hint{color:var(--muted);font-size:.72rem;margin:8px 0 0}
-.tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums;min-width:640px}
-th,td{text-align:right;padding:7px 6px;border-top:1px solid var(--line)}
-th:first-child,td:first-child{text-align:left}
-th{color:var(--muted);font-size:.72rem;font-weight:400;border-top:0}
-.thb{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:2px 0}
-.thb:hover{color:var(--ink)}
-.thb:focus-visible{outline:3px solid #fff;outline-offset:2px}
 td.best{font-weight:700}
 .badge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:.68rem;font-weight:400;border:1px solid var(--line);color:var(--muted);vertical-align:middle}
 .badge.warn{color:#fbbf24;border-color:#5a4a1f}
-.badge.lead{color:var(--ok);border-color:#1f5a46}
-.pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
-.pager span{color:var(--muted);font-size:.78rem}
 .empty{color:var(--muted);font-size:.85rem;text-align:center;padding:18px 8px}
 .loading{color:var(--muted);font-size:.85rem;text-align:center;padding:18px 8px}
 .evo{display:flex;gap:14px;align-items:flex-end;overflow-x:auto;padding:6px 2px 0;min-height:150px}
@@ -124,16 +117,6 @@ details.method code{color:var(--ink);font-size:.78rem}
 @media (max-width:599px){
   .row{grid-template-columns:minmax(70px,.8fr) 3fr;gap:8px}
   .row .nm{font-size:.8rem}
-  .tw{overflow-x:visible}
-  #rankTable{min-width:0}
-  #rankTable thead{display:none}
-  #rankTable,#rankTable tbody,#rankTable tr,#rankTable td{display:block;width:100%}
-  #rankTable tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 10px}
-  #rankTable td{display:flex;justify-content:space-between;align-items:center;text-align:right;border-top:0;padding:4px 0}
-  #rankTable td::before{content:attr(data-label);color:var(--muted);font-size:.75rem;text-align:left}
-  #rankTable td[data-label="Posição"]{display:none}
-  #rankTable td[data-label="Operadora"]{font-weight:600;text-align:left}
-  #rankTable td[data-label="Operadora"]::before{display:none}
 }
 @media (max-width:599px){.hist .h{display:none}.hist li{grid-template-columns:1fr 1fr;gap:6px 14px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}.hist li span{display:block}.hist li span::before{content:attr(data-label);display:block;color:var(--muted);font-size:.72rem}}
 @media (pointer:coarse){body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}}
@@ -153,22 +136,10 @@ details.method code{color:var(--ink);font-size:.78rem}
 .leg-row .vl{font-weight:600;font-variant-numeric:tabular-nums}
 .leg-row .vl.best{color:var(--ok)}
 .leg-row small{color:var(--muted);font-size:.72rem;white-space:nowrap}
-/* tabela de comparacao (mesclada do comparador) */
-@media (max-width:599px){
-  #cmpTable{min-width:0}
-  #cmpTable thead{display:none}
-  #cmpTable,#cmpTable tbody,#cmpTable tr,#cmpTable td{display:block;width:100%}
-  #cmpTable tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 10px}
-  #cmpTable td{display:flex;justify-content:space-between;align-items:center;text-align:right;border-top:0;padding:4px 0}
-  #cmpTable td::before{content:attr(data-label);color:var(--muted);font-size:.75rem;text-align:left}
-  #cmpTable td[data-label="Métrica"]{font-weight:600;text-align:left}
-  #cmpTable td[data-label="Métrica"]::before{display:none}
-}
-/* tablet (768-1024px): alvos de toque maiores; a tabela de comparacao rola dentro do painel */
+/* tablet (768-1024px): alvos de toque maiores */
 @media (min-width:600px) and (max-width:1024px){
   .chip{min-height:44px;padding:10px 16px}
   #cmpSteps .step{min-height:48px}
-  #cmpTable{min-width:560px}
 }
 /* barra de rolagem: ver /loading.css (compartilhado) */
 .foot nav{align-items:flex-start}
@@ -211,34 +182,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       </select>
       <button class="btn" id="clearFilters" type="button">Limpar filtros</button>
     </div>
-    <p class="hint">Os filtros atualizam os indicadores, os gráficos, a tabela e o detalhe. Filtros por estado, município, tipo de conexão e tecnologia não estão disponíveis: os registros públicos das medições não trazem esses campos — veja a metodologia.</p>
+    <p class="hint">Os filtros atualizam os indicadores, os gráficos e o detalhe. Filtros por estado, município, tipo de conexão e tecnologia não estão disponíveis: os registros públicos das medições não trazem esses campos — veja a metodologia.</p>
   </section>
 
   <section class="panel" aria-live="polite">
     <h2>Ranking de operadoras</h2>
-    <p class="sub">Toque no nome de uma coluna para ordenar. A posição é definida pela nota geral.</p>
-    <div class="tw">
-      <table id="rankTable">
-        <thead><tr>
-          <th><button class="thb" data-k="rank" type="button">#</button></th>
-          <th><button class="thb" data-k="name" type="button">Operadora</button></th>
-          <th><button class="thb" data-k="n" type="button">Testes</button></th>
-          <th><button class="thb" data-k="avgD" type="button">Download</button></th>
-          <th><button class="thb" data-k="avgU" type="button">Upload</button></th>
-          <th><button class="thb" data-k="avgP" type="button">Ping</button></th>
-          <th><button class="thb" data-k="avgJ" type="button">Jitter</button></th>
-          <th><button class="thb" data-k="q" type="button">Nota</button></th>
-        </tr></thead>
-        <tbody id="tb"></tbody>
-      </table>
-    </div>
-    <div id="tableState"></div>
-    <div class="pager">
-      <button class="btn" id="prevPg" type="button">← Anterior</button>
-      <span id="pgInfo"></span>
-      <button class="btn" id="nextPg" type="button">Próxima →</button>
-    </div>
-    <p class="hint">Operadoras com menos de 5 testes são marcadas como “amostra insuficiente” e não são consideradas líderes confiáveis, mesmo com nota alta. O melhor valor de cada coluna, entre as operadoras com amostra suficiente, aparece em destaque.</p>
+    <p class="sub">Download médio de cada operadora no período, do maior para o menor.</p>
+    <div id="rankBars"></div>
+    <div id="rankState"></div>
+    <p class="hint">Operadoras com menos de 5 testes são marcadas como “amostra insuficiente” e não entram no destaque de melhor resultado. O maior download médio, entre as operadoras com amostra suficiente, aparece em destaque.</p>
   </section>
 
   <div class="steps" id="provSteps" role="group" aria-label="Métrica do gráfico">
@@ -273,13 +225,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
   <section class="panel" aria-live="polite">
     <h2>Comparação lado a lado</h2>
-    <p class="sub">O melhor valor de cada linha, entre as operadoras selecionadas, aparece em destaque.</p>
-    <div class="tw">
-      <table id="cmpTable">
-        <thead><tr id="cmpHead"></tr></thead>
-        <tbody id="cmpBody"></tbody>
-      </table>
-    </div>
+    <p class="sub">O melhor valor de cada métrica, entre as operadoras selecionadas, aparece em destaque.</p>
+    <div id="cmpBars"></div>
     <div id="cmpState"></div>
     <p class="hint">Percentis do download: metade dos testes ficou abaixo do P50; 90% ficaram abaixo do P90; 95% ficaram abaixo do P95.</p>
   </section>
@@ -366,7 +313,7 @@ const fmtMs=v=>v<100?v.toFixed(1):String(Math.round(v));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeTxt=s=>String(s||"").replace(/[^A-Za-z0-9 .\-à-úÀ-Ú]/g,"").slice(0,40);
 const safeCC=s=>String(s||"").replace(/[^A-Z]/g,"").slice(0,2);
-const MIN_SAMPLES=5, PER_PAGE=10, MAX_SEL=4;
+const MIN_SAMPLES=5, MAX_SEL=4;
 function normHist(list){
   if(!Array.isArray(list))return[];
   return list.filter(r=>r&&isFinite(+r.d)&&isFinite(+r.u)&&isFinite(+r.p)).map(r=>({at:+r.at||0,d:+r.d,u:+r.u,p:+r.p,jit:isFinite(+r.jit)?+r.jit:0,srv:safeTxt(r.srv),cls:safeTxt(r.cls),cc:safeCC(r.cc),brw:safeTxt(r.brw),isp:safeTxt(r.isp),dev:safeTxt(r.dev)})).filter(r=>r.at>0).slice(0,200);
@@ -428,7 +375,7 @@ function groupByISP(hist){
 let hist=[], fbReady=false, histState="loading";
 let DATA=[], cur="d", sel=null;
 let cmpSel=[], cmpCur="d";
-let search="", periodDays=0, sortKey="q", sortDir="desc", page=1;
+let search="", periodDays=0;
 const cls=q=>q>=85?["Excelente","var(--ok)"]:q>=70?["Boa","var(--dl)"]:q>=55?["Regular","var(--ul)"]:["Fraca","#f87171"];
 const M={
   d:{t:"Download médio",u:"Mbps",c:"var(--dl)",hi:true,s:"Quanto maior, melhor"},
@@ -444,7 +391,6 @@ function skelStat(){return '<div class="stat"><span class="sk" style="width:58%;
 function skelStats(n){var s="";for(var i=0;i<n;i++)s+=skelStat();return s;}
 function skelRows(){var nw=[72,54,88,63,47],fw=[78,56,88,64,42],s="";for(var i=0;i<5;i++){s+='<div class="row"><div class="nm"><span class="sk" style="width:'+nw[i]+'%;height:12px"></span><span class="sk" style="width:40%;height:10px;margin-top:6px"></span></div><div class="track"><div class="sk" style="width:'+fw[i]+'%;height:100%;border-radius:12px"></div></div></div>';}return s;}
 function skelEvo(){var h=[62,88,48,104,74,96,58,110,82,66,92,54,78,100],s="";for(var i=0;i<14;i++){s+='<div class="evo-day"><div class="evo-bars"><div class="sk" style="width:22px;height:'+h[i]+'px;border-radius:6px 6px 0 0"></div><div class="sk" style="width:22px;height:'+Math.round(h[i]*0.6)+'px;border-radius:6px 6px 0 0"></div></div><span class="sk" style="width:30px;height:10px"></span></div>';}return s;}
-function skelTableRows(){var w=[60,85,45,70,70,55,55,40],s="";for(var i=0;i<5;i++){s+='<tr>'+w.map(function(x){return '<td><span class="sk" style="width:'+x+'%;height:13px"></span></td>'}).join("")+"</tr>";}return s;}
 function skelHistRows(){var w=[78,58,58,46,38,62,58],s="";for(var i=0;i<3;i++){s+='<li class="skrow" aria-hidden="true">'+w.map(function(x){return '<span class="sk" style="width:'+x+'%;height:13px"></span>'}).join("")+"</li>";}return s;}
 function periodFiltered(){
   if(!periodDays)return hist;
@@ -483,51 +429,24 @@ function renderIndicators(fh){
     stat("Última atualização",dtFmt(last),"","última medição registrada","var(--ok)");
   $("periodLine").textContent="Período analisado: "+dFmt(first)+" a "+dFmt(last)+" · "+tot.toLocaleString("pt-BR")+" medições em "+DATA.length+" operadoras.";
 }
-function renderTable(){
-  var rows=[...DATA];
-  var keys={rank:"rank",name:"name",n:"n",avgD:"avgD",avgU:"avgU",avgP:"avgP",avgJ:"avgJ",q:"q"};
-  var k=keys[sortKey]||"q";
-  rows.sort(function(a,b){
-    var va=a[k],vb=b[k];
-    var c=typeof va==="string"?va.localeCompare(vb,"pt-BR"):va-vb;
-    return sortDir==="asc"?c:-c;
-  });
-  document.querySelectorAll(".thb").forEach(function(b){
-    var on=b.dataset.k===sortKey;
-    b.textContent=b.dataset.k==="rank"?"#":({name:"Operadora",n:"Testes",avgD:"Download",avgU:"Upload",avgP:"Ping",avgJ:"Jitter",q:"Nota"})[b.dataset.k]+(on?(sortDir==="asc"?" ▲":" ▼"):"");
-    b.setAttribute("aria-sort",on?(sortDir==="asc"?"ascending":"descending"):"none");
-  });
-  var pages=Math.max(1,Math.ceil(rows.length/PER_PAGE));
-  if(page>pages)page=pages;
-  var slice=rows.slice((page-1)*PER_PAGE,page*PER_PAGE);
-  var bD=bestOf("avgD",true),bU=bestOf("avgU",true),bP=bestOf("avgP",false),bJ=bestOf("avgJ",false);
-  var lead=DATA.filter(function(r){return r.reliable}).sort(function(a,b){return b.q-a.q})[0];
+function renderRanking(){
   if(!DATA.length){
-    if(histState==="loading"){$("tb").innerHTML=skelTableRows();$("tableState").innerHTML="";}
-    else{
-      $("tb").innerHTML="";
-      $("tableState").innerHTML='<p class="empty">'+(histState==="erro"?"Não consegui carregar os testes. Verifique sua conexão e recarregue a página.":(search.trim()?"Nenhuma operadora encontrada para “"+esc(search)+"”. Tente outro nome ou limpe os filtros.":"Nenhum teste neste período."))+'</p>';
-    }
-  }else{
-    $("tableState").innerHTML="";
-    $("tb").innerHTML=slice.map(function(r){
-      var badges=(r.reliable?"":'<span class="badge warn" title="Menos de '+MIN_SAMPLES+' testes: a nota não é confiável para liderar o ranking">amostra insuficiente</span>')+(lead&&r.name===lead.name?'<span class="badge lead">líder confiável</span>':"");
-      var cell=function(key,val,unit,isBest){return '<td data-label="'+unit+'"'+(isBest?' class="best" title="Melhor entre as operadoras com amostra suficiente"':"")+'>'+val+'</td>';};
-      return '<tr>'+
-        '<td data-label="Posição">'+r.rank+'º</td>'+
-        '<td data-label="Operadora">'+esc(r.name)+badges+'</td>'+
-        '<td data-label="Testes">'+r.n.toLocaleString("pt-BR")+'</td>'+
-        cell("avgD",f(r.avgD,"d")+" Mbps","Download",bD&&r.name===bD.name)+
-        cell("avgU",f(r.avgU,"u")+" Mbps","Upload",bU&&r.name===bU.name)+
-        cell("avgP",f(r.avgP,"p")+" ms","Ping",bP&&r.name===bP.name)+
-        cell("avgJ",(r.avgJ?f(r.avgJ,"p")+" ms":"–"),"Jitter",bJ&&r.name===bJ.name)+
-        '<td data-label="Nota" style="color:'+cls(r.q)[1]+'">'+r.q+'</td>'+
-      '</tr>';
-    }).join("");
+    if(histState==="loading"){$("rankBars").innerHTML=skelRows();$("rankState").innerHTML="";return;}
+    $("rankBars").innerHTML="";
+    $("rankState").innerHTML='<p class="empty">'+(histState==="erro"?"Não consegui carregar os testes. Verifique sua conexão e recarregue a página.":(search.trim()?"Nenhuma operadora encontrada para “"+esc(search)+"”. Tente outro nome ou limpe os filtros.":"Nenhum teste neste período."))+'</p>';
+    return;
   }
-  $("pgInfo").textContent="Página "+page+" de "+pages+" · "+rows.length.toLocaleString("pt-BR")+" operadoras";
-  $("prevPg").disabled=page<=1;
-  $("nextPg").disabled=page>=pages;
+  $("rankState").innerHTML="";
+  var rows=[...DATA].sort(function(a,b){return b.avgD-a.avgD;});
+  var max=Math.max.apply(null,DATA.map(function(r){return r.avgD}))||1;
+  var bD=bestOf("avgD",true);
+  $("rankBars").innerHTML=rows.map(function(r){
+    var w=Math.max(3,r.avgD/max*100);
+    var pos=w<15?` style="left:calc(${w}% + 8px)"`:"";
+    var isBest=bD&&r.name===bD.name;
+    var tip=esc(r.name)+": "+f(r.avgD,"d")+" Mbps · "+r.n+" testes · nota "+r.q;
+    return `<div class="row"><div class="nm">${esc(r.name)}<small>${r.n.toLocaleString("pt-BR")} ${r.n===1?"teste":"testes"} · nota ${r.q}${r.reliable?"":" · amostra insuficiente"}</small></div><div class="track" style="--c:var(--dl)" title="${tip}"><div class="fill" style="width:${w}%"></div><span class="val${isBest?" best":""}"${pos}>${f(r.avgD,"d")} Mbps</span></div></div>`;
+  }).join("");
 }
 function renderChart(){
   if(!DATA.length){
@@ -632,19 +551,18 @@ function renderCmpChips(){
   var s=cmpSelecionadas();
   $("cmp-selHint").textContent=s.length<2?"Selecione pelo menos 2 operadoras para comparar.":"Comparando "+s.map(function(r){return r.name}).join(", ")+".";
 }
-function renderCmpTable(){
+function renderCmpBars(){
   var s=cmpSelecionadas();
   if(!s.length){
     if(histState==="loading"){
-      $("cmpHead").innerHTML="";$("cmpBody").innerHTML='<tr><td colspan="5"><span class="sk" style="width:70%;height:13px"></span></td></tr><tr><td colspan="5"><span class="sk" style="width:55%;height:13px"></span></td></tr>';
+      $("cmpBars").innerHTML='<div class="cmp-metric"><h3><span class="sk" style="width:40%;height:14px"></span></h3>'+skelRows()+'</div>';
       $("cmpState").innerHTML="";return;
     }
-    $("cmpHead").innerHTML="";$("cmpBody").innerHTML="";
+    $("cmpBars").innerHTML="";
     $("cmpState").innerHTML='<p class="empty">'+(histState==="erro"?"Não consegui carregar os testes. Verifique sua conexão e recarregue a página.":(DATA.filter(function(r){return comparavel(r.name)&&r.reliable}).length<2?"Ainda não há 2 operadoras com amostra suficiente neste período.":"Selecione 2 operadoras para comparar."))+'</p>';
     return;
   }
   $("cmpState").innerHTML="";
-  $("cmpHead").innerHTML="<th>Métrica</th>"+s.map(function(r){return "<th>"+esc(r.name)+"</th>"}).join("");
   var linhas=[
     {l:"Download médio",k:"avgD",u:"Mbps",hi:true,f:function(v){return f(v,"d")+" Mbps"}},
     {l:"Upload médio",k:"avgU",u:"Mbps",hi:true,f:function(v){return f(v,"u")+" Mbps"}},
@@ -656,14 +574,18 @@ function renderCmpTable(){
     {l:"Testes",k:"n",u:"",hi:true,f:function(v){return v.toLocaleString("pt-BR")}},
     {l:"Nota geral",k:"q",u:"/100",hi:true,f:function(v){return v+" /100"}}
   ];
-  $("cmpBody").innerHTML=linhas.map(function(L){
+  $("cmpBars").innerHTML=linhas.map(function(L){
     var vals=s.map(function(r){return r[L.k]});
     var best=L.hi?Math.max.apply(null,vals):Math.min.apply(null,vals);
-    return "<tr><td data-label=\"Métrica\">"+L.l+"</td>"+s.map(function(r){
+    var max=Math.max.apply(null,vals)||1;
+    return '<div class="cmp-metric"><h3>'+L.l+'</h3>'+s.map(function(r,i){
       var v=r[L.k];
       var isBest=v===best&&s.length>1;
-      return '<td data-label="'+esc(r.name)+'"'+(isBest?' class="best" title="Melhor entre as selecionadas"':"")+'>'+L.f(v)+'</td>';
-    }).join("")+"</tr>";
+      var w=Math.max(3,v/max*100);
+      var pos=w<15?` style="left:calc(${w}% + 8px)"`:"";
+      var tip=esc(r.name)+": "+L.f(v)+" · "+r.n+" testes";
+      return `<div class="row"><div class="nm">${esc(r.name)}<small>${r.n.toLocaleString("pt-BR")} ${r.n===1?"teste":"testes"}</small></div><div class="track" style="--c:${PALETTE[i%PALETTE.length]}" title="${tip}"><div class="fill" style="width:${w}%"></div><span class="val${isBest?" best":""}"${pos}>${L.f(v)}</span></div></div>`;
+    }).join("")+"</div>";
   }).join("");
 }
 function renderCmpDonut(){
@@ -708,28 +630,19 @@ function refresh(){
   if(cmpSel.length<2)cmpSel=relCmp.slice(0,2).map(function(r){return r.name});
   if(cmpSel.length>MAX_SEL)cmpSel=cmpSel.slice(0,MAX_SEL);
   renderIndicators(fh);
-  renderTable();
+  renderRanking();
   renderChart();
   renderEvolution(fh);
   renderDetail(false);
   renderCmpChips();
-  renderCmpTable();
+  renderCmpBars();
   renderCmpDonut();
 }
 document.querySelectorAll("#provSteps .step").forEach(b=>b.onclick=()=>{cur=b.dataset.m;renderChart()});
 $("chips").addEventListener("click",function(e){const b=e.target.closest(".chip");if(b){sel=b.dataset.k;renderDetail(true)}});
-document.querySelectorAll(".thb").forEach(function(b){
-  b.addEventListener("click",function(){
-    if(sortKey===b.dataset.k){sortDir=sortDir==="asc"?"desc":"asc";}
-    else{sortKey=b.dataset.k;sortDir=(b.dataset.k==="name")?"asc":"desc";}
-    page=1;renderTable();
-  });
-});
-$("q").addEventListener("input",function(){search=this.value;page=1;refresh();});
-$("period").addEventListener("change",function(){periodDays=+this.value;page=1;refresh();});
-$("clearFilters").addEventListener("click",function(){$("q").value="";search="";$("period").value="0";periodDays=0;sortKey="q";sortDir="desc";page=1;refresh();});
-$("prevPg").addEventListener("click",function(){if(page>1){page--;renderTable();}});
-$("nextPg").addEventListener("click",function(){page++;renderTable();});
+$("q").addEventListener("input",function(){search=this.value;refresh();});
+$("period").addEventListener("change",function(){periodDays=+this.value;refresh();});
+$("clearFilters").addEventListener("click",function(){$("q").value="";search="";$("period").value="0";periodDays=0;refresh();});
 $("cmp-chips").addEventListener("click",function(e){
   const b=e.target.closest(".chip");if(!b||b.disabled)return;
   var n=b.dataset.k;
@@ -738,7 +651,7 @@ $("cmp-chips").addEventListener("click",function(e){
     if(cmpSel.length>=MAX_SEL){$("cmp-selHint").textContent="Escolha no máximo "+MAX_SEL+" operadoras para comparar. Desmarque uma para trocar.";return;}
     cmpSel.push(n);
   }
-  renderCmpChips();renderCmpTable();renderCmpDonut();
+  renderCmpChips();renderCmpBars();renderCmpDonut();
 });
 document.querySelectorAll("#cmpSteps .step").forEach(b=>b.onclick=()=>{cmpCur=b.dataset.m;renderCmpDonut()});
 function aplicarGlobal(v){
