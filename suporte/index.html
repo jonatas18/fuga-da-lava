@@ -15,7 +15,7 @@
 <title>Suporte — Teste de velocidade</title>
 <meta name="description" content="Central de suporte do teste de velocidade: perguntas frequentes e como falar conosco.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/suporte/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU= 'sha256-A66qynI1VVKA/gpcbbvVO7pMxgaMazOw2Fh8XC2RYZk=''; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU=' 'sha256-Fnlb7sgsvg3zR5RQsroc/1RnuJIlyo3wO6R1KBMP4Lk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--edge:#1c2a3a;--edge2:#142030}
 *{box-sizing:border-box}
@@ -89,7 +89,7 @@ header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
     </details>
     <details>
       <summary>Por que o upload aparece baixo ou zerado?</summary>
-      <p>Muitas conexões são assimétricas: o upload é bem menor que o download por decisão da operadora. Se o upload aparecer zerado, pode ser uma falha momentânea da medição ou da conexão. Tente rodar o teste de novo; se continuar zerado em várias tentativas, teste em outra rede ou outro navegador e nos avise pelo e-mail abaixo.</p>
+      <p>Muitas conexões são assimétricas: o upload é bem menor que o download por decisão da operadora. Se o upload aparecer zerado, pode ser uma falha momentânea da medição ou da conexão. Tente rodar o teste de novo; se continuar zerado em várias tentativas, teste em outra rede ou outro navegador e nos avise pelo formulário abaixo.</p>
     </details>
     <details>
       <summary>Por que os resultados variam entre um teste e outro?</summary>
@@ -129,7 +129,7 @@ header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
       <p class="err" id="cerr"></p>
       <button class="btn" id="cbtn" type="submit">Enviar mensagem</button>
     </form>
-    <p class="note" style="margin-top:12px">Ao enviar, seu aplicativo de e-mail vai abrir com a mensagem pronta. É só confirmar o envio por lá. Conte o que aconteceu, em qual aparelho e navegador, e, se for sobre um teste, a data e a hora aproximadas.</p>
+    <p class="note" style="margin-top:12px">Sua mensagem fica registrada para o dono do site responder. Conte o que aconteceu, em qual aparelho e navegador, e, se for sobre um teste, a data e a hora aproximadas.</p>
   </section>
 
   <footer class="foot">
@@ -145,6 +145,16 @@ header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
+var authReady=false;
+function whenAuth(fn){
+  if(authReady){fn();return;}
+  if(window.firebase&&firebase.auth&&firebase.auth().currentUser){authReady=true;fn();return;}
+  var done=false;
+  function go(){if(done)return;done=true;authReady=true;fn();}
+  window.addEventListener("fb-ready",go);
+  if(window.firebase&&firebase.auth)firebase.auth().onAuthStateChanged(function(u){if(u)go();});
+  setTimeout(go,8000);
+}
 document.getElementById("cform").addEventListener("submit",function(e){
   e.preventDefault();
   var nome=document.getElementById("cnome").value.trim();
@@ -152,13 +162,29 @@ document.getElementById("cform").addEventListener("submit",function(e){
   var assunto=document.getElementById("cassunto").value;
   var msg=document.getElementById("cmsg").value.trim();
   var err=document.getElementById("cerr");
-  err.textContent="";
+  var btn=document.getElementById("cbtn");
+  err.textContent="";err.style.color="";
   if(!nome){err.textContent="Informe seu nome.";document.getElementById("cnome").focus();return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent="Informe um e-mail válido.";document.getElementById("cemail").focus();return;}
+  if(!assunto){err.textContent="Escolha um assunto.";document.getElementById("cassunto").focus();return;}
   if(!msg){err.textContent="Escreva sua mensagem.";document.getElementById("cmsg").focus();return;}
-  var corpo="Nome: "+nome+"\nE-mail: "+email+"\nAssunto: "+assunto+"\n\n"+msg;
-  window.location.href="mailto:jonatasnapivoski17@gmail.com?subject="+encodeURIComponent("Suporte — "+assunto)+"&body="+encodeURIComponent(corpo);
-  document.getElementById("cbtn").textContent="Abrindo seu e-mail…";
+  if(msg.length>2000){err.textContent="A mensagem deve ter no máximo 2000 caracteres.";document.getElementById("cmsg").focus();return;}
+  btn.disabled=true;btn.textContent="Enviando…";
+  whenAuth(function(){
+    function fail(){
+      btn.disabled=false;btn.textContent="Enviar mensagem";
+      err.style.color="";err.textContent="Não foi possível enviar. Verifique sua conexão e tente de novo.";
+    }
+    try{
+      if(!window.firebase||!firebase.database)throw new Error("firebase indisponível");
+      var ref=firebase.database().ref("private/support").push();
+      ref.set({name:nome,email:email,subject:assunto,message:msg,at:new Date().toISOString(),status:"novo"}).then(function(){
+        document.getElementById("cform").reset();
+        btn.disabled=false;btn.textContent="Enviar mensagem";
+        err.style.color="#34d399";err.textContent="Mensagem enviada. Responderemos assim que possível.";
+      }).catch(fail);
+    }catch(ex){fail();}
+  });
 });
 </script>
 <script>
