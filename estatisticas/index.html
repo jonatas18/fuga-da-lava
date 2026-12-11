@@ -234,11 +234,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p class="hint" id="obs-evoHint"></p>
   </section>
 
-<section class="panel" aria-live="polite">
-    <h2>Regiões do Brasil</h2>
-    <p class="sub">Download médio por região. Regiões com menos de 10 testes aparecem como “amostra insuficiente”. O mapa por estado está na seção abaixo.</p>
-    <div class="grid" id="obs-regioes"></div>
-  </section>
 
   <!-- Mapa de qualidade (mesclado do Mapa) -->
   <div class="steps" id="mapaSteps" role="group" aria-label="Métrica do mapa">
@@ -330,6 +325,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div id="mapa-tabState"></div>
   </section>
 
+<section class="panel" aria-live="polite">
+    <h2>Regiões do Brasil</h2>
+    <p class="sub">Download médio por região. Regiões com menos de 10 testes aparecem como “amostra insuficiente”. O mapa por estado está na seção acima.</p>
+    <div class="grid" id="obs-regioes"></div>
+  </section>
+
   <section class="panel" id="distribuicoes" aria-live="polite">
     <h2>Medições por dia</h2>
     <p class="sub">Quantidade de testes feitos em cada dia (últimos 14 dias com medições)</p>
@@ -368,6 +369,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <h3>O que estes dados representam</h3>
     <p>Os resultados representam as medições coletadas por esta plataforma, feitas por quem usou o teste de velocidade do site. Eles não representam necessariamente toda a qualidade da internet de cada estado ou região, nem todo o Brasil.</p>
   </details>
+
 
   <details class="panel method">
     <summary>Sobre o Observatório</summary>
