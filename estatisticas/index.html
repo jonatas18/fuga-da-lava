@@ -72,12 +72,7 @@ header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
 }
 @media (pointer:coarse){body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}}
 @media (prefers-reduced-motion:reduce){.fill{transition:none}}
-::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-track{background:#0f1722}
-::-webkit-scrollbar-thumb{background:#1f2d3d;border-radius:8px;border:2px solid #0f1722}
-::-webkit-scrollbar-thumb:hover{background:#38bdf8}
-html{scrollbar-width:thin;scrollbar-color:#1f2d3d #0f1722}
-@media (pointer:coarse){::-webkit-scrollbar{width:0;height:0;display:none}html{scrollbar-width:none}}
+/* barra de rolagem: ver /loading.css (compartilhado) */
 @media (max-width:599px){.foot{padding-top:12px}.foot nav{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;text-align:left}.fgroup{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}.fgroup span{display:block;margin-bottom:2px}.fgroup span::after{content:""}.fgroup a{display:block;padding:6px 0;white-space:nowrap}.fgroup:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}.fgroup:last-child span{grid-column:1/-1}.foot .copy{margin:10px 0 0}}
 .livetitle{display:inline-flex;align-items:center;gap:7px}
 .livedot{width:9px;height:9px;border-radius:50%;background:#ef4444;flex:0 0 auto;position:relative}
@@ -135,6 +130,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
   <p class="note">Todos os valores são calculados a partir das medições reais guardadas no banco de dados. Nenhum dado pessoal é exibido.</p>
   <p class="note"><a href="/provedores/">Ver o comparativo de provedores →</a></p>
+  <p class="note"><a href="/observatorio/">Ver o painel do Observatório →</a></p>
   <p class="note"><a href="/medicoes/">Ver o histórico de medições →</a></p>
   <footer class="foot">
     <nav aria-label="Navegação do site">
