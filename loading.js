@@ -113,6 +113,19 @@ var ESTADOS={
   tempo:{cls:"ld-estado-tempo",titulo:"A consulta demorou demais."},
   offline:{cls:"ld-estado-offline",titulo:"Você está sem conexão."}
 };
+/* Páginas em inglês (/en/) usam os mesmos textos traduzidos; o idioma vem
+   do <html lang> da página, que já é "en" nas versões inglesas. */
+try{
+  if(document.documentElement&&document.documentElement.lang==="en"){
+    ESTADOS={
+      carregando:{cls:"",titulo:"Loading…"},
+      erro:{cls:"ld-estado-erro",titulo:"Could not load."},
+      vazio:{cls:"",titulo:"No results found."},
+      tempo:{cls:"ld-estado-tempo",titulo:"The request took too long."},
+      offline:{cls:"ld-estado-offline",titulo:"You are offline."}
+    };
+  }
+}catch(e){}
 function estado(el,tipo,opts){
   try{
     if(typeof el==="string") el=document.getElementById(el);
