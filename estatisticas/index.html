@@ -16,7 +16,7 @@
 <title>Estatísticas — jonatasnapivosk.com.br</title>
 <meta name="description" content="Estatísticas gerais da plataforma: total de medições, médias de download, upload e ping, operadoras, países e evolução diária, tudo com dados reais.">
 <link rel="canonical" href="https://jonatasnapivosk.com.br/estatisticas/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-/usqsj1B2Mo/Josi/CflMpWMs+7blDb8MXio4UYXEXM=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-kWJ/rLOvYcQbNkpQbVTH9J57vJwlu8TyYDEibdjR9Js=' 'sha256-giCc27Hj1N4V09OuVoJULfT4JtrUJLmPv4S0LHZXfYU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="stylesheet" href="/loading.css">
 <script src="/loading.js"></script>
 <style>
@@ -71,7 +71,7 @@ header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
   .row .nm{font-size:.8rem}
 }
 @media (pointer:coarse){body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}}
-@media (prefers-reduced-motion:reduce){.fill,.step{transition:none}.brmap path{transition:none}}
+@media (prefers-reduced-motion:reduce){.fill,.step,.donut .slice{transition:none}.brmap path{transition:none}}
 
 /* filtros (mesclado do Observatório) */
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -81,6 +81,24 @@ header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
 .btn:hover{border-color:var(--dl)}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .btn:disabled{opacity:.4;cursor:default}
+.indice{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font-size:.85rem}
+.indice span{color:var(--muted);font-size:.78rem}
+#obs-opsTitle{font-size:.9rem;margin:12px 0 2px}
+.donut-wrap{position:relative;width:220px;height:220px;margin:6px auto 4px}
+.donut{width:100%;height:100%;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:26}
+.donut .slice{transition:stroke-dasharray .45s ease,stroke-dashoffset .45s ease}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:0 34px}
+.donut-center b{font-size:1.5rem;font-variant-numeric:tabular-nums}
+.donut-center span{color:var(--muted);font-size:.75rem}
+.donut-center small{color:var(--muted);font-size:.7rem}
+.legend{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.leg-row{display:flex;align-items:center;gap:8px;font-size:.85rem}
+.leg-dot{width:12px;height:12px;border-radius:4px;flex:none}
+.leg-row .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leg-row .vl{font-weight:600;font-variant-numeric:tabular-nums}
+.leg-row .vl.best{color:var(--ok)}
+.leg-row small{color:var(--muted);font-size:.72rem;white-space:nowrap}
 .ebar.u{background:linear-gradient(180deg,var(--ul),#b45309)}
 .evo-leg{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.75rem;margin-top:8px}
 .evo-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
@@ -178,17 +196,33 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p class="hint">Os filtros atualizam todos os indicadores desta página.</p>
   </section>
 
+  <nav class="panel indice" aria-label="Nesta página">
+    <span>Nesta página:</span>
+    <a href="#panorama">Panorama</a>
+    <a href="#operadoras">Operadoras</a>
+    <a href="#mapa">Mapa</a>
+    <a href="#distribuicoes">Distribuições</a>
+    <a href="#metodologia">Metodologia</a>
+  </nav>
+
   <!-- Observatório da Internet (mesclado do Observatório) -->
-<section class="panel" aria-live="polite">
+<section class="panel" id="panorama" aria-live="polite">
     <h2>Velocidade e latência</h2>
     <p class="sub">Médias nacionais e os percentis do download no período</p>
     <div class="grid" id="obs-desempenho"></div>
   </section>
 
-<section class="panel" aria-live="polite">
+<section class="panel" id="operadoras" aria-live="polite">
     <h2>Operadoras</h2>
-    <p class="sub">Download médio por operadora, com amostra suficiente (5+ testes). O ranking completo está em <a href="/provedores/">Provedores</a>.</p>
-    <div id="obs-barsOps"></div>
+    <p class="sub">Ranking de operadoras no período. O ranking completo está em <a href="/provedores/">Provedores</a>.</p>
+    <div class="steps" id="obsOpsSteps" role="group" aria-label="Métrica do ranking de operadoras">
+      <button class="step" data-m="d" aria-pressed="true">Download médio</button>
+      <button class="step" data-m="n" aria-pressed="false">Nº de testes</button>
+    </div>
+    <h3 id="obs-opsTitle"></h3>
+    <p class="sub" id="obs-opsSub"></p>
+    <div class="donut-wrap"><svg class="donut" id="obs-donut" viewBox="0 0 200 200" role="img" aria-label="Gráfico de rosca"></svg><div class="donut-center" id="obs-donutCenter"></div></div>
+    <div class="legend" id="obs-donutLegend"></div>
     <p class="hint" id="obs-opsHint"></p>
   </section>
 
@@ -212,7 +246,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <button class="step" data-m="p" aria-pressed="false">Latência</button>
   </div>
 
-<section class="panel" aria-live="polite">
+<section class="panel" id="mapa" aria-live="polite">
     <h2>Mapa do Brasil por estado</h2>
     <p class="sub">Toque em um estado para ver o detalhe. A cor mostra a métrica selecionada; estados sem dados ou com poucos testes ficam em cinza.</p>
     <div class="grid" id="mapa-stats"></div>
@@ -296,7 +330,32 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div id="mapa-tabState"></div>
   </section>
 
-  <details class="panel method">
+  <section class="panel" id="distribuicoes" aria-live="polite">
+    <h2>Medições por dia</h2>
+    <p class="sub">Quantidade de testes feitos em cada dia (últimos 14 dias com medições)</p>
+    <div class="evo" id="perDay"></div>
+    <p class="hint" id="perDayHint"></p>
+  </section>
+
+  <section class="panel" aria-live="polite">
+    <h2>Países</h2>
+    <p class="sub">De onde vieram as medições</p>
+    <div id="byCountry"></div>
+  </section>
+
+  <section class="panel" aria-live="polite">
+    <h2>Navegadores</h2>
+    <p class="sub">Com qual navegador os testes foram feitos</p>
+    <div id="byBrowser"></div>
+  </section>
+
+  <section class="panel" aria-live="polite">
+    <h2>Dispositivos</h2>
+    <p class="sub">Com qual dispositivo os testes foram feitos</p>
+    <div id="byDevice"></div>
+  </section>
+
+  <details class="panel method" id="metodologia">
     <summary>Metodologia do mapa</summary>
     <h3>De onde vem o estado de cada teste</h3>
     <p>O estado (UF, só a sigla, por exemplo RS ou SP) é identificado a partir do endereço IP do teste ou do GPS do aparelho, quando o usuário permite a localização. Testes feitos antes de 11 de dezembro de 2026 não têm UF registrada e aparecem como “não identificado” — por isso o mapa nasce quase vazio e vai se preenchendo com os testes novos.</p>
@@ -319,37 +378,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <h3>Limites e representatividade</h3>
     <p>A amostra é o conjunto de testes feitos neste site — pequena e concentrada no começo. Grupos com poucos testes aparecem como “amostra insuficiente” e nunca são apresentados como conclusões. O estado (UF) só passou a ser registrado em 11 de dezembro de 2026, então as regiões nascem vazias e se preenchem com os testes novos. Nenhum dado pessoal é exibido: só estatísticas agregadas, sem IP, sem coordenadas, sem cidade e sem informações que permitam identificar quem fez cada teste.</p>
   </details>
-
-  <section class="panel" aria-live="polite">
-    <h2>Medições por dia</h2>
-    <p class="sub">Quantidade de testes feitos em cada dia (últimos 14 dias com medições)</p>
-    <div class="evo" id="perDay"></div>
-    <p class="hint" id="perDayHint"></p>
-  </section>
-
-  <section class="panel" aria-live="polite">
-    <h2>Operadoras com mais testes</h2>
-    <p class="sub">Quantidade de medições por operadora</p>
-    <div id="byIsp"></div>
-  </section>
-
-  <section class="panel" aria-live="polite">
-    <h2>Países</h2>
-    <p class="sub">De onde vieram as medições</p>
-    <div id="byCountry"></div>
-  </section>
-
-  <section class="panel" aria-live="polite">
-    <h2>Navegadores</h2>
-    <p class="sub">Com qual navegador os testes foram feitos</p>
-    <div id="byBrowser"></div>
-  </section>
-
-  <section class="panel" aria-live="polite">
-    <h2>Dispositivos</h2>
-    <p class="sub">Com qual dispositivo os testes foram feitos</p>
-    <div id="byDevice"></div>
-  </section>
 
   <p class="note">Todos os valores são calculados a partir das medições reais guardadas no banco de dados. Nenhum dado pessoal é exibido.</p>
   <p class="note"><a href="/provedores/">Ver o comparativo de provedores →</a></p>
@@ -449,13 +477,13 @@ function render(fh){
     if(histState==="loading"){
       $("stats").innerHTML=skelStats();
       $("perDay").innerHTML=skelEvo();
-      $("byIsp").innerHTML=skelRows();$("byCountry").innerHTML=skelRows();$("byBrowser").innerHTML=skelRows();$("byDevice").innerHTML=skelRows();
+      $("byCountry").innerHTML=skelRows();$("byBrowser").innerHTML=skelRows();$("byDevice").innerHTML=skelRows();
       return;
     }
     $("stats").innerHTML="";
     var msg=histState==="erro"?"Não consegui carregar as estatísticas. Verifique sua conexão e recarregue a página.":"Nenhuma medição ainda.";
     $("perDay").innerHTML='<p class="empty">'+msg+'</p>';
-    $("byIsp").innerHTML="";$("byCountry").innerHTML="";$("byBrowser").innerHTML="";$("byDevice").innerHTML="";
+    $("byCountry").innerHTML="";$("byBrowser").innerHTML="";$("byDevice").innerHTML="";
     return;
   }
   var avg=function(k){return fh.reduce(function(s,r){return s+r[k]},0)/fh.length};
@@ -495,8 +523,6 @@ function render(fh){
     return '<div class="evo-day"><div class="evo-bars"><div class="ebar d" style="height:'+h+'px" title="'+g.label+': '+g.n+' testes"></div></div><span>'+g.label+'</span></div>';
   }).join("");
   $("perDayHint").textContent="Passe o cursor sobre uma barra para ver a quantidade de testes daquele dia.";
-  var maxIsp=Math.max.apply(null,ispList.map(function(x){return x.n}))||1;
-  $("byIsp").innerHTML=barRows(ispList.map(function(x){return {name:x.name,n:x.n,c:"var(--dl)"};}),maxIsp);
   var maxCc=Math.max.apply(null,ccList.map(function(x){return x.n}))||1;
   $("byCountry").innerHTML=barRows(ccList.map(function(x){return {name:x.name,n:x.n,c:"var(--png)"};}),maxCc);
   var brws={},devs={};
@@ -525,13 +551,20 @@ function obsRenderDesempenho(fh){
     stat("Ping mínimo",f(Math.min.apply(null,fh.map(function(r){return r.p})),"p"),"ms","menor latência do período","var(--png)")+
     stat("Ping máximo",f(Math.max.apply(null,fh.map(function(r){return r.p})),"p"),"ms","maior latência do período","var(--png)");
 }
+const OBS_OPS_PALETTE=["#38bdf8","#818cf8","#34d399","#f59e0b","#f472b6","#22d3ee","#a3e635","#fb7185"];
+let obsOpsCur="d";
+const OBS_OPS_M={
+  d:{t:"Download médio por operadora",u:"Mbps",s:"Quanto maior, melhor"},
+  n:{t:"Testes por operadora",u:"testes",s:"Quantidade de testes no período"}
+};
 function obsRenderOperadoras(fh){
   if(!fh.length){
     if(histState==="loading"){
-      $("obs-barsOps").innerHTML='<div class="row"><div class="nm"><span class="sk" style="width:70%;height:12px"></span></div><div class="track"><div class="sk" style="width:60%;height:100%;border-radius:12px"></div></div></div><div class="row"><div class="nm"><span class="sk" style="width:60%;height:12px"></span></div><div class="track"><div class="sk" style="width:45%;height:100%;border-radius:12px"></div></div></div>';
-      $("obs-opsHint").textContent="";return;
+      $("obs-opsTitle").innerHTML='<span class="sk" style="width:55%;height:18px"></span>';
+      $("obs-opsSub").textContent="";$("obs-donut").innerHTML="";$("obs-donutCenter").innerHTML='<span class="sk" style="width:90px;height:90px;border-radius:50%"></span>';$("obs-donutLegend").innerHTML='<div class="leg-row"><span class="sk" style="width:60%;height:12px"></span></div><div class="leg-row"><span class="sk" style="width:50%;height:12px"></span></div>';$("obs-opsHint").textContent="";return;
     }
-    $("obs-barsOps").innerHTML="";$("obs-opsHint").textContent=histState==="erro"?"Não consegui carregar os testes.":"Nenhum teste neste período.";return;
+    $("obs-opsTitle").textContent=histState==="erro"?"Não consegui carregar os testes.":"Nenhum teste neste período.";
+    $("obs-opsSub").textContent="";$("obs-donut").innerHTML="";$("obs-donutCenter").innerHTML="";$("obs-donutLegend").innerHTML="";$("obs-opsHint").textContent="";return;
   }
   var groups={};
   fh.forEach(function(r){
@@ -540,19 +573,49 @@ function obsRenderOperadoras(fh){
     if(!groups[name])groups[name]=[];
     groups[name].push(r);
   });
-  var arr=Object.keys(groups).map(function(k){var g=aggr(groups[k]);g.name=k;return g;}).filter(function(g){return g.n>=MIN_SAMPLES;}).sort(function(a,b){return b.avgD-a.avgD;});
+  var arr=Object.keys(groups).map(function(k){var g=aggr(groups[k]);g.name=k;return g;});
+  if(obsOpsCur==="d")arr=arr.filter(function(g){return g.n>=MIN_SAMPLES;}).sort(function(a,b){return b.avgD-a.avgD;});
+  else arr.sort(function(a,b){return b.n-a.n;});
   if(!arr.length){
-    $("obs-barsOps").innerHTML="";
-    $("obs-opsHint").textContent="Ainda não há operadoras com amostra suficiente (5+ testes) neste período.";
+    $("obs-opsTitle").textContent=obsOpsCur==="d"?"Ainda não há operadoras com amostra suficiente.":"Nenhuma operadora neste período.";
+    $("obs-opsSub").textContent="";$("obs-donut").innerHTML="";$("obs-donutCenter").innerHTML="";$("obs-donutLegend").innerHTML="";
+    $("obs-opsHint").textContent=obsOpsCur==="d"?"Ainda não há operadoras com amostra suficiente (5+ testes) neste período.":"";
     return;
   }
-  var max=Math.max.apply(null,arr.map(function(g){return g.avgD}))||1;
-  $("obs-barsOps").innerHTML=arr.map(function(g){
-    var w=Math.max(3,g.avgD/max*100);
-    var pos=w<15?` style="left:calc(${w}% + 8px)"`:"";
-    return `<div class="row"><div class="nm">${esc(g.name)}<small>${g.n.toLocaleString("pt-BR")} ${g.n===1?"teste":"testes"} · ping ${f(g.avgP,"p")} ms</small></div><div class="track" style="--c:var(--dl)" title="${esc(g.name)}: download ${f(g.avgD,"d")} Mbps · ${g.n} testes"><div class="fill" style="width:${w}%"></div><span class="val"${pos}>${f(g.avgD,"d")} Mbps</span></div></div>`;
+  const m=OBS_OPS_M[obsOpsCur],key=obsOpsCur==="d"?"avgD":"n";
+  var items=arr.map(function(g){return {name:g.name,val:key==="avgD"?g.avgD:g.n,n:g.n,avgD:g.avgD};});
+  var shown=items.slice(0,7),rest=items.slice(7);
+  if(rest.length){
+    var oVal=rest.reduce(function(a,g){return a+g.val;},0);
+    var oN=rest.reduce(function(a,g){return a+g.n;},0);
+    var oAvgD=rest.reduce(function(a,g){return a+g.avgD*g.n;},0)/oN;
+    shown.push({name:"Outras",val:oVal,n:oN,avgD:oAvgD,outras:rest.length});
+  }
+  const tot=shown.reduce(function(a,g){return a+g.val;},0)||1;
+  const best=shown[0];
+  const R=80,C=2*Math.PI*R;
+  let acc=0;
+  $("obs-opsTitle").textContent=m.t;
+  $("obs-opsSub").textContent=m.s+" · em "+m.u;
+  $("obs-donut").innerHTML=shown.map(function(r,i){
+    const frac=r.val/tot;
+    const len=Math.max(0,frac*C-2);
+    const tip=obsOpsCur==="d"?esc(r.name)+": "+f(r.val,"d")+" Mbps · "+r.n+" testes":esc(r.name)+": "+r.val.toLocaleString("pt-BR")+" testes";
+    const el=`<circle class="slice" cx="100" cy="100" r="${R}" stroke="${OBS_OPS_PALETTE[i%OBS_OPS_PALETTE.length]}" stroke-dasharray="${len.toFixed(1)} ${(C-len).toFixed(1)}" stroke-dashoffset="${(-acc).toFixed(1)}"><title>${tip}</title></circle>`;
+    acc+=frac*C;
+    return el;
   }).join("");
-  $("obs-opsHint").textContent="Ordenado do maior para o menor download médio. Só entram operadoras com pelo menos "+MIN_SAMPLES+" testes.";
+  $("obs-donutCenter").innerHTML=obsOpsCur==="d"
+    ?"<b>"+f(best.val,"d")+" Mbps</b><span>maior download médio</span><small>"+esc(best.name)+"</small>"
+    :"<b>"+best.val.toLocaleString("pt-BR")+" testes</b><span>mais testes</span><small>"+esc(best.name)+"</small>";
+  $("obs-donutLegend").innerHTML=shown.map(function(r,i){
+    const isBest=r===best;
+    const valTxt=obsOpsCur==="d"?f(r.val,"d")+" Mbps":r.val.toLocaleString("pt-BR")+" testes";
+    const subTxt=r.outras?r.outras+" operadoras":(obsOpsCur==="d"?r.n.toLocaleString("pt-BR")+" "+(r.n===1?"teste":"testes"):"download médio "+f(r.avgD,"d")+" Mbps");
+    return '<div class="leg-row"><span class="leg-dot" style="background:'+OBS_OPS_PALETTE[i%OBS_OPS_PALETTE.length]+'"></span><span class="nm">'+esc(r.name)+'</span><span class="vl'+(isBest?" best":"")+'">'+valTxt+'</span><small>'+subTxt+'</small></div>';
+  }).join("");
+  $("obs-opsHint").textContent="Cada fatia é a parte da operadora no total da métrica entre as exibidas. O valor em verde é o melhor."+(obsOpsCur==="d"?" No download médio, só entram operadoras com pelo menos "+MIN_SAMPLES+" testes.":"");
+  document.querySelectorAll("#obsOpsSteps .step").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===obsOpsCur));
 }
 function obsRenderEvolucao(fh){
   var days={};
@@ -738,6 +801,7 @@ function refresh(){
 $("period").addEventListener("change",function(){periodDays=+this.value;refresh();});
 $("clearFilters").addEventListener("click",function(){$("period").value="0";periodDays=0;refresh();});
 document.querySelectorAll("#mapaSteps .step").forEach(b=>b.onclick=()=>{mapaCur=b.dataset.m;mapaRenderMapa();});
+document.querySelectorAll("#obsOpsSteps .step").forEach(b=>b.onclick=()=>{obsOpsCur=b.dataset.m;obsRenderOperadoras(periodFiltered());});
 document.querySelector(".brmap").addEventListener("click",function(e){
   var p=e.target.closest("path");if(!p)return;
   mapaSelUF=p.getAttribute("data-uf");
