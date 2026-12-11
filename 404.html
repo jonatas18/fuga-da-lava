@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'sha256-FGNH1Y1nyAz4NxSHmdh3H6yykoHUjrfS8tT0oTFDweg='; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-z+R5YsFf2I1f32Nsxd9Eex4bWXZ9JIhnpA0G3yEIahs='; style-src 'sha256-5L9MT/DFSXV21Xqyl+oOLIxl34UXf2doGj1ujtBylZM='; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Página não encontrada</title>
 <meta name="claude:search" content="Página de erro 404 no mesmo estilo do teste de velocidade: fundo escuro, cartão com bordas em degradê, número 404 em degradê branco e azul, botão para voltar ao teste de velocidade.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -25,17 +25,8 @@ p{margin:0 auto 24px;max-width:34ch;color:var(--muted);font-size:.95rem;line-hei
 .btn:hover:not(:disabled){filter:brightness(1.12)}
 .btn:active{transform:translateY(0)}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.foot{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
-.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
-.foot a{color:var(--muted);font-size:.78rem;text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
-.foot a:hover{color:var(--ink);border-bottom-color:#38bdf866}
-.foot .copy{margin:10px 0 0;text-align:center;color:var(--muted);font-size:.72rem}
-.foot nav{align-items:flex-start}
-.fgroup{display:flex;flex-direction:column;gap:2px;min-width:150px;text-align:left}
-.fgroup span{color:var(--ink);font-size:.75rem;font-weight:600;margin-bottom:2px}
-@media (max-width:599px){.foot{padding-top:12px}.foot nav{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;text-align:left}.fgroup{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}.fgroup span{display:block;margin-bottom:2px}.fgroup span::after{content:""}.fgroup a{display:block;padding:6px 0;white-space:nowrap}.fgroup:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}.fgroup:last-child span{grid-column:1/-1}.foot .copy{margin:10px 0 0}}
 @media (min-width:700px){.box{max-width:560px}.actions{flex-direction:row}.btn{flex:1}}
-@media (orientation:landscape) and (max-height:520px){body{padding-top:12px;padding-bottom:12px}.box{max-width:640px;padding:20px 26px}.code{font-size:clamp(72px,22vh,110px)}p{margin-bottom:16px}.foot{margin-top:14px}}
+@media (orientation:landscape) and (max-height:520px){body{padding-top:12px;padding-bottom:12px}.box{max-width:640px;padding:20px 26px}.code{font-size:clamp(72px,22vh,110px)}p{margin-bottom:16px}}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
 </head>
@@ -45,18 +36,14 @@ p{margin:0 auto 24px;max-width:34ch;color:var(--muted);font-size:.95rem;line-hei
   <div class="chip">Erro 404</div>
   <div class="code" role="img" aria-label="Erro 404">404</div>
   <h1>Página não encontrada</h1>
-  <p>O endereço pode estar errado ou a página foi movida. Volte ao teste de velocidade ou navegue pelos links abaixo.</p>
+  <p>O endereço pode estar errado ou a página foi movida.</p>
   <div class="actions">
     <a class="btn main" href="/">Ir para o teste de velocidade</a>
+    <button class="btn alt" type="button" id="retry">Tentar de novo</button>
   </div>
-  <footer class="foot">
-    <nav aria-label="Navegação do site">
-      <div class="fgroup"><span>Principal</span><a href="/">Teste de velocidade</a><a href="/provedores/">Provedores</a><a href="/medicoes/">Medições</a></div>
-      <div class="fgroup"><span>Pesquisa</span><a href="/estatisticas/">Estatísticas</a><a href="/metodologia/">Metodologia</a><a href="/servidores/">Servidores</a></div>
-      <div class="fgroup"><span>Institucional</span><a href="/sobre/">Sobre</a><a href="/suporte/">Suporte</a><a href="/avaliacao/">Avalie o site</a><a href="/termos-de-uso/">Termos de Uso</a><a href="/politica-de-privacidade/">Política de Privacidade</a><a href="/politica-de-cookies/">Política de Cookies</a></div>
-    </nav>
-    <p class="copy">© 2026 • Todos os direitos reservados.</p>
-  </footer>
 </main>
+<script>
+document.getElementById('retry').addEventListener('click',function(){location.reload();});
+</script>
 </body>
 </html>
