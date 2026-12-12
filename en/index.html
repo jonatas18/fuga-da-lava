@@ -83,7 +83,7 @@ main{width:100%;max-width:520px;display:flex;flex-direction:column;gap:12px}
 }
 body{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
 html{-webkit-text-size-adjust:100%;font-size:clamp(14px,.5vw + 12px,17px)}
-body{min-height:100dvh}
+body{min-height:100vh;min-height:100lvh}
 button{min-height:44px}
 @media (max-width:480px){header{flex-wrap:wrap}body .srv{text-align:left;width:100%;order:3}.brand p{font-size:.72rem}}
 @media (max-width:360px){.num{font-size:2.8rem}.step{font-size:.72rem;padding:7px 2px}.stat{padding:10px}.stat b{font-size:1.3rem}.consent .acts{width:100%}.consent .acts button{flex:1}}
@@ -282,8 +282,8 @@ button.cancel{border:1px solid #f8717199!important;background:#f8717114!importan
 .fgroup span{color:var(--ink);font-size:.75rem;font-weight:600;margin-bottom:2px}
 @media (max-width:599px){.foot{padding-top:12px}.foot nav{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;text-align:left}.fgroup{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}.fgroup span{display:block;margin-bottom:2px}.fgroup span::after{content:""}.fgroup a{display:block;padding:6px 0;white-space:nowrap}.fgroup:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}.fgroup:last-child span{grid-column:1/-1}.foot .copy{margin:10px 0 0}}
 
-html{background:var(--bg)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1000px 520px at 50% -12%,#0d1b2a 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#111028 0%,transparent 60%),var(--bg)}
+html{background-color:var(--bg)}
+body::before{content:"";position:fixed;top:0;right:0;left:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;transform:translate3d(0,0,0);backface-visibility:hidden;background:radial-gradient(1000px 520px at 50% -12%,#0d1b2a 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#111028 0%,transparent 60%),var(--bg)}
 .hist li.skrow span{display:block}
 .hist li.skrow span::before{display:none}
 @media (max-width:599px){.hist li.skrow{grid-template-columns:1fr 1fr;gap:6px 14px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}}
