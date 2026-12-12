@@ -7,7 +7,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Mapa do site — jonatasnapivosk.com.br</title>
-<link rel="icon" href="/icon-192.png"/>
+<link rel="icon" href="/assets/icons/icon-192.png"/>
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box}
@@ -46,7 +46,7 @@ td.nome{font-size:1rem}
 <main>
 <a class="back" href="/">← Voltar ao teste</a>
 <header>
-<img src="/icon-192.png" alt="Ícone do site" width="64" height="64"/>
+<img src="/assets/icons/icon-192.png" alt="Ícone do site" width="64" height="64"/>
 <div>
 <h1>Teste de Velocidade</h1>
 <div class="site">jonatasnapivosk.com.br</div>
